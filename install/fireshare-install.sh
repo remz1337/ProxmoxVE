@@ -2,8 +2,8 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Slaviša Arežina (tremor021)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/ShaneIsrael/fireshare
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://fireshare.net/ | Github: https://github.com/ShaneIsrael/fireshare
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color
@@ -140,7 +140,8 @@ $STD npm run build
 systemctl stop nginx
 cp /opt/fireshare/app/nginx/prod.conf /etc/nginx/nginx.conf
 sed -i 's|root /processed/|root /opt/fireshare-processed/|g' /etc/nginx/nginx.conf
-sed -i 's/^user[[:space:]]\+nginx;/user  root;/' /etc/nginx/nginx.conf
+sed -i 's|alias /data/|alias /opt/fireshare-data/|g' /etc/nginx/nginx.conf
+sed -i 's/^user[[:space:]]\+[^;]*;/user  root;/' /etc/nginx/nginx.conf
 sed -i 's|root[[:space:]]\+/app/build;|root /opt/fireshare/app/client/build;|' /etc/nginx/nginx.conf
 sed -i 's/__FIRESHARE_PORT__/80/g' /etc/nginx/nginx.conf
 cp /opt/fireshare/app/nginx/error.html /etc/nginx/

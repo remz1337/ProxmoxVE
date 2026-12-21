@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Simon Friedrich (lengschder97)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
 # Source: https://forgejo.org/
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
@@ -25,7 +25,7 @@ fi
 
 if [[ -z "${var_forgejo_runner_uuid:-}" ]]; then
   msg_error "No runner UUID provided. Cannot continue."
-  exit 1
+  exit 64
 fi
 
 if [[ -z "${var_forgejo_runner_token:-}" ]]; then
@@ -34,7 +34,7 @@ fi
 
 if [[ -z "${var_forgejo_runner_token:-}" ]]; then
   msg_error "No runner registration token provided. Cannot continue."
-  exit 1
+  exit 64
 fi
 
 DEFAULT_RUNNER_LABELS="linux-amd64:docker://node:22-bookworm"

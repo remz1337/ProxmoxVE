@@ -3,8 +3,8 @@ _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../cor
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/transmute-app/transmute
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://transmute.sh/ | Github: https://github.com/transmute-app/transmute
 
 APP="Transmute"
 var_tags="${var_tags:-files;converter}"
@@ -37,6 +37,8 @@ function update_script() {
   fetch_and_deploy_gh_release "pandoc" "jgm/pandoc" "binary" "latest" "" "pandoc-*-$(arch_resolve).deb"
 
   if check_for_gh_release "transmute" "transmute-app/transmute"; then
+    NODE_VERSION="26" setup_nodejs
+
     msg_info "Stopping Service"
     systemctl stop transmute
     msg_ok "Stopped Service"
@@ -47,9 +49,10 @@ function update_script() {
 
     restore_backup
 
+    PYTHON_VERSION="3.13" setup_uv
     msg_info "Updating Python Dependencies"
     cd /opt/transmute
-    $STD uv venv --clear /opt/transmute/.venv
+    $STD uv venv --python 3.13 --clear /opt/transmute/.venv
     $STD uv pip install --python /opt/transmute/.venv/bin/python -r requirements.txt
     msg_ok "Updated Python Dependencies"
 

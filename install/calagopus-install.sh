@@ -2,8 +2,8 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Jelcoo
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://calagopus.com/
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://calagopus.com/ | Github: https://github.com/calagopus/panel
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color

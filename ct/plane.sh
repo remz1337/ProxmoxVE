@@ -3,8 +3,8 @@ _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../cor
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: onionrings29
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://plane.so | GitHub: https://github.com/makeplane/plane
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://plane.so | Github: https://github.com/makeplane/plane
 
 APP="Plane"
 var_tags="${var_tags:-project-management}"
@@ -57,10 +57,11 @@ function update_script() {
     $STD pnpm turbo run build --filter=web --filter=admin --filter=space --filter=live
     msg_ok "Rebuilt Frontend"
 
+    PYTHON_VERSION="3.12" UV_PROJECT_DIR="/opt/plane/apps/api" setup_uv
+
     msg_info "Updating Python Dependencies"
     cd /opt/plane/apps/api
-    export VIRTUAL_ENV=/opt/plane-venv
-    $STD uv pip install --upgrade -r requirements/production.txt
+    UV_PROJECT_ENVIRONMENT=/opt/plane-venv $STD uv sync --locked --no-default-groups --group production
     msg_ok "Updated Python Dependencies"
 
     msg_info "Running Migrations"

@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../core}/core/build.func"
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
-
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Masked-Kunsiquat
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
 # Source: https://www.espocrm.com/ | Github: https://github.com/espocrm/espocrm
 
 APP="EspoCRM"
@@ -40,6 +39,7 @@ function update_script() {
     systemctl stop nginx cron php8.4-fpm
     msg_ok "Stopped Services"
 
+    PHP_VERSION="8.4" PHP_FPM="YES" PHP_MODULE="ldap" setup_php
     CLEAN_INSTALL=1 CLEAN_INSTALL_KEEP="data custom client/custom" fetch_and_deploy_gh_release "espo-crm" "espocrm/espocrm" "prebuild" "latest" "/opt/espocrm" "EspoCRM-*.zip"
 
     msg_info "Migrating EspoCRM"

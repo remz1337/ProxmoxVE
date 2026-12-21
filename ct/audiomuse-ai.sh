@@ -3,8 +3,8 @@ _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../cor
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/NeptuneHub/AudioMuse-AI
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://neptunehub.github.io/AudioMuse-AI/ | Github: https://github.com/NeptuneHub/AudioMuse-AI
 
 APP="AudioMuse-AI"
 var_tags="${var_tags:-music;ai}"
@@ -56,6 +56,7 @@ function update_script() {
       ;;
     esac
 
+    PYTHON_VERSION="3.12" setup_uv
     msg_info "Updating Python Environment (${AUDIOMUSE_BACKEND})"
     cd /opt/audiomuse-ai
     $STD uv venv --clear --seed --python "$PY_VERSION" /opt/audiomuse-ai/.venv

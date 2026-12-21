@@ -4,7 +4,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Slaviša Arežina (tremor021)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/cryptpad/cryptpad
+# Source: https://cryptpad.org/ | Github: https://github.com/cryptpad/cryptpad
 
 APP="CryptPad"
 var_tags="${var_tags:-docs;office}"
@@ -33,6 +33,8 @@ function update_script() {
   # Updates to 2026.10.0 finished without infra.js; run them again so it gets written
   [[ -f /opt/cryptpad/config/infra.example.js && ! -f /opt/cryptpad/config/infra.js ]] && rm -f ~/.cryptpad
   if check_for_gh_release "cryptpad" "cryptpad/cryptpad"; then
+    NODE_VERSION="22" setup_nodejs
+
     msg_info "Stopping Service"
     systemctl stop cryptpad
     msg_ok "Stopped Service"

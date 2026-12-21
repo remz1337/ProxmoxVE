@@ -4,7 +4,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Slaviša Arežina (tremor021)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/Casvt/Kapowarr
+# Source: https://casvt.github.io/Kapowarr/ | Github: https://github.com/Casvt/Kapowarr
 
 APP="Kapowarr"
 var_tags="${var_tags:-Arr}"
@@ -31,7 +31,7 @@ function update_script() {
     exit
   fi
 
-  setup_uv
+  PYTHON_VERSION="3.12" setup_uv
 
   if check_for_gh_release "kapowarr" "Casvt/Kapowarr"; then
     msg_info "Stopping Service"

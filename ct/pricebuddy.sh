@@ -3,8 +3,8 @@ _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../cor
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/jez500/pricebuddy
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://pricebuddy.jez.me/ | Github: https://github.com/jez500/pricebuddy
 
 APP="PriceBuddy"
 var_tags="${var_tags:-shopping;price-tracker}"
@@ -36,6 +36,7 @@ function update_script() {
     systemctl stop pricebuddy-worker
     msg_ok "Stopped PriceBuddy Worker"
 
+    PHP_VERSION="8.5" PHP_FPM="YES" PHP_MEMORY_LIMIT="2048M" setup_php
     setup_composer
     NODE_VERSION="22" setup_nodejs
 

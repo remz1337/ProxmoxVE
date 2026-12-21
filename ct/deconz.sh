@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../core}/core/build.func"
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
-# Copyright (c) 2021-2026 tteck
+# Copyright (c) 2021-2026 tteck | community-scripts ORG
 # Author: tteck (tteckster)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
 # Source: https://www.phoscon.de/en/conbee2/software#deconz
@@ -32,6 +32,8 @@ function update_script() {
   msg_info "Updating deCONZ"
   apt_update_safe
   $STD apt upgrade -y
+  setcap -r /usr/bin/deCONZ 2>/dev/null || true
+  systemctl restart deconz
   msg_ok "Updated deCONZ"
   msg_ok "Updated successfully!"
   exit

@@ -4,7 +4,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Slaviša Arežina (tremor021)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/Hosteroid/domain-monitor
+# Source: https://www.hosteroid.uk/ | Github: https://github.com/Hosteroid/domain-monitor
 
 APP="Domain-Monitor"
 var_tags="${var_tags:-proxy}"
@@ -46,6 +46,7 @@ function update_script() {
 
     create_backup /opt/domain-monitor/.env
 
+    PHP_VERSION="8.4" PHP_APACHE="YES" PHP_FPM="YES" setup_php
     setup_composer
     CLEAN_INSTALL=1 fetch_and_deploy_gh_release "domain-monitor" "Hosteroid/domain-monitor" "prebuild" "latest" "/opt/domain-monitor" "domain-monitor-v*.zip"
 

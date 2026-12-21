@@ -3,8 +3,8 @@ _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../cor
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/bookorbit/bookorbit
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://bookorbit.app/ | Github: https://github.com/bookorbit/bookorbit
 
 APP="BookOrbit"
 var_tags="${var_tags:-books;library;reading}"
@@ -48,6 +48,7 @@ function update_script() {
 
     $STD corepack prepare "pnpm@${PNPM_VERSION}" --activate
     $STD pnpm install --frozen-lockfile
+    $STD pnpm --filter @bookorbit/types run build
     # vite's bundler (rolldown) crashes at random on some builds, rolldown#10860.
     for attempt in 1 2 3; do
       $STD pnpm --filter client run build-only && break

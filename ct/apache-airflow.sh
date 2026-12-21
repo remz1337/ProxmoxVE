@@ -3,8 +3,8 @@ _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../cor
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/apache/airflow
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://airflow.apache.org/ | Github: https://github.com/apache/airflow
 
 APP="Apache-Airflow"
 var_tags="${var_tags:-workflow;scheduler;automation}"
@@ -45,6 +45,7 @@ function update_script() {
 
   create_backup /opt/airflow/.env
 
+  PYTHON_VERSION="3.12" setup_uv
   msg_info "Updating Apache Airflow to ${LATEST}"
   $STD uv pip install --python /opt/airflow/.venv/bin/python \
     "apache-airflow[postgres,fab]==${LATEST}" \

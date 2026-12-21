@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../core}/core/build.func"
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
-# Copyright (c) 2021-2026 tteck
+# Copyright (c) 2021-2026 tteck | community-scripts ORG
 # Author: tteck (tteckster)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
 # Source: https://js.wiki/ | Github: https://github.com/requarks/wiki
@@ -45,11 +45,9 @@ function update_script() {
       restore_backup
 
       cd /opt/wikijs/backend
-      if [[ "$(arch_resolve)" == "arm64" ]]; then
-        msg_info "Building Wiki.js Dependencies"
-        $STD npm ci --omit=dev
-        msg_ok "Built Wiki.js Dependencies"
-      fi
+      msg_info "Installing Wiki.js Dependencies"
+      $STD npm ci --omit=dev
+      msg_ok "Installed Wiki.js Dependencies"
       if [[ "$PUPPETEER_INSTALLED" == "true" ]]; then
         msg_info "Reinstalling Puppeteer"
         $STD npm install --no-save --force --include=optional --no-ignore-scripts --no-audit --no-fund "puppeteer@$(sed -n 's/^installVersion: *//p' modules/extensions/puppeteer/definition.yml)"
@@ -88,7 +86,7 @@ function update_script() {
     msg_info "Restoring Data"
     cp -R /opt/wikijs-backup/* /opt/wikijs
     if [[ "$SQLITE_INSTALL" == "true" ]]; then
-      $STD npm rebuild sqlite3
+      $STD npm --prefix /opt/wikijs rebuild sqlite3
     fi
     rm -rf /opt/wikijs-backup
     msg_ok "Restored Data"

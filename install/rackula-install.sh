@@ -2,8 +2,8 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: gVNS (ggfevans)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/RackulaLives/Rackula
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://racku.la/ | Github: https://github.com/RackulaLives/Rackula
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color

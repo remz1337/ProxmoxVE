@@ -2,8 +2,8 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/ridafkih/keeper.sh
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://www.keeper.sh/ | Github: https://github.com/ridafkih/keeper.sh
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color
@@ -59,6 +59,9 @@ GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 MICROSOFT_CLIENT_ID=
 MICROSOFT_CLIENT_SECRET=
+COMMIT_SHA=v$(cat ~/.keeper)
+VERSION=$(cat ~/.keeper)
+ICU_TIMEZONE_FILES_DIR=/opt/keeper/docker/icu-timezone
 EOF
 chmod 600 /opt/keeper_data/.env
 msg_ok "Configured Keeper"

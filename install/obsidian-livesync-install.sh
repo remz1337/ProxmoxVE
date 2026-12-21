@@ -2,7 +2,7 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
 # Source: https://github.com/vrtmrz/obsidian-livesync | https://couchdb.apache.org/
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
@@ -60,6 +60,8 @@ admin = ${COUCHDB_PASSWORD}
 bind_address = 0.0.0.0
 port = 5984
 max_http_request_size = 4294967296
+require_valid_user = true
+enable_cors = true
 
 [chttpd_auth]
 require_valid_user = true

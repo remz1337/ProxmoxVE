@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../core}/core/build.func"
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
-
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: johanngrobe
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/oss-apps/split-pro
+# Source: https://splitpro.app/ | Github: https://github.com/oss-apps/split-pro
 
 APP="Split-Pro"
 var_tags="${var_tags:-finance;expense-sharing}"
@@ -32,6 +31,8 @@ function update_script() {
   fi
 
   if check_for_gh_release "split-pro" "oss-apps/split-pro"; then
+    NODE_VERSION="22" NODE_MODULE="pnpm" setup_nodejs
+
     msg_info "Stopping Service"
     systemctl stop split-pro
     msg_ok "Stopped Service"

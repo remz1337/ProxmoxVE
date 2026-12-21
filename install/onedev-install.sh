@@ -3,7 +3,7 @@
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: kristocopani
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://onedev.io/
+# Source: https://onedev.io/ | Github: https://github.com/theonedev/onedev
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color

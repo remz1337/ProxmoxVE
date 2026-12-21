@@ -30,7 +30,13 @@ function update_script() {
     msg_error "No ${APP} Installation Found!"
     exit
   fi
+  if [[ "$(get_os_info codename)" == "bookworm" ]]; then
+    msg_error "ConvertX needs dasel and resvg, which Debian 12 does not package. Upgrade the container to Debian 13 (Trixie) before updating."
+    exit 238
+  fi
   if check_for_gh_release "ConvertX" "C4illin/ConvertX"; then
+    NODE_VERSION="22" NODE_MODULE="bun" setup_nodejs
+
     msg_info "Stopping Service"
     systemctl stop convertx
     msg_ok "Stopped Service"

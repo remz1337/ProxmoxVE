@@ -3,8 +3,8 @@ _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../cor
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/timothepoznanski/poznote
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://poznote.com/ | Github: https://github.com/timothepoznanski/poznote
 
 APP="Poznote"
 var_tags="${var_tags:-notes;documentation;php}"
@@ -39,6 +39,7 @@ function update_script() {
 
     create_backup /var/www/html/data
 
+    PHP_VERSION="8.5" PHP_FPM="YES" setup_php
     CLEAN_INSTALL=1 fetch_and_deploy_gh_release "poznote" "timothepoznanski/poznote" "tarball"
 
     msg_info "Deploying New Version"
@@ -122,6 +123,7 @@ server {
 
     location ~ \.php$ {
         include fastcgi_params;
+        fastcgi_param HTTP_HOST \$http_host;
         fastcgi_pass unix:${PHP_SOCK};
         fastcgi_param SCRIPT_FILENAME \$document_root\$fastcgi_script_name;
         fastcgi_param DOCUMENT_ROOT \$document_root;

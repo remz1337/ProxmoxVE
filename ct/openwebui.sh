@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../core}/core/build.func"
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
-# Copyright (c) 2021-2026 tteck
+# Copyright (c) 2021-2026 tteck | community-scripts ORG
 # Author: tteck | Co-Author: havardthom | Co-Author: Slaviša Arežina (tremor021)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://openwebui.com/
+# Source: https://openwebui.com/ | Github: https://github.com/ollama/ollama
 
 APP="Open WebUI"
 var_tags="${var_tags:-ai;interface}"
@@ -101,21 +101,29 @@ EOF
   if [ -x "/usr/bin/ollama" ]; then
     msg_info "Checking for Ollama Update"
     if check_for_gh_release "ollama-com" "ollama/ollama"; then
-      msg_info "Stopping Ollama Service"
-      systemctl stop ollama
-      msg_ok "Stopped Service"
-
-      rm -rf /usr/lib/ollama /usr/bin/ollama
-      if ! fetch_and_deploy_gh_release "ollama-com" "ollama/ollama" "prebuild" "latest" "/usr/lib/ollama" "ollama-linux-$(arch_resolve).tar.zst"; then
-        msg_error "Ollama download or deployment failed – check network connectivity and GitHub API availability"
+      rm -rf /usr/lib/ollama.new
+      mkdir -p /usr/lib/ollama.new
+      if ! fetch_and_deploy_gh_release "ollama-com" "ollama/ollama" "prebuild" "latest" "/usr/lib/ollama.new" "ollama-linux-$(arch_resolve).tar.zst"; then
+        rm -rf /usr/lib/ollama.new
+        msg_error "Ollama download or deployment failed – check network connectivity and GitHub API availability (installed Ollama left unchanged)"
       else
-        ln -sf /usr/lib/ollama/bin/ollama /usr/bin/ollama
-        msg_ok "Updated Ollama to ${CHECK_UPDATE_RELEASE}"
-      fi
+        msg_info "Stopping Ollama Service"
+        systemctl stop ollama
+        msg_ok "Stopped Service"
 
-      msg_info "Starting Ollama Service"
-      systemctl start ollama
-      msg_ok "Started Service"
+        rm -rf /usr/lib/ollama.old
+        if [[ -d /usr/lib/ollama ]]; then
+          mv /usr/lib/ollama /usr/lib/ollama.old
+        fi
+        mv /usr/lib/ollama.new /usr/lib/ollama
+        ln -sf /usr/lib/ollama/bin/ollama /usr/bin/ollama
+        rm -rf /usr/lib/ollama.old
+        msg_ok "Updated Ollama to ${CHECK_UPDATE_RELEASE}"
+
+        msg_info "Starting Ollama Service"
+        systemctl start ollama
+        msg_ok "Started Service"
+      fi
     fi
   fi
 

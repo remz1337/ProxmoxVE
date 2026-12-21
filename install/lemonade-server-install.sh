@@ -2,8 +2,8 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Jamie (jamiej)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/lemonade-sdk/lemonade
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://lemonade-server.ai/ | Github: https://github.com/lemonade-sdk/lemonade
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color

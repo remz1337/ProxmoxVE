@@ -3,8 +3,8 @@ _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../cor
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/ShokoAnime/ShokoServer
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://shokoanime.com/ | Github: https://github.com/ShokoAnime/ShokoServer
 
 APP="Shoko"
 var_tags="${var_tags:-media;anime}"
@@ -31,6 +31,12 @@ function update_script() {
     exit
   fi
 
+  local runtime_installed=false
+  if ! is_package_installed "aspnetcore-runtime-10.0"; then
+    DOTNET_VERSION="10" DOTNET_TYPE="aspnetcore" setup_dotnet
+    runtime_installed=true
+  fi
+
   if check_for_gh_release "shoko" "ShokoAnime/ShokoServer"; then
     msg_info "Stopping Service"
     systemctl stop shoko
@@ -43,6 +49,8 @@ function update_script() {
     systemctl start shoko
     msg_ok "Started Service"
     msg_ok "Updated successfully!"
+  elif [[ "$runtime_installed" == true ]] && systemctl is-failed --quiet shoko; then
+    systemctl start shoko
   fi
   exit
 }

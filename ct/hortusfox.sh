@@ -3,8 +3,8 @@ _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../cor
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ) | Co-Author: Tom Frenzel (tomfrenzel)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/danielbrendel/hortusfox-web
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://www.hortusfox.com/ | Github: https://github.com/danielbrendel/hortusfox-web
 
 APP="HortusFox"
 var_tags="${var_tags:-plants}"
@@ -61,6 +61,7 @@ function update_script() {
       /opt/hortusfox/public/img \
       /opt/hortusfox/public/themes
 
+    PHP_VERSION="8.3" PHP_APACHE="YES" setup_php
     CLEAN_INSTALL=1 CLEAN_INSTALL_KEEP="public/attachments public/backup public/exports public/snd" fetch_and_deploy_gh_release "hortusfox" "danielbrendel/hortusfox-web" "tarball"
     restore_backup
 

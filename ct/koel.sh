@@ -32,12 +32,15 @@ function update_script() {
   fi
 
   if check_for_gh_release "koel" "koel/koel"; then
+    NODE_VERSION="22" NODE_MODULE="pnpm" setup_nodejs
+
     msg_info "Stopping Services"
     systemctl stop nginx php8.4-fpm
     msg_ok "Stopped Services"
 
     create_backup /opt/koel/.env /opt/koel/storage /opt/koel/public/img
 
+    PHP_VERSION="8.4" PHP_FPM="YES" setup_php
     CLEAN_INSTALL=1 fetch_and_deploy_gh_release "koel" "koel/koel" "prebuild" "latest" "/opt/koel" "koel-*.tar.gz"
 
     restore_backup

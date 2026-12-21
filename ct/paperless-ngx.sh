@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../core}/core/build.func"
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
-# Copyright (c) 2021-2026 tteck
+# Copyright (c) 2021-2026 tteck | community-scripts ORG
 # Author: tteck (tteckster)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
 # Source: https://docs.paperless-ngx.com/ | Github: https://github.com/paperless-ngx/paperless-ngx
@@ -63,7 +63,7 @@ function update_script() {
       echo -e "${GATEWAY}${BGN}https://docs.paperless-ngx.com/migration-v3/#encryption-support${CL}"
       msg_warn "Before continuing make sure that you do not use encryption or have decrypted all documents."
       echo ""
-      if [[ "${PHS_SILENT:-0}" == "1" ]]; then
+      if is_unattended; then
         msg_warn "Paperless-ngx v3 migration detected - skipping update, requires an interactive run"
         exit 75
       fi
@@ -75,7 +75,7 @@ function update_script() {
       fi
     fi
 
-    if [[ "${PHS_SILENT:-0}" == "1" ]] && ! grep -q "uv run" /etc/systemd/system/paperless-webserver.service; then
+    if is_unattended && ! grep -q "uv run" /etc/systemd/system/paperless-webserver.service; then
       msg_warn "Paperless-ngx uv migration detected - skipping update, requires an interactive run"
       exit 75
     fi
@@ -228,10 +228,9 @@ EOF
     else
       BRIDGE_UPDATE=1
       msg_warn "You are about to migrate your Paperless-ngx installation to uv!"
-      msg_custom "🔒" "It is strongly recommended to take a Proxmox snapshot first:"
-      echo -e "   1. Stop the container:  pct stop <CTID>"
-      echo -e "   2. Create a snapshot:  pct snapshot <CTID> pre-paperless-uv-migration"
-      echo -e "   3. Start the container again\n"
+      msg_custom "🔒" "It is strongly recommended to take a snapshot on the host first:"
+      echo -e "   Proxmox:  pct snapshot <CTID> pre-paperless-uv-migration"
+      echo -e "   Incus:    incus snapshot create <name> pre-paperless-uv-migration\n"
 
       read -rp "Have you created a snapshot? [y/N]: " confirm
       if [[ ! "$confirm" =~ ^([yY]|[yY][eE][sS])$ ]]; then

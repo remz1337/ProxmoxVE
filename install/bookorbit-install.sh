@@ -2,8 +2,8 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/bookorbit/bookorbit
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://bookorbit.app/ | Github: https://github.com/bookorbit/bookorbit
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color
@@ -33,6 +33,7 @@ PNPM_VERSION=$(jq -r '.packageManager | ltrimstr("pnpm@")' /opt/bookorbit/packag
 
 $STD corepack prepare "pnpm@${PNPM_VERSION}" --activate
 $STD pnpm install --frozen-lockfile
+$STD pnpm --filter @bookorbit/types run build
 # vite's bundler (rolldown) crashes at random on some builds, rolldown#10860.
 for attempt in 1 2 3; do
   $STD pnpm --filter client run build-only && break

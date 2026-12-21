@@ -4,7 +4,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Slaviša Arežina (tremor021)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/hakimel/reveal.js
+# Source: https://revealjs.com/ | Github: https://github.com/hakimel/reveal.js
 
 APP="RevealJS"
 var_tags="${var_tags:-presentation}"
@@ -31,6 +31,8 @@ function update_script() {
   fi
 
   if check_for_gh_release "revealjs" "hakimel/reveal.js"; then
+    NODE_VERSION="22" setup_nodejs
+
     msg_info "Stopping Service"
     systemctl stop revealjs
     msg_ok "Stopped Service"

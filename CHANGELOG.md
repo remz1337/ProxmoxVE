@@ -1,6 +1,6 @@
 ﻿<div align="center">
   <a href="#">
-    <img src="https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/.github/assets/logo.png" height="100px" />
+    <img src="https://raw.githubusercontent.com/remz1337/ProxmoxVE/remz/.github/assets/logo.png" height="100px" />
  </a>
 </div>
 <h1 align="center">Changelog</h1>
@@ -9,6 +9,24 @@
 
 > [!CAUTION]
 Exercise vigilance regarding copycat or coat-tailing sites that seek to exploit the project's popularity for potentially malicious purposes.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -141,7 +159,14 @@ Exercise vigilance regarding copycat or coat-tailing sites that seek to exploit 
 
 
 <details>
-<summary><h4>November (7 entries)</h4></summary>
+<summary><h4>December (19 entries)</h4></summary>
+
+[View December 2026 Changelog](.github/changelogs/2026/12.md)
+
+</details>
+
+<details>
+<summary><h4>November (30 entries)</h4></summary>
 
 [View November 2026 Changelog](.github/changelogs/2026/11.md)
 
@@ -581,853 +606,845 @@ Exercise vigilance regarding copycat or coat-tailing sites that seek to exploit 
 
 </details>
 
-## 2026-11-10
+## 2026-12-20
+
+### 🆕 New Scripts
+
+  - TryPost [@MickLesk](https://github.com/MickLesk) ([#19514](https://github.com/community-scripts/ProxmoxVE/pull/19514))
 
 ### 🚀 Updated Scripts
 
   - #### 🐞 Bug Fixes
 
-    - writefreely: Force symbolic link update [@michelroegl-brunner](https://github.com/michelroegl-brunner) ([#18588](https://github.com/community-scripts/ProxmoxVE/pull/18588))
-    - openproject: start memcached when IPv6 is disabled [@MickLesk](https://github.com/MickLesk) ([#18584](https://github.com/community-scripts/ProxmoxVE/pull/18584))
-    - homeassistant.sh: Update pip install command for runlike [@Zajsoft](https://github.com/Zajsoft) ([#18583](https://github.com/community-scripts/ProxmoxVE/pull/18583))
-    - Tunarr: fix install and update for the new release layout and latest ErsatzTV-ffmpeg [@chrisbenincasa](https://github.com/chrisbenincasa) ([#18577](https://github.com/community-scripts/ProxmoxVE/pull/18577))
+    - MyIP: rebuild the app and preserve local data on update [@karl-oscar233](https://github.com/karl-oscar233) ([#19513](https://github.com/community-scripts/ProxmoxVE/pull/19513))
+    - TRIP: rebuild the virtual environment and keep settings on update [@karl-oscar233](https://github.com/karl-oscar233) ([#19507](https://github.com/community-scripts/ProxmoxVE/pull/19507))
+    - truenas-vm: update ISO lookup to include next year [@juronja](https://github.com/juronja) ([#19512](https://github.com/community-scripts/ProxmoxVE/pull/19512))
+    - pricebuddy: bump PHP to 8.5 [@4evour](https://github.com/4evour) ([#19511](https://github.com/community-scripts/ProxmoxVE/pull/19511))
+    - mail-archiver: keep the new version and new settings on update [@MickLesk](https://github.com/MickLesk) ([#19503](https://github.com/community-scripts/ProxmoxVE/pull/19503))
 
-### 💾 Core
+  - #### 🔧 Refactor
 
-  - fix: keep a script's config file when a package installs it [@MickLesk](https://github.com/MickLesk) ([core#226](https://github.com/community-scripts/core/pull/226))
-- fix: flush the image before importing a VM disk [@michelroegl-brunner](https://github.com/michelroegl-brunner) ([core#223](https://github.com/community-scripts/core/pull/223))
+    - Add website and GitHub URLs to Source lines [@CrazyWolf13](https://github.com/CrazyWolf13) ([#19496](https://github.com/community-scripts/ProxmoxVE/pull/19496))
+
+## 2026-12-19
+
+### 🚀 Updated Scripts
+
+  - #### 🐞 Bug Fixes
+
+    - PinePods: install Python dependencies with uv sync [@johanngrobe](https://github.com/johanngrobe) ([#19491](https://github.com/community-scripts/ProxmoxVE/pull/19491))
+
+  - #### 🔧 Refactor
+
+    - Immich: add the Jellyfin repository if it is missing [@MickLesk](https://github.com/MickLesk) ([#19502](https://github.com/community-scripts/ProxmoxVE/pull/19502))
+    - Standardize script headers [@CrazyWolf13](https://github.com/CrazyWolf13) ([#19494](https://github.com/community-scripts/ProxmoxVE/pull/19494))
 
 ### 📂 Github
 
-  - pr-script-test: pre-answer prompt variables built in a loop [@michelroegl-brunner](https://github.com/michelroegl-brunner) ([#18596](https://github.com/community-scripts/ProxmoxVE/pull/18596))
-- Build PR scripts on a Proxmox test host via /test [@michelroegl-brunner](https://github.com/michelroegl-brunner) ([#18594](https://github.com/community-scripts/ProxmoxVE/pull/18594))
+  - CI: pin script headers and the _cs_boot lines [@CrazyWolf13](https://github.com/CrazyWolf13) ([#19495](https://github.com/community-scripts/ProxmoxVE/pull/19495))
 
-## 2026-11-09
+## 2026-12-18
+
+### 🆕 New Scripts
+
+  - Kali Linux VM ([#19489](https://github.com/community-scripts/ProxmoxVE/pull/19489))
+  - EasyAppointments [@MickLesk](https://github.com/MickLesk) ([#19488](https://github.com/community-scripts/ProxmoxVE/pull/19488))
 
 ### 🚀 Updated Scripts
 
   - #### 🐞 Bug Fixes
 
-    - zipline: Update RAM to 3GB [@github-actions[bot]](https://github.com/github-actions[bot]) ([#18569](https://github.com/community-scripts/ProxmoxVE/pull/18569))
-    - OpenObserve: record installed version, drop killall ExecStop [@BadFlo](https://github.com/BadFlo) ([#18566](https://github.com/community-scripts/ProxmoxVE/pull/18566))
-    - OpenObserve: extract release tarball with --no-same-owner [@BadFlo](https://github.com/BadFlo) ([#18564](https://github.com/community-scripts/ProxmoxVE/pull/18564))
-    - Immich: download before stopping, and clear maintenance mode after an interrupted update [@angusmaul](https://github.com/angusmaul) ([#18553](https://github.com/community-scripts/ProxmoxVE/pull/18553))
-    - cinephage: bump Node.js from 24 to 26 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#18374](https://github.com/community-scripts/ProxmoxVE/pull/18374))
-    - kan: bump Node.js from 20 to 24 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#18549](https://github.com/community-scripts/ProxmoxVE/pull/18549))
-    - myip: bump Node.js from 24 to 26 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#18550](https://github.com/community-scripts/ProxmoxVE/pull/18550))
+    - Omada: cleanup - drop the legacy libssl1.1 install for MongoDB 8.0 [@karl-oscar233](https://github.com/karl-oscar233) ([#19492](https://github.com/community-scripts/ProxmoxVE/pull/19492))
+    - Vaultwarden: allow Alpine service to traverse TLS key directory [@thetinyagent](https://github.com/thetinyagent) ([#19462](https://github.com/community-scripts/ProxmoxVE/pull/19462))
+    - Wazuh: default to 8 GB RAM [@MickLesk](https://github.com/MickLesk) ([#19475](https://github.com/community-scripts/ProxmoxVE/pull/19475))
+    - Rauthy: generate the translation bundles before building [@MickLesk](https://github.com/MickLesk) ([#19476](https://github.com/community-scripts/ProxmoxVE/pull/19476))
+
+  - #### ✨ New Features
+
+    - feat(pelican-panel): support X-Forwarded-Proto in Apache config [@palette-dev](https://github.com/palette-dev) ([#19458](https://github.com/community-scripts/ProxmoxVE/pull/19458))
+    - Immich: bump to v4.0.0 [@MickLesk](https://github.com/MickLesk) ([#19366](https://github.com/community-scripts/ProxmoxVE/pull/19366))
 
   - #### 🔧 Refactor
 
-    - security: remove hardcoded credentials in several scripts [@MickLesk](https://github.com/MickLesk) ([#18572](https://github.com/community-scripts/ProxmoxVE/pull/18572))
-    - yuvomi: install from the attested release asset [@ulsklyc](https://github.com/ulsklyc) ([#18554](https://github.com/community-scripts/ProxmoxVE/pull/18554))
-
-### 🗑️ Deleted Scripts
-
-  - coolify: delete old ct / its an addon [@michelroegl-brunner](https://github.com/michelroegl-brunner) ([#18562](https://github.com/community-scripts/ProxmoxVE/pull/18562))
+    - go2rtc: update the binary the service runs [@MickLesk](https://github.com/MickLesk) ([#19487](https://github.com/community-scripts/ProxmoxVE/pull/19487))
 
 ### 💾 Core
 
-  - core: detect GPUs by their PCI class, not by text anywhere in the line [@MickLesk](https://github.com/MickLesk) ([core#221](https://github.com/community-scripts/core/pull/221))
-- core: load an app's own settings from its .vars file [@MickLesk](https://github.com/MickLesk) ([core#216](https://github.com/community-scripts/core/pull/216))
+  - Report tools and add-ons that arm catch_errors after their telemetry [@MickLesk](https://github.com/MickLesk) ([core#356](https://github.com/community-scripts/core/pull/356))
+
+### 🧰 Tools
+
+  - pgAdmin (Addon) ([#19485](https://github.com/community-scripts/ProxmoxVE/pull/19485))
+
+  - #### 🐞 Bug Fixes
+
+    - PBS Post Install: install whiptail when it is missing [@MickLesk](https://github.com/MickLesk) ([#19486](https://github.com/community-scripts/ProxmoxVE/pull/19486))
+
+## 2026-12-17
+
+### 🚀 Updated Scripts
+
+  - #### 🐞 Bug Fixes
+
+    - Splunk Enterprise: let Splunk generate splunk-launch.conf and set unit name [@rcastley](https://github.com/rcastley) ([#19472](https://github.com/community-scripts/ProxmoxVE/pull/19472))
+    - netalertx: set NETALERTX_PLUGINS_LOG so the SYNC hub processes node data [@ndsrf](https://github.com/ndsrf) ([#19469](https://github.com/community-scripts/ProxmoxVE/pull/19469))
+    - SoulSync: keep the video and audiobook databases in data/ [@MickLesk](https://github.com/MickLesk) ([#19465](https://github.com/community-scripts/ProxmoxVE/pull/19465))
+    - Lychee: do not build the optimize cache on update [@MickLesk](https://github.com/MickLesk) ([#19464](https://github.com/community-scripts/ProxmoxVE/pull/19464))
+
+  - #### 🔧 Refactor
+
+    - LibreChat: update Meilisearch on update [@MickLesk](https://github.com/MickLesk) ([#19466](https://github.com/community-scripts/ProxmoxVE/pull/19466))
+    - BentoPDF: disable the nginx package service on update [@MickLesk](https://github.com/MickLesk) ([#19467](https://github.com/community-scripts/ProxmoxVE/pull/19467))
+
+### 💾 Core
+
+  - Ask the website for a script's status instead of PocketBase [@MickLesk](https://github.com/MickLesk) ([core#355](https://github.com/community-scripts/core/pull/355))
 
 ### 🧰 Tools
 
   - #### 🐞 Bug Fixes
 
-    - IP-Tag: filter guest-agent IPs by CIDR before limiting to 3 [@mazelado](https://github.com/mazelado) ([#18537](https://github.com/community-scripts/ProxmoxVE/pull/18537))
+    - update-lxcs: leave apt's error at the end of the output [@MickLesk](https://github.com/MickLesk) ([#19468](https://github.com/community-scripts/ProxmoxVE/pull/19468))
 
-## 2026-11-08
-
-### 🆕 New Scripts
-
-  - Chatto ([#18521](https://github.com/community-scripts/ProxmoxVE/pull/18521))
-- Firefox-Syncserver ([#18520](https://github.com/community-scripts/ProxmoxVE/pull/18520))
+## 2026-12-16
 
 ### 🚀 Updated Scripts
 
+  - #### 🐞 Bug Fixes
+
+    - Wazuh: stay on the 4.x line [@MickLesk](https://github.com/MickLesk) ([#19454](https://github.com/community-scripts/ProxmoxVE/pull/19454))
+
+  - #### ✨ New Features
+
+    - Zabbix: offer 8.0 LTS and take the version from var_zabbix_version [@MickLesk](https://github.com/MickLesk) ([#19455](https://github.com/community-scripts/ProxmoxVE/pull/19455))
+
   - #### 🔧 Refactor
 
-    - Immich: do not clone libjxl's testdata [@MickLesk](https://github.com/MickLesk) ([#18539](https://github.com/community-scripts/ProxmoxVE/pull/18539))
-    - Databasus: build 3.65 and ship the verification agent [@MickLesk](https://github.com/MickLesk) ([#18500](https://github.com/community-scripts/ProxmoxVE/pull/18500))
+    - Immich: bump to v3.4.3 [@MickLesk](https://github.com/MickLesk) ([#19463](https://github.com/community-scripts/ProxmoxVE/pull/19463))
+
+## 2026-12-15
+
+### 🚀 Updated Scripts
+
+  - #### 🐞 Bug Fixes
+
+    - yuvomi: keep local backups across updates [@ulsklyc](https://github.com/ulsklyc) ([#19451](https://github.com/community-scripts/ProxmoxVE/pull/19451))
+    - BunkerWeb: upgrade nginx along with bunkerweb [@MickLesk](https://github.com/MickLesk) ([#19448](https://github.com/community-scripts/ProxmoxVE/pull/19448))
+    - Pocket ID: read the journal without a pipe in the v3 upgrade check [@MickLesk](https://github.com/MickLesk) ([#19445](https://github.com/community-scripts/ProxmoxVE/pull/19445))
+    - Poznote: keep the port in HTTP_HOST after an update [@MickLesk](https://github.com/MickLesk) ([#19446](https://github.com/community-scripts/ProxmoxVE/pull/19446))
+    - Homebridge: set UPDATE_HOMEBRIDGE_FORCE for the package upgrade [@MickLesk](https://github.com/MickLesk) ([#19439](https://github.com/community-scripts/ProxmoxVE/pull/19439))
+
+  - #### 🔧 Refactor
+
+    - Immich: compare the testing package versions instead of grepping them [@MickLesk](https://github.com/MickLesk) ([#19438](https://github.com/community-scripts/ProxmoxVE/pull/19438))
+    - AdventureLog: start the frontend through start.js [@MickLesk](https://github.com/MickLesk) ([#19440](https://github.com/community-scripts/ProxmoxVE/pull/19440))
 
 ### 💾 Core
 
-  - fix: a closed console no longer ends a running setup | ERR trap fixes | check VM ID before creating [@MickLesk](https://github.com/MickLesk) ([core#219](https://github.com/community-scripts/core/pull/219))
+  - security: ask before running scripts from an unofficial repository [@MickLesk](https://github.com/MickLesk) ([core#352](https://github.com/community-scripts/core/pull/352))
+  - feat: show script menus as a dialog that can be cancelled [@MickLesk](https://github.com/MickLesk) ([core#353](https://github.com/community-scripts/core/pull/353))
+  - check_for_release: use the designated release for a tag prefix when it carries the prefix [@mandishshah](https://github.com/mandishshah) ([core#342](https://github.com/community-scripts/core/pull/342))
 
 ### 🧰 Tools
 
   - #### 🐞 Bug Fixes
 
-    - update-apps: keep the backup alive on a closed console, stop before restoring [@MickLesk](https://github.com/MickLesk) ([#18540](https://github.com/community-scripts/ProxmoxVE/pull/18540))
-    - clean-lxcs: run with sh and keep going when one container fails [@MickLesk](https://github.com/MickLesk) ([#18538](https://github.com/community-scripts/ProxmoxVE/pull/18538))
-    - update-lxcs: keep going when one container fails [@MickLesk](https://github.com/MickLesk) ([#18541](https://github.com/community-scripts/ProxmoxVE/pull/18541))
+    - clean-lxcs: wait for the apt lists lock [@MickLesk](https://github.com/MickLesk) ([#19437](https://github.com/community-scripts/ProxmoxVE/pull/19437))
 
-## 2026-11-07
-
-### 🆕 New Scripts
-
-  - EspoCRM ([#18519](https://github.com/community-scripts/ProxmoxVE/pull/18519))
+## 2026-12-14
 
 ### 🚀 Updated Scripts
 
   - #### 🐞 Bug Fixes
 
-    - RomM: emit player isolation headers from the serving location [@adotagarwal](https://github.com/adotagarwal) ([#18511](https://github.com/community-scripts/ProxmoxVE/pull/18511))
+    - CheckMK: skip update if already on latest version [@ethillias-spec](https://github.com/ethillias-spec) ([#19427](https://github.com/community-scripts/ProxmoxVE/pull/19427))
+    - CommaFeed: use single jvm package for 8.0.0 [@michelroegl-brunner](https://github.com/michelroegl-brunner) ([#19430](https://github.com/community-scripts/ProxmoxVE/pull/19430))
+    - Kimai: enable Apache mod_rewrite [@michelroegl-brunner](https://github.com/michelroegl-brunner) ([#19433](https://github.com/community-scripts/ProxmoxVE/pull/19433))
+    - SonarQube: fix repeated updates and nested data restore [@michelroegl-brunner](https://github.com/michelroegl-brunner) ([#19434](https://github.com/community-scripts/ProxmoxVE/pull/19434))
+    - karakeep: bump Node.js from 24 to 26 [@github-actions](https://github.com/apps/github-actions) ([#19419](https://github.com/community-scripts/ProxmoxVE/pull/19419))
+    - tubearchivist: bump Node.js from 24 to 26 [@github-actions](https://github.com/apps/github-actions) ([#19421](https://github.com/community-scripts/ProxmoxVE/pull/19421))
+    - langfuse: bump Node.js from 24 to 26 [@github-actions](https://github.com/apps/github-actions) ([#19420](https://github.com/community-scripts/ProxmoxVE/pull/19420))
 
   - #### 💥 Breaking Changes
 
-    - fix: gotenberg: update to v9 [@CrazyWolf13](https://github.com/CrazyWolf13) ([#18491](https://github.com/community-scripts/ProxmoxVE/pull/18491))
-
-### 💾 Core
-
-  - nvidia: close the hardware acceleration step when no GPU is usable | pin the whole NVIDIA userspace to the host's driver version [@MickLesk](https://github.com/MickLesk) ([core#215](https://github.com/community-scripts/core/pull/215))
-- fix: stage release downloads on disk, not in /tmp [@rcourtman](https://github.com/rcourtman) ([core#218](https://github.com/community-scripts/core/pull/218))
-- Minor fixes: restart php-fpm during sigpipe, Install jq for forge commands  [@MickLesk](https://github.com/MickLesk) ([core#213](https://github.com/community-scripts/core/pull/213))
-- incus: name the project restriction that refuses an Incus launch [@MickLesk](https://github.com/MickLesk) ([core#214](https://github.com/community-scripts/core/pull/214))
-
-## 2026-11-06
-
-### 🚀 Updated Scripts
-
-  - #### 🐞 Bug Fixes
-
-    - UmbrelOS-VM: report runs as ProxmoxVE, not DevScripts [@MickLesk](https://github.com/MickLesk) ([#18497](https://github.com/community-scripts/ProxmoxVE/pull/18497))
-    - Caddy: skip the xCaddy test build below 2 GB RAM [@MickLesk](https://github.com/MickLesk) ([#18472](https://github.com/community-scripts/ProxmoxVE/pull/18472))
-    - Thingsboard: keep the package defaults in thingsboard.conf [@MickLesk](https://github.com/MickLesk) ([#18499](https://github.com/community-scripts/ProxmoxVE/pull/18499))
-    - Nexterm: keep the extracted app out of the /tmp cleanup [@MickLesk](https://github.com/MickLesk) ([#18501](https://github.com/community-scripts/ProxmoxVE/pull/18501))
-    - PLANKA: run the service with node instead of nodemon [@MickLesk](https://github.com/MickLesk) ([#18503](https://github.com/community-scripts/ProxmoxVE/pull/18503))
-    - MeTube/Yubal: install Deno without its shell setup [@MickLesk](https://github.com/MickLesk) ([#18406](https://github.com/community-scripts/ProxmoxVE/pull/18406))
-    - OPNsense VM: size the temp space check to the unpacked image |  say why the EFI disk could not be allocated [@MickLesk](https://github.com/MickLesk) ([#18404](https://github.com/community-scripts/ProxmoxVE/pull/18404))
+    - Recyclarr: run v9 server with web UI [@michelroegl-brunner](https://github.com/michelroegl-brunner) ([#19431](https://github.com/community-scripts/ProxmoxVE/pull/19431))
 
   - #### 🔧 Refactor
 
-    - Technitium DNS: read the version from its GitHub releases [@MickLesk](https://github.com/MickLesk) ([#18425](https://github.com/community-scripts/ProxmoxVE/pull/18425))
+    - firefly: Update firefly php dependency [@SeDi343](https://github.com/SeDi343) ([#19435](https://github.com/community-scripts/ProxmoxVE/pull/19435))
 
 ### 💾 Core
 
-  - fix: spot same-filesystem bind mounts on Alpine [@rcourtman](https://github.com/rcourtman) ([core#212](https://github.com/community-scripts/core/pull/212))
-- fix: report a container that went down during setup, keep finished installs [@MickLesk](https://github.com/MickLesk) ([core#211](https://github.com/community-scripts/core/pull/211))
+  - Alpine-Tools: add create_self_signed_cert [@MickLesk](https://github.com/MickLesk) ([core#351](https://github.com/community-scripts/core/pull/351))
 
-### 📚 Documentation
-
-  - ci: reject DevScripts URLs in scripts [@MickLesk](https://github.com/MickLesk) ([#18498](https://github.com/community-scripts/ProxmoxVE/pull/18498))
-
-## 2026-11-05
-
-### 🚀 Updated Scripts
-
-  - #### 🐞 Bug Fixes
-
-    - OpenWRT-VM: leave the NIC untagged on a bridge without a port [@MickLesk](https://github.com/MickLesk) ([#18473](https://github.com/community-scripts/ProxmoxVE/pull/18473))
-    - Podman: skip Portainer where Podman has no Quadlet [@MickLesk](https://github.com/MickLesk) ([#18469](https://github.com/community-scripts/ProxmoxVE/pull/18469))
-    - Planka: change npm start argument to --production [@CerberusStyle](https://github.com/CerberusStyle) ([#18478](https://github.com/community-scripts/ProxmoxVE/pull/18478))
-    - OPNsense VM: wait for the FreeBSD login prompt instead of 180 seconds [@MickLesk](https://github.com/MickLesk) ([#18467](https://github.com/community-scripts/ProxmoxVE/pull/18467))
-
-  - #### 🔧 Refactor
-
-    - truenas-VM: let a failed ISO lookup reach its own error [@MickLesk](https://github.com/MickLesk) ([#18476](https://github.com/community-scripts/ProxmoxVE/pull/18476))
-    - proxmox-mail-gateway: take the repo suite from the container  [@MickLesk](https://github.com/MickLesk) ([#18475](https://github.com/community-scripts/ProxmoxVE/pull/18475))
-    - Immich: Bump to 3.3.6 and minor improvement [@MickLesk](https://github.com/MickLesk) ([#18474](https://github.com/community-scripts/ProxmoxVE/pull/18474))
-    - Tududi: run 2.0 on PostgreSQL, keep SQLite installs on 1.15.0 [@MickLesk](https://github.com/MickLesk) ([#18465](https://github.com/community-scripts/ProxmoxVE/pull/18465))
-
-### 💾 Core
-
-  - fix: keep the existing install until the new archive has extracted [@rcourtman](https://github.com/rcourtman) ([core#201](https://github.com/community-scripts/core/pull/201))
-- fix: keep the install when a clone or an Alpine extract fails [@rcourtman](https://github.com/rcourtman) ([core#210](https://github.com/community-scripts/core/pull/210))
-
-### 🧰 Tools
-
-  - #### 🐞 Bug Fixes
-
-    - Arcane: write both env names, stop shipping the unused .env [@MickLesk](https://github.com/MickLesk) ([#18466](https://github.com/community-scripts/ProxmoxVE/pull/18466))
-
-## 2026-11-04
-
-### 🚀 Updated Scripts
-
-  - #### 🐞 Bug Fixes
-
-    - Teleport: Poll readyz instead of fixed 10 second sleep. [@cthach](https://github.com/cthach) ([#18461](https://github.com/community-scripts/ProxmoxVE/pull/18461))
-    - n8n: install past its unsatisfiable canvas dependencies [@MickLesk](https://github.com/MickLesk) ([#18439](https://github.com/community-scripts/ProxmoxVE/pull/18439))
-    - Teable: add Redis cache [@MickLesk](https://github.com/MickLesk) ([#18450](https://github.com/community-scripts/ProxmoxVE/pull/18450))
-
-### 💾 Core
-
-  - feat: say why download_gpg_key failed [@MickLesk](https://github.com/MickLesk) ([core#208](https://github.com/community-scripts/core/pull/208))
-- feat: read the MOTD's OS version at login [@MickLesk](https://github.com/MickLesk) ([core#207](https://github.com/community-scripts/core/pull/207))
-- feat: skip screen clear when there is no terminal | pin only the scripts own app with var_appversion [@MickLesk](https://github.com/MickLesk) ([core#203](https://github.com/community-scripts/core/pull/203))
-
-## 2026-11-03
-
-### 🚀 Updated Scripts
-
-  - #### 🐞 Bug Fixes
-
-    - Fedora VM: let the engine install libguestfs-tools [@MickLesk](https://github.com/MickLesk) ([#18422](https://github.com/community-scripts/ProxmoxVE/pull/18422))
-    - Cinephage: run the camoufox binary the package now ships [@MickLesk](https://github.com/MickLesk) ([#18426](https://github.com/community-scripts/ProxmoxVE/pull/18426))
-    - AlmaLinux VM: report failures through the engine's error handler [@MickLesk](https://github.com/MickLesk) ([#18418](https://github.com/community-scripts/ProxmoxVE/pull/18418))
-    - WireGuard: give the Debian container 1 GB for WGDashboard [@MickLesk](https://github.com/MickLesk) ([#18419](https://github.com/community-scripts/ProxmoxVE/pull/18419))
-    - zabbix: use os specific apt packages [@MickLesk](https://github.com/MickLesk) ([#18417](https://github.com/community-scripts/ProxmoxVE/pull/18417))
-    - Discourse: build libvips 8.18 for its image worker [@MickLesk](https://github.com/MickLesk) ([#18430](https://github.com/community-scripts/ProxmoxVE/pull/18430))
-    - Wazuh: show the installer's own error when it fails [@MickLesk](https://github.com/MickLesk) ([#18428](https://github.com/community-scripts/ProxmoxVE/pull/18428))
-    - Tracearr: move to Node.js 26 [@connorgallopo](https://github.com/connorgallopo) ([#18393](https://github.com/community-scripts/ProxmoxVE/pull/18393))
-
-  - #### ✨ New Features
-
-    - Wiki.js: install 3.x [@MickLesk](https://github.com/MickLesk) ([#18382](https://github.com/community-scripts/ProxmoxVE/pull/18382))
-
-  - #### 🔧 Refactor
-
-    - OpenWrt VM: read the stable release from downloads.openwrt.org [@MickLesk](https://github.com/MickLesk) ([#18411](https://github.com/community-scripts/ProxmoxVE/pull/18411))
-    - Immich: fetch VectorChord from its new repo, skip Java, get GeoNames first [@MickLesk](https://github.com/MickLesk) ([#18397](https://github.com/community-scripts/ProxmoxVE/pull/18397))
-
-### 💾 Core
-
-  - fix: put the reason for a VM failure into its trace [@MickLesk](https://github.com/MickLesk) ([core#200](https://github.com/community-scripts/core/pull/200))
-- fix: check the bridge before creating a container, and its state after start [@MickLesk](https://github.com/MickLesk) ([core#199](https://github.com/community-scripts/core/pull/199))
-- ref: offer to remove only the container this run created [@MickLesk](https://github.com/MickLesk) ([core#198](https://github.com/community-scripts/core/pull/198))
-- feat: report a cancelled tool dialog as an abort and name the failing command [@MickLesk](https://github.com/MickLesk) ([core#197](https://github.com/community-scripts/core/pull/197))
-- feat: check KVM and the host's threads before building a VM [@MickLesk](https://github.com/MickLesk) ([core#196](https://github.com/community-scripts/core/pull/196))
-- ref: give a host tool one log file for the whole run [@MickLesk](https://github.com/MickLesk) ([core#194](https://github.com/community-scripts/core/pull/194))
-- fix: keep a piped stdin when output moves to the log after a hangup [@MickLesk](https://github.com/MickLesk) ([core#193](https://github.com/community-scripts/core/pull/193))
-- fix: pve-LXC: say when the container went away during its setup [@MickLesk](https://github.com/MickLesk) ([core#192](https://github.com/community-scripts/core/pull/192))
-- fix: treat Esc in a VM wizard dialog as leaving the script [@MickLesk](https://github.com/MickLesk) ([core#190](https://github.com/community-scripts/core/pull/190))
-- ref: count a container stopped during a detached install as an abort [@MickLesk](https://github.com/MickLesk) ([core#187](https://github.com/community-scripts/core/pull/187))
-- feat: find the assets of a renamed GitHub repo without the API [@MickLesk](https://github.com/MickLesk) ([core#188](https://github.com/community-scripts/core/pull/188))
-- fix: restore npm when an interrupted update left it behind [@MickLesk](https://github.com/MickLesk) ([core#189](https://github.com/community-scripts/core/pull/189))
-- feat: add var_cmode to set the container console mode [@MickLesk](https://github.com/MickLesk) ([core#180](https://github.com/community-scripts/core/pull/180))
-
-### 🧰 Tools
-
-  - #### 🐞 Bug Fixes
-
-    - all-templates: answering No or Cancel is not a failure [@MickLesk](https://github.com/MickLesk) ([#18423](https://github.com/community-scripts/ProxmoxVE/pull/18423))
-    - homebrew: skip service accounts when picking the user, survive a failed apt update [@MickLesk](https://github.com/MickLesk) ([#18424](https://github.com/community-scripts/ProxmoxVE/pull/18424))
-    - add-tailscale-lxc: start a stopped container and check its OS first [@MickLesk](https://github.com/MickLesk) ([#18421](https://github.com/community-scripts/ProxmoxVE/pull/18421))
-    - netdata: survive a failed apt update, leave quietly on Cancel [@MickLesk](https://github.com/MickLesk) ([#18427](https://github.com/community-scripts/ProxmoxVE/pull/18427))
-    - Privilege-Converter: offer only container-capable storages as the converter's restore target [@MickLesk](https://github.com/MickLesk) ([#18415](https://github.com/community-scripts/ProxmoxVE/pull/18415))
-    - let post-pve-install go on when legacy sources are kept [@MickLesk](https://github.com/MickLesk) ([#18403](https://github.com/community-scripts/ProxmoxVE/pull/18403))
-
-  - #### 🔧 Refactor
-
-    -  update-apps: say why an backup or restore failed [@MickLesk](https://github.com/MickLesk) ([#18405](https://github.com/community-scripts/ProxmoxVE/pull/18405))
-    - Keep host tools running when clear does not know the terminal [@MickLesk](https://github.com/MickLesk) ([#18412](https://github.com/community-scripts/ProxmoxVE/pull/18412))
-    - Refuse to run the PBS 4 upgrade on a Proxmox VE host [@MickLesk](https://github.com/MickLesk) ([#18416](https://github.com/community-scripts/ProxmoxVE/pull/18416))
-    - fstrim: keep trimming when pct fstrim fails on one container [@MickLesk](https://github.com/MickLesk) ([#18413](https://github.com/community-scripts/ProxmoxVE/pull/18413))
-    - execute-lxc: do not abort on a container that is not Debian or Ubuntu [@MickLesk](https://github.com/MickLesk) ([#18414](https://github.com/community-scripts/ProxmoxVE/pull/18414))
-
-### 📚 Documentation
-
-  - github: flag instead of closing on first PR template miss; add script-request eligibility check [@MickLesk](https://github.com/MickLesk) ([#18384](https://github.com/community-scripts/ProxmoxVE/pull/18384))
-
-## 2026-11-02
-
-### 🚀 Updated Scripts
-
-  - #### 🐞 Bug Fixes
-
-    - FileFlows: replace the program folders on update [@MickLesk](https://github.com/MickLesk) ([#18380](https://github.com/community-scripts/ProxmoxVE/pull/18380))
-    - anchor: bump Node.js from 24 to 26 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#18373](https://github.com/community-scripts/ProxmoxVE/pull/18373))
-    - guardian: bump Node.js from 24 to 26 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#18375](https://github.com/community-scripts/ProxmoxVE/pull/18375))
-    - nametag: bump Node.js from 20 to 24 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#18376](https://github.com/community-scripts/ProxmoxVE/pull/18376))
-
-### 💾 Core
-
-  - github: trim theater, add signal to the engine bug report; move AI block to end of PR template [@MickLesk](https://github.com/MickLesk) ([core#186](https://github.com/community-scripts/core/pull/186))
-- fix: do not wait forever for verbose output a daemon keeps open [@MickLesk](https://github.com/MickLesk) ([core#185](https://github.com/community-scripts/core/pull/185))
-
-## 2026-11-01
+## 2026-12-13
 
 ### 🆕 New Scripts
 
-  - Amazon Linux ([#18369](https://github.com/community-scripts/ProxmoxVE/pull/18369))
-- CachyOS VM ([#18368](https://github.com/community-scripts/ProxmoxVE/pull/18368))
-- Razzia ([#18366](https://github.com/community-scripts/ProxmoxVE/pull/18366))
+  - MediaWiki [@MickLesk](https://github.com/MickLesk) ([#19417](https://github.com/community-scripts/ProxmoxVE/pull/19417))
+  - Fluxer [@MickLesk](https://github.com/MickLesk) ([#19414](https://github.com/community-scripts/ProxmoxVE/pull/19414))
+  - GOWA [@MickLesk](https://github.com/MickLesk) ([#19416](https://github.com/community-scripts/ProxmoxVE/pull/19416))
+  - EdgeEver [@MickLesk](https://github.com/MickLesk) ([#19412](https://github.com/community-scripts/ProxmoxVE/pull/19412))
 
 ### 🚀 Updated Scripts
 
   - #### 🐞 Bug Fixes
 
-    - fix(zerobyte): build the bundled local agent [@nicotsx](https://github.com/nicotsx) ([#18363](https://github.com/community-scripts/ProxmoxVE/pull/18363))
+    - Portabase: check local storage access per agent in nginx [@Soluce-Technologies](https://github.com/Soluce-Technologies) ([#19371](https://github.com/community-scripts/ProxmoxVE/pull/19371))
 
-## 2026-10-31
+## 2026-12-12
 
 ### 🚀 Updated Scripts
 
   - #### 🐞 Bug Fixes
 
-    - Docker VM: take the imported disk from vm_import_disk [@MickLesk](https://github.com/MickLesk) ([#18341](https://github.com/community-scripts/ProxmoxVE/pull/18341))
-    - Twenty: move to Node.js 26 [@MickLesk](https://github.com/MickLesk) ([#18337](https://github.com/community-scripts/ProxmoxVE/pull/18337))
-    - Norish: fetch Obscura from the repo Norish pins [@MickLesk](https://github.com/MickLesk) ([#18338](https://github.com/community-scripts/ProxmoxVE/pull/18338))
-    - HAOS VM: take the imported disk from vm_import_disk [@MickLesk](https://github.com/MickLesk) ([#18342](https://github.com/community-scripts/ProxmoxVE/pull/18342))
-    - Aurral: build the pnpm workspace and run backend/server.ts [@MickLesk](https://github.com/MickLesk) ([#18340](https://github.com/community-scripts/ProxmoxVE/pull/18340))
-    - PS5-MQTT: build the yarn workspace and run the packaged server [@MickLesk](https://github.com/MickLesk) ([#18339](https://github.com/community-scripts/ProxmoxVE/pull/18339))
-    - Jellyseerr, Overseerr, Paperless-ngx, Vikunja: skip migration prompts when unattended [@florianpunz](https://github.com/florianpunz) ([#18321](https://github.com/community-scripts/ProxmoxVE/pull/18321))
-    - Discourse: track the Ruby version Discourse requires [@MickLesk](https://github.com/MickLesk) ([#18329](https://github.com/community-scripts/ProxmoxVE/pull/18329))
-
-  - #### ✨ New Features
-
-    - MatterJS-Server: Add time sync [@tomfrenzel](https://github.com/tomfrenzel) ([#18330](https://github.com/community-scripts/ProxmoxVE/pull/18330))
+    - ProjectSend: name the release asset on update [@MickLesk](https://github.com/MickLesk) ([#19400](https://github.com/community-scripts/ProxmoxVE/pull/19400))
+    - deCONZ: read libssl1.1 from the focal-security package index [@MickLesk](https://github.com/MickLesk) ([#19398](https://github.com/community-scripts/ProxmoxVE/pull/19398))
+    - MusicGrabber: install the Python packages from requirements.txt [@MickLesk](https://github.com/MickLesk) ([#19397](https://github.com/community-scripts/ProxmoxVE/pull/19397))
+    - camera.ui: let the server install skip the peer dependency loop [@MickLesk](https://github.com/MickLesk) ([#19395](https://github.com/community-scripts/ProxmoxVE/pull/19395))
 
   - #### 🔧 Refactor
 
-    - Debian VM: keep a static IP without a snippets storage [@MickLesk](https://github.com/MickLesk) ([#18346](https://github.com/community-scripts/ProxmoxVE/pull/18346))
-    - Ubuntu VM: check for a snippets storage before building a static-IP VM [@MickLesk](https://github.com/MickLesk) ([#18347](https://github.com/community-scripts/ProxmoxVE/pull/18347))
+    - Pterodactyl Panel: install PHP and Composer through the core helpers [@MickLesk](https://github.com/MickLesk) ([#19401](https://github.com/community-scripts/ProxmoxVE/pull/19401))
+
+### 🧰 Tools
+
+  - #### 🐞 Bug Fixes
+
+    - Glances: listen on all interfaces again [@MickLesk](https://github.com/MickLesk) ([#19399](https://github.com/community-scripts/ProxmoxVE/pull/19399))
+
+  - #### 🔧 Refactor
+
+    - Komodo: move to core.env and periphery.env [@MickLesk](https://github.com/MickLesk) ([#19396](https://github.com/community-scripts/ProxmoxVE/pull/19396))
+
+## 2026-12-11
+
+### 🚀 Updated Scripts
+
+  - #### 🐞 Bug Fixes
+
+    - fix(yopass): disable Redis persistence on fresh installs [@mrverrall](https://github.com/mrverrall) ([#19374](https://github.com/community-scripts/ProxmoxVE/pull/19374))
+    - RDTClient: install the .NET runtime the release targets [@MickLesk](https://github.com/MickLesk) ([#19383](https://github.com/community-scripts/ProxmoxVE/pull/19383))
+    - Home Assistant: allow excluding images from updates [@alessandromrc](https://github.com/alessandromrc) ([#19386](https://github.com/community-scripts/ProxmoxVE/pull/19386))
+    - InvenTree: run the update after the package upgrade [@MickLesk](https://github.com/MickLesk) ([#19382](https://github.com/community-scripts/ProxmoxVE/pull/19382))
+
+  - #### ✨ New Features
+
+    - Pocket ID: carry an installation over to v3 [@MickLesk](https://github.com/MickLesk) ([#19384](https://github.com/community-scripts/ProxmoxVE/pull/19384))
+
+## 2026-12-10
+
+### 🚀 Updated Scripts
+
+  - #### 🐞 Bug Fixes
+
+    - AIOStreams patch for Required Helpers [@MrNRod](https://github.com/MrNRod) ([#19369](https://github.com/community-scripts/ProxmoxVE/pull/19369))
+    - OmniTools: raise the default RAM to 4 GB for the build [@MickLesk](https://github.com/MickLesk) ([#19364](https://github.com/community-scripts/ProxmoxVE/pull/19364))
+    - OpenCloud: fetch the Collabora keyring from www.collaboraoffice.com [@MickLesk](https://github.com/MickLesk) ([#19373](https://github.com/community-scripts/ProxmoxVE/pull/19373))
+    - Snipe-IT: keep the OAuth keys, LDAP client certificate and backups [@MickLesk](https://github.com/MickLesk) ([#19368](https://github.com/community-scripts/ProxmoxVE/pull/19368))
+
+  - #### ✨ New Features
+
+    - OpenCloud: bump to v9.3.0 [@MickLesk](https://github.com/MickLesk) ([#19372](https://github.com/community-scripts/ProxmoxVE/pull/19372))
+
+  - #### 🔧 Refactor
+
+    - ConvertX: say that Debian 12 cannot be updated before stopping the service [@MickLesk](https://github.com/MickLesk) ([#19365](https://github.com/community-scripts/ProxmoxVE/pull/19365))
 
 ### 💾 Core
 
-  - feat: add setup_java_memory: size Java services from the CT's RAM on Proxmox [@MickLesk](https://github.com/MickLesk) ([core#181](https://github.com/community-scripts/core/pull/181))
-- analytics: name the Proxmox tasks when a container stops mid-install [@MickLesk](https://github.com/MickLesk) ([core#184](https://github.com/community-scripts/core/pull/184))
-- PVE: do not abort when the spinner PID file cannot be written [@MickLesk](https://github.com/MickLesk) ([core#183](https://github.com/community-scripts/core/pull/183))
+  - Wait for IPv4 before an IPv6 address counts as the network [@MickLesk](https://github.com/MickLesk) ([core#346](https://github.com/community-scripts/core/pull/346))
+  - Offer a pinned prerelease in the update check [@MickLesk](https://github.com/MickLesk) ([core#347](https://github.com/community-scripts/core/pull/347))
+
+### 🧰 Tools
+
+  - #### 🔧 Refactor
+
+    - update-apps: name the failure when the container leaves no .errinfo [@MickLesk](https://github.com/MickLesk) ([#19363](https://github.com/community-scripts/ProxmoxVE/pull/19363))
+
+## 2026-12-09
+
+### 🆕 New Scripts
+
+  - Joomla [@MickLesk](https://github.com/MickLesk) ([#19356](https://github.com/community-scripts/ProxmoxVE/pull/19356))
+
+### 🚀 Updated Scripts
+
+  - #### 🐞 Bug Fixes
+
+    - fix(romm): recover after dependency restarts [@Filip722](https://github.com/Filip722) ([#19360](https://github.com/community-scripts/ProxmoxVE/pull/19360))
+
+### 💾 Core
+
+  - core: end the settings wizard when the console is gone [@MickLesk](https://github.com/MickLesk) ([core#345](https://github.com/community-scripts/core/pull/345))
+  - core: report a container stopped during its install as not an out-of-memory kill [@MickLesk](https://github.com/MickLesk) ([core#344](https://github.com/community-scripts/core/pull/344))
+  - Say why a container's pre-start hook failed [@MickLesk](https://github.com/MickLesk) ([core#343](https://github.com/community-scripts/core/pull/343))
+
+### 🛰️ Services
+
+  - File runs by the repository their slug names, with Incus as a source [@MickLesk](https://github.com/MickLesk) ([services#23](https://github.com/community-scripts/services/pull/23))
+  - Show in each failed run whether it had the script's resources and default settings [@MickLesk](https://github.com/MickLesk) ([services#22](https://github.com/community-scripts/services/pull/22))
+
+## 2026-12-08
+
+### 🆕 New Scripts
+
+  - PinePods [@untect](https://github.com/untect) ([#19353](https://github.com/community-scripts/ProxmoxVE/pull/19353))
+  - Camera-UI [@MickLesk](https://github.com/MickLesk) ([#19354](https://github.com/community-scripts/ProxmoxVE/pull/19354))
+  - VERT [@MickLesk](https://github.com/MickLesk) ([#19355](https://github.com/community-scripts/ProxmoxVE/pull/19355))
+
+### 🚀 Updated Scripts
+
+  - #### ✨ New Features
+
+    - Newt: offer the Pangolin CLI as the site connector [@MickLesk](https://github.com/MickLesk) ([#19325](https://github.com/community-scripts/ProxmoxVE/pull/19325))
+
+## 2026-12-07
+
+### 🚀 Updated Scripts
+
+  - #### 🐞 Bug Fixes
+
+    - Nginx Proxy Manager: keep Certbot's warnings out of npm.service [@MickLesk](https://github.com/MickLesk) ([#19342](https://github.com/community-scripts/ProxmoxVE/pull/19342))
+    - Soulbeet: raise RAM to 8 GB for the 1.0 build [@MickLesk](https://github.com/MickLesk) ([#19343](https://github.com/community-scripts/ProxmoxVE/pull/19343))
+    - Coder: quote the admin credentials and keep the install when Coder rejects the password [@MickLesk](https://github.com/MickLesk) ([#19348](https://github.com/community-scripts/ProxmoxVE/pull/19348))
+    - Obsidian LiveSync: refuse anonymous requests to CouchDB [@MickLesk](https://github.com/MickLesk) ([#19328](https://github.com/community-scripts/ProxmoxVE/pull/19328))
+    - BunkerWeb: keep bunkerweb and nginx on hold [@TheophileDiot](https://github.com/TheophileDiot) ([#19341](https://github.com/community-scripts/ProxmoxVE/pull/19341))
+    - romm: bump Node.js from 24 to 26 [@gantoine](https://github.com/gantoine) ([#19334](https://github.com/community-scripts/ProxmoxVE/pull/19334))
+
+  - #### 💥 Breaking Changes
+
+    - GitHub Runner: default to Ubuntu 24.04 like GitHub-hosted runners [@MickLesk](https://github.com/MickLesk) ([#19350](https://github.com/community-scripts/ProxmoxVE/pull/19350))
 
 ### 📂 Github
 
-  - Drop the legacy engine copies from misc/ [@MickLesk](https://github.com/MickLesk) ([#18294](https://github.com/community-scripts/ProxmoxVE/pull/18294))
+  - fix(ci): tidy the markdown of the daily changelog [@CrazyWolf13](https://github.com/CrazyWolf13) ([#19327](https://github.com/community-scripts/ProxmoxVE/pull/19327))
 
-## 2026-10-30
-
-### 🆕 New Scripts
-
-  - Reconya ([#18325](https://github.com/community-scripts/ProxmoxVE/pull/18325))
-- Blinko ([#18324](https://github.com/community-scripts/ProxmoxVE/pull/18324))
-- ChartDB ([#18323](https://github.com/community-scripts/ProxmoxVE/pull/18323))
-
-## 2026-10-29
+## 2026-12-06
 
 ### 🚀 Updated Scripts
 
   - #### 🐞 Bug Fixes
 
-    - Karakeep: fix monolith release asset pattern [@MohamedBassem](https://github.com/MohamedBassem) ([#18317](https://github.com/community-scripts/ProxmoxVE/pull/18317))
-    - Vikunja: fold the package's service block into the config's service section [@MickLesk](https://github.com/MickLesk) ([#18311](https://github.com/community-scripts/ProxmoxVE/pull/18311))
-    - Stirling-PDF: size JVM heap from container memory, not host RAM [@aashishvanand](https://github.com/aashishvanand) ([#18292](https://github.com/community-scripts/ProxmoxVE/pull/18292))
-    - fix(authentik): migrate systemd units when still on pre-2026.8 paths [@CervezaStallone](https://github.com/CervezaStallone) ([#18307](https://github.com/community-scripts/ProxmoxVE/pull/18307))
-    - fix(dawarich): serve .mjs MapLibre modules as JavaScript [@ricbaral](https://github.com/ricbaral) ([#18304](https://github.com/community-scripts/ProxmoxVE/pull/18304))
-
-  - #### ✨ New Features
-
-    - VictoriaLogs: enable syslog ingestion on TCP/UDP 514 [@opastorello](https://github.com/opastorello) ([#18300](https://github.com/community-scripts/ProxmoxVE/pull/18300))
-
-### 💾 Core
-
-  - feat: Performance - load host data in the background and stop reporting failed pre-checks [@MickLesk](https://github.com/MickLesk) ([core#179](https://github.com/community-scripts/core/pull/179))
-
-### 📚 Documentation
-
-  - gh: let the bot set oidc_url and license [@MickLesk](https://github.com/MickLesk) ([#18313](https://github.com/community-scripts/ProxmoxVE/pull/18313))
-
-## 2026-10-28
-
-### 🆕 New Scripts
-
-  - VictoriaLogs ([#18282](https://github.com/community-scripts/ProxmoxVE/pull/18282))
-- Deemix ([#18272](https://github.com/community-scripts/ProxmoxVE/pull/18272))
-
-### 🚀 Updated Scripts
-
-  - #### 🐞 Bug Fixes
-
-    - fix(vm/opnsense): increase startup wait from 90 to 180 seconds [@MTlyx](https://github.com/MTlyx) ([#18086](https://github.com/community-scripts/ProxmoxVE/pull/18086))
-    - apache-tomcat: restore the update backup from its real store [@mazelado](https://github.com/mazelado) ([#18145](https://github.com/community-scripts/ProxmoxVE/pull/18145))
-    - AdventureLog: clean-install on update and drop the DRF <3.15 pin [@angusmaul](https://github.com/angusmaul) ([#18281](https://github.com/community-scripts/ProxmoxVE/pull/18281))
+    - Immich: unpack the base image without restoring its owners [@MickLesk](https://github.com/MickLesk) ([#19323](https://github.com/community-scripts/ProxmoxVE/pull/19323))
+    - Immich: retry the base image download [@MickLesk](https://github.com/MickLesk) ([#19321](https://github.com/community-scripts/ProxmoxVE/pull/19321))
+    - networkoptimizer: build all Go helpers (WAN Steering, AP Agent) [@dpackham](https://github.com/dpackham) ([#19285](https://github.com/community-scripts/ProxmoxVE/pull/19285))
 
   - #### 🔧 Refactor
 
-    - Refactor: ownCloud VM [@MickLesk](https://github.com/MickLesk) ([#18295](https://github.com/community-scripts/ProxmoxVE/pull/18295))
+    - Hermes Agent: serve the Webapp from the gateway instead of hermes dashboard [@MickLesk](https://github.com/MickLesk) ([#19322](https://github.com/community-scripts/ProxmoxVE/pull/19322))
+    - MusicGrabber: install the FLAC Verifier from its release binary [@MickLesk](https://github.com/MickLesk) ([#19320](https://github.com/community-scripts/ProxmoxVE/pull/19320))
 
-### 💾 Core
-
-  - Keep the console hint out of the default output [@MickLesk](https://github.com/MickLesk) ([core#176](https://github.com/community-scripts/core/pull/176))
-
-### 📚 Documentation
-
-  - Move a promoted script's telemetry history to ProxmoxVE [@MickLesk](https://github.com/MickLesk) ([#18271](https://github.com/community-scripts/ProxmoxVE/pull/18271))
-
-### ❔ Uncategorized
-
-  - chore(ct): sync tdarr defaults with PocketBase [@github-actions[bot]](https://github.com/github-actions[bot]) ([#18289](https://github.com/community-scripts/ProxmoxVE/pull/18289))
-
-## 2026-10-27
+## 2026-12-05
 
 ### 🚀 Updated Scripts
 
   - #### 🐞 Bug Fixes
 
-    - Zabbix: leave out the NVIDIA agent2 plugin that breaks the all-plugins install [@MickLesk](https://github.com/MickLesk) ([#18262](https://github.com/community-scripts/ProxmoxVE/pull/18262))
-    - Omada: detect latest version from product download page [@ChrisKappe](https://github.com/ChrisKappe) ([#18248](https://github.com/community-scripts/ProxmoxVE/pull/18248))
-    - LanguageTool: count ngram prompt retries without tripping errexit [@MickLesk](https://github.com/MickLesk) ([#18258](https://github.com/community-scripts/ProxmoxVE/pull/18258))
-    - Overseerr: point fresh installs to Seerr  [@MickLesk](https://github.com/MickLesk) ([#18259](https://github.com/community-scripts/ProxmoxVE/pull/18259))
-    - stalwart: pin to v0.16.27 until v1 migration is supported [@MickLesk](https://github.com/MickLesk) ([#18252](https://github.com/community-scripts/ProxmoxVE/pull/18252))
-
-  - #### ✨ New Features
-
-    - TurnKey: offer only current appliances, stop on arm64 [@MickLesk](https://github.com/MickLesk) ([#18265](https://github.com/community-scripts/ProxmoxVE/pull/18265))
+    - ErsatzTV: fix ffmpeg pattern for 9.x and drop ffplay [@jasongdove](https://github.com/jasongdove) ([#19318](https://github.com/community-scripts/ProxmoxVE/pull/19318))
+    - Pterodactyl Panel: install Composer with setup_composer on update [@austinpilz](https://github.com/austinpilz) ([#19306](https://github.com/community-scripts/ProxmoxVE/pull/19306))
+    - haos-vm/homeassistant: pick VM CPU model from host flags and warn without AVX2 [@michelroegl-brunner](https://github.com/michelroegl-brunner) ([#19300](https://github.com/community-scripts/ProxmoxVE/pull/19300))
+    - Paperclip: type-check the server with one checker and a Go memory limit [@MickLesk](https://github.com/MickLesk) ([#19313](https://github.com/community-scripts/ProxmoxVE/pull/19313))
+    - UniFi OS Server VM: download the installer on first boot [@MickLesk](https://github.com/MickLesk) ([#19312](https://github.com/community-scripts/ProxmoxVE/pull/19312))
+    - MySQL: set up the repository with the current signing key [@austinpilz](https://github.com/austinpilz) ([#19305](https://github.com/community-scripts/ProxmoxVE/pull/19305))
 
   - #### 🔧 Refactor
 
-    - NPMplus: let the ACME e-mail stay empty again, Let's Encrypt does not need one [@MickLesk](https://github.com/MickLesk) ([#18263](https://github.com/community-scripts/ProxmoxVE/pull/18263))
-
-### 🗑️ Deleted Scripts
-
-  - Remove: Readarr [@MickLesk](https://github.com/MickLesk) ([#18264](https://github.com/community-scripts/ProxmoxVE/pull/18264))
+    - BunkerWeb: fetch the installer from the release assets [@MickLesk](https://github.com/MickLesk) ([#19310](https://github.com/community-scripts/ProxmoxVE/pull/19310))
+    - Alpine VM: find the cloud image under its 3.25 name [@MickLesk](https://github.com/MickLesk) ([#19311](https://github.com/community-scripts/ProxmoxVE/pull/19311))
 
 ### 💾 Core
 
-  - Say the same thing on both hosts while a container is created [@MickLesk](https://github.com/MickLesk) ([core#173](https://github.com/community-scripts/core/pull/173))
-- Skip the IPv6 sysctl when the host kernel has no IPv6 [@MickLesk](https://github.com/MickLesk) ([core#171](https://github.com/community-scripts/core/pull/171))
-- Stop reporting a closed console as a user abort, and shield the host's own work [@MickLesk](https://github.com/MickLesk) ([core#172](https://github.com/community-scripts/core/pull/172))
+  - Alpine containers: use the template's release for the repositories [@MickLesk](https://github.com/MickLesk) ([core#337](https://github.com/community-scripts/core/pull/337))
+  - update helper: tell an unreachable server from a missing script [@MickLesk](https://github.com/MickLesk) ([core#338](https://github.com/community-scripts/core/pull/338))
+  - Report Docker's LXC runc refusal as exit 10, not 1 [@MickLesk](https://github.com/MickLesk) ([core#339](https://github.com/community-scripts/core/pull/339))
 
-## 2026-10-26
-
-### 🆕 New Scripts
-
-  - Vane ([#18168](https://github.com/community-scripts/ProxmoxVE/pull/18168))
-- HomeTube ([#18172](https://github.com/community-scripts/ProxmoxVE/pull/18172))
-- Honcho ([#18169](https://github.com/community-scripts/ProxmoxVE/pull/18169))
-- YTPTube ([#18174](https://github.com/community-scripts/ProxmoxVE/pull/18174))
-- Stump ([#18173](https://github.com/community-scripts/ProxmoxVE/pull/18173))
-- Casdoor ([#18170](https://github.com/community-scripts/ProxmoxVE/pull/18170))
-- Streamystats ([#18171](https://github.com/community-scripts/ProxmoxVE/pull/18171))
+## 2026-12-04
 
 ### 🚀 Updated Scripts
 
   - #### 🐞 Bug Fixes
 
-    - Immich: lock only this platform when mise installs the plugin tools [@MickLesk](https://github.com/MickLesk) ([#18241](https://github.com/community-scripts/ProxmoxVE/pull/18241))
-    - Fix service name case for Splunkd [@CerberusStyle](https://github.com/CerberusStyle) ([#18238](https://github.com/community-scripts/ProxmoxVE/pull/18238))
-    - VMs: pass the machine type, CPU, disk cache and discard settings to qm [@MickLesk](https://github.com/MickLesk) ([#18232](https://github.com/community-scripts/ProxmoxVE/pull/18232))
-    - excalidash: bump Node.js from 20 to 24 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#18213](https://github.com/community-scripts/ProxmoxVE/pull/18213))
-    - readmeabook: bump Node.js from 20 to 24 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#18217](https://github.com/community-scripts/ProxmoxVE/pull/18217))
-    - homepage: bump Node.js from 22 to 24 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#18214](https://github.com/community-scripts/ProxmoxVE/pull/18214))
-    - remove old -install.sh (verdaccio) [@github-actions[bot]](https://github.com/github-actions[bot]) ([#18218](https://github.com/community-scripts/ProxmoxVE/pull/18218))
-    - meshcentral: bump Node.js from 22 to 24 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#18215](https://github.com/community-scripts/ProxmoxVE/pull/18215))
+    - Wiki.js: rebuild SQLite in the application directory [@maniac79](https://github.com/maniac79) ([#19299](https://github.com/community-scripts/ProxmoxVE/pull/19299))
+    - Frigate: stop the service cleanly [@MickLesk](https://github.com/MickLesk) ([#19296](https://github.com/community-scripts/ProxmoxVE/pull/19296))
+    - Update authentik 2026.8.7 [@thieneret](https://github.com/thieneret) ([#19051](https://github.com/community-scripts/ProxmoxVE/pull/19051))
 
   - #### ✨ New Features
 
-    - MeshCentral: update the npm package, not just the OS [@MickLesk](https://github.com/MickLesk) ([#18243](https://github.com/community-scripts/ProxmoxVE/pull/18243))
-
-### 💾 Core
-
-  - feat: let an install survive a closed console / dont sighup installs [@MickLesk](https://github.com/MickLesk) ([core#167](https://github.com/community-scripts/core/pull/167))
-- feat: create containers from the linuxcontainers.org catalog when Proxmox has no template [@MickLesk](https://github.com/MickLesk) ([core#25](https://github.com/community-scripts/core/pull/25))
-
-### 📚 Documentation
-
-  - Ref: Docs / Readme [@MickLesk](https://github.com/MickLesk) ([#18233](https://github.com/community-scripts/ProxmoxVE/pull/18233))
-
-## 2026-10-25
-
-### 🆕 New Scripts
-
-  - Dreeve ([#18167](https://github.com/community-scripts/ProxmoxVE/pull/18167))
-- TaskView ([#18166](https://github.com/community-scripts/ProxmoxVE/pull/18166))
-- EmDash ([#18165](https://github.com/community-scripts/ProxmoxVE/pull/18165))
-
-### 🚀 Updated Scripts
-
-  - #### 🐞 Bug Fixes
-
-    - fix(mealie): install ffmpeg for video recipe import [@clartek](https://github.com/clartek) ([#18210](https://github.com/community-scripts/ProxmoxVE/pull/18210))
-    - Termix: step through 2.9.2 when updating from 2.8 or older [@MickLesk](https://github.com/MickLesk) ([#18158](https://github.com/community-scripts/ProxmoxVE/pull/18158))
-    - Element Synapse: remove the registration line by its text, not line 34 [@MickLesk](https://github.com/MickLesk) ([#18201](https://github.com/community-scripts/ProxmoxVE/pull/18201))
-    - Element Synapse: drop the ::1 listener so a container without IPv6 starts [@MickLesk](https://github.com/MickLesk) ([#18180](https://github.com/community-scripts/ProxmoxVE/pull/18180))
-    - Heimdall: generate the app key without the production prompt [@MickLesk](https://github.com/MickLesk) ([#18156](https://github.com/community-scripts/ProxmoxVE/pull/18156))
-    - Frigate: fetch the Intel graphics key with retries before building the media driver [@MickLesk](https://github.com/MickLesk) ([#18192](https://github.com/community-scripts/ProxmoxVE/pull/18192))
-    - Pterodactyl Panel: default the admin's first and last name when left empty [@MickLesk](https://github.com/MickLesk) ([#18177](https://github.com/community-scripts/ProxmoxVE/pull/18177))
-    - Jellyseerr: point fresh installs to Seerr instead of a missing install script [@MickLesk](https://github.com/MickLesk) ([#18183](https://github.com/community-scripts/ProxmoxVE/pull/18183))
-    - Pi-hole: download the installer before running it [@MickLesk](https://github.com/MickLesk) ([#18182](https://github.com/community-scripts/ProxmoxVE/pull/18182))
-    - OmniTools: give the build a git commit to read [@MickLesk](https://github.com/MickLesk) ([#18181](https://github.com/community-scripts/ProxmoxVE/pull/18181))
-    - iVentoy: stop early in an unprivileged container [@MickLesk](https://github.com/MickLesk) ([#18179](https://github.com/community-scripts/ProxmoxVE/pull/18179))
-    - Immich: stop early on Debian 12 instead of failing at apt [@MickLesk](https://github.com/MickLesk) ([#18178](https://github.com/community-scripts/ProxmoxVE/pull/18178))
-    - paperless-ngx: fix missing index folder [@Segelzwerg](https://github.com/Segelzwerg) ([#18142](https://github.com/community-scripts/ProxmoxVE/pull/18142))
-    - Anytype Server: keep the .env across updates and recreate a lost one [@MickLesk](https://github.com/MickLesk) ([#18155](https://github.com/community-scripts/ProxmoxVE/pull/18155))
-    - changedetection: build Browserless from its lockfile on update [@MickLesk](https://github.com/MickLesk) ([#18157](https://github.com/community-scripts/ProxmoxVE/pull/18157))
-    - Zitadel: identify the machine by hostname when it has no private IPv4 [@MickLesk](https://github.com/MickLesk) ([#18139](https://github.com/community-scripts/ProxmoxVE/pull/18139))
-    - fix(bar-assistant): publish starter media catalog so new bars provision [@och29](https://github.com/och29) ([#18130](https://github.com/community-scripts/ProxmoxVE/pull/18130))
-
-  - #### ✨ New Features
-
-    - Gramps-Web: run the Celery task queue with Redis [@MickLesk](https://github.com/MickLesk) ([#18141](https://github.com/community-scripts/ProxmoxVE/pull/18141))
-
-  - #### 💥 Breaking Changes
-
-    - Hermes Agent: install, update and run everything as the hermes user [@MickLesk](https://github.com/MickLesk) ([#18203](https://github.com/community-scripts/ProxmoxVE/pull/18203))
-    - tubearchivist: fix: prepare tubearchivist for v0.6.0 [@CrazyWolf13](https://github.com/CrazyWolf13) ([#17867](https://github.com/community-scripts/ProxmoxVE/pull/17867))
+    - Authentik: bump to 2026.11 [@MickLesk](https://github.com/MickLesk) ([#19298](https://github.com/community-scripts/ProxmoxVE/pull/19298))
 
   - #### 🔧 Refactor
 
-    - TREK: build 5.0 with 4 GB RAM and without dependency install scripts [@MickLesk](https://github.com/MickLesk) ([#18194](https://github.com/community-scripts/ProxmoxVE/pull/18194))
+    - Kyoo: install the FFmpeg build its transcoder needs [@MickLesk](https://github.com/MickLesk) ([#19294](https://github.com/community-scripts/ProxmoxVE/pull/19294))
+
+## 2026-12-03
+
+### 🚀 Updated Scripts
+
+  - #### 🐞 Bug Fixes
+
+    - BentoPDF: use relative redirects in nginx [@CrazyWolf13](https://github.com/CrazyWolf13) ([#19284](https://github.com/community-scripts/ProxmoxVE/pull/19284))
+    - TeddyCloud: Include custom images in backup [@Sab44](https://github.com/Sab44) ([#19276](https://github.com/community-scripts/ProxmoxVE/pull/19276))
+
+  - #### 🔧 Refactor
+
+    - AFFiNE: run one server, update to 0.27.4 [@MickLesk](https://github.com/MickLesk) ([#19283](https://github.com/community-scripts/ProxmoxVE/pull/19283))
+    - Docker/NPMplus (Alpine): use docker-cli-compose instead of a downloaded binary [@MickLesk](https://github.com/MickLesk) ([#19278](https://github.com/community-scripts/ProxmoxVE/pull/19278))
 
 ### 💾 Core
 
-  - alpine: fix uv release url [@mfelipe](https://github.com/mfelipe) ([core#168](https://github.com/community-scripts/core/pull/168))
-- Set npm's script and git policy for root too, so --prefix keeps it [@MickLesk](https://github.com/MickLesk) ([core#170](https://github.com/community-scripts/core/pull/170))
-- Upgrade Node.js in place when an app package depends on it [@MickLesk](https://github.com/MickLesk) ([core#169](https://github.com/community-scripts/core/pull/169))
+  - setup_docker: install docker-compose-plugin only next to docker-ce [@MickLesk](https://github.com/MickLesk) ([core#335](https://github.com/community-scripts/core/pull/335))
+  - core: Stop the run when a disabled script is started  [@MickLesk](https://github.com/MickLesk) ([core#330](https://github.com/community-scripts/core/pull/330))
+  - docker: remove legacy docker-compose binaries that shadow docker-compose-plugin [@MickLesk](https://github.com/MickLesk) ([core#334](https://github.com/community-scripts/core/pull/334))
+  - tools: add check_for_gl_tag [@MickLesk](https://github.com/MickLesk) ([core#332](https://github.com/community-scripts/core/pull/332))
+  - core: say what curl said when a download fails [@MickLesk](https://github.com/MickLesk) ([core#331](https://github.com/community-scripts/core/pull/331))
+  - feat: ask VMs for tags, delete protection and the DNS search domain [@MickLesk](https://github.com/MickLesk) ([core#329](https://github.com/community-scripts/core/pull/329))
+
+### 📚 Documentation
+
+  - ci: fix fork merges and issue locking, merge the drift-closed workflows [@MickLesk](https://github.com/MickLesk) ([#19286](https://github.com/community-scripts/ProxmoxVE/pull/19286))
+
+### 📂 Github
+
+  - fix(ci): daily release fixes (drop Frontend, keep days apart) [@CrazyWolf13](https://github.com/CrazyWolf13) ([#19274](https://github.com/community-scripts/ProxmoxVE/pull/19274))
+  - fix(ci): set GH_REPO in the daily release step [@CrazyWolf13](https://github.com/CrazyWolf13) ([#19272](https://github.com/community-scripts/ProxmoxVE/pull/19272))
+
+## 2026-12-02
+
+### 🆕 New Scripts
+
+  - Docling-Serve [@MickLesk](https://github.com/MickLesk) ([#19237](https://github.com/community-scripts/ProxmoxVE/pull/19237))
+  - Kopia [@MickLesk](https://github.com/MickLesk) ([#19238](https://github.com/community-scripts/ProxmoxVE/pull/19238))
+
+### 🚀 Updated Scripts
+
+  - #### 🐞 Bug Fixes
+
+    - n8n: update with an empty npm cache and the service stopped [@MickLesk](https://github.com/MickLesk) ([#19262](https://github.com/community-scripts/ProxmoxVE/pull/19262))
+    - Pterodactyl Panel: switch PHP with setup_php [@MickLesk](https://github.com/MickLesk) ([#19255](https://github.com/community-scripts/ProxmoxVE/pull/19255))
+    - Frigate: fetch the Intel key for install_deps with retries [@MickLesk](https://github.com/MickLesk) ([#19253](https://github.com/community-scripts/ProxmoxVE/pull/19253))
+    - ERPNext: raise the default RAM to 6 GB [@MickLesk](https://github.com/MickLesk) ([#19252](https://github.com/community-scripts/ProxmoxVE/pull/19252))
+    - Aurral: build without the exact Node minor check [@MickLesk](https://github.com/MickLesk) ([#19251](https://github.com/community-scripts/ProxmoxVE/pull/19251))
+    - Dreeve: follow FrankenPHP releases for PHP 8.6 [@MickLesk](https://github.com/MickLesk) ([#19250](https://github.com/community-scripts/ProxmoxVE/pull/19250))
+    - cross-seed: reinstall when a Node.js upgrade broke better-sqlite3 [@MickLesk](https://github.com/MickLesk) ([#19249](https://github.com/community-scripts/ProxmoxVE/pull/19249))
+    - Dispatcharr: consume the plugins and dvr queues like upstream [@MickLesk](https://github.com/MickLesk) ([#19248](https://github.com/community-scripts/ProxmoxVE/pull/19248))
+
+  - #### 🔧 Refactor
+
+    - Refactor: ArchiveBox [@MickLesk](https://github.com/MickLesk) ([#17495](https://github.com/community-scripts/ProxmoxVE/pull/17495))
+    - Martin: Refactor - use the legacycpu build on CPUs below x86-64-v3 [@MickLesk](https://github.com/MickLesk) ([#19264](https://github.com/community-scripts/ProxmoxVE/pull/19264))
+    - Sure: set SECRET_KEY_BASE whatever the example holds [@MickLesk](https://github.com/MickLesk) ([#19258](https://github.com/community-scripts/ProxmoxVE/pull/19258))
 
 ### 🧰 Tools
 
   - #### ✨ New Features
 
-    - post-pmg-install: hide the subscription nag in the PMG 9 mobile quarantine [@MickLesk](https://github.com/MickLesk) ([#18140](https://github.com/community-scripts/ProxmoxVE/pull/18140))
-    - post-pve-install: hide the mobile subscription nag in every UI language [@MickLesk](https://github.com/MickLesk) ([#18143](https://github.com/community-scripts/ProxmoxVE/pull/18143))
+    - [tools.update-lxcs] feat: optional CLEAN_CACHE to remove downloaded packages after each update [@mattstein111](https://github.com/mattstein111) ([#19192](https://github.com/community-scripts/ProxmoxVE/pull/19192))
 
-## 2026-10-24
+### 📂 Github
+
+  - refactor(ci): merge changelog, archive and release workflows into one daily run [@CrazyWolf13](https://github.com/CrazyWolf13) ([#19190](https://github.com/community-scripts/ProxmoxVE/pull/19190))
+
+## 2026-12-01
+
+### 🆕 New Scripts
+
+  - XWiki [@freakms](https://github.com/freakms) ([#19239](https://github.com/community-scripts/ProxmoxVE/pull/19239))
+- OpenWA [@MickLesk](https://github.com/MickLesk) ([#19236](https://github.com/community-scripts/ProxmoxVE/pull/19236))
+- Alexandrie [@MickLesk](https://github.com/MickLesk) ([#19240](https://github.com/community-scripts/ProxmoxVE/pull/19240))
+- NetBird Server VM ([#19215](https://github.com/community-scripts/ProxmoxVE/pull/19215))
+
+### 🚀 Updated Scripts
+
+  - #### 💥 Breaking Changes
+
+    - DroppedNeedle: build and update the Rust v3 [@MickLesk](https://github.com/MickLesk) ([#18735](https://github.com/community-scripts/ProxmoxVE/pull/18735))
+
+### 💾 Core
+
+  - VM's: let a Cloud-Init VM be reached by SSH key only [@MickLesk](https://github.com/MickLesk) ([core#328](https://github.com/community-scripts/core/pull/328))
+
+## 2026-11-30
+
+### 🆕 New Scripts
+
+  - Warpgate [@MickLesk](https://github.com/MickLesk) ([#19218](https://github.com/community-scripts/ProxmoxVE/pull/19218))
+- Obico [@a55uka](https://github.com/a55uka) ([#19217](https://github.com/community-scripts/ProxmoxVE/pull/19217))
+- agentgateway [@andy-vdg](https://github.com/andy-vdg) ([#19216](https://github.com/community-scripts/ProxmoxVE/pull/19216))
+- Roundcube [@MickLesk](https://github.com/MickLesk) ([#19214](https://github.com/community-scripts/ProxmoxVE/pull/19214))
+- Langfuse [@steveonjava](https://github.com/steveonjava) ([#19144](https://github.com/community-scripts/ProxmoxVE/pull/19144))
 
 ### 🚀 Updated Scripts
 
   - #### 🐞 Bug Fixes
 
-    - patchmon: avoids systemd environment secret leaks via D-Bus/subprocesses. [@rhclayto](https://github.com/rhclayto) ([#18074](https://github.com/community-scripts/ProxmoxVE/pull/18074))
-    - fix: Linkwarden - clear Yarn berry cache after install and update- #18115 [@bferd](https://github.com/bferd) ([#18116](https://github.com/community-scripts/ProxmoxVE/pull/18116))
-    - Borg-UI: recreate the borg venvs with --clear [@MickLesk](https://github.com/MickLesk) ([#18118](https://github.com/community-scripts/ProxmoxVE/pull/18118))
-    - SnapOtter: recreate the AI venv with --clear [@MickLesk](https://github.com/MickLesk) ([#18119](https://github.com/community-scripts/ProxmoxVE/pull/18119))
-    - Update authentik version to 2026.8.5 [@thieneret](https://github.com/thieneret) ([#18125](https://github.com/community-scripts/ProxmoxVE/pull/18125))
-
-  - #### ✨ New Features
-
-    - Frigate: bump to v0.18.2 [@MickLesk](https://github.com/MickLesk) ([#18120](https://github.com/community-scripts/ProxmoxVE/pull/18120))
+    - Fix/bookorbit build [@johanngrobe](https://github.com/johanngrobe) ([#19227](https://github.com/community-scripts/ProxmoxVE/pull/19227))
+    - Mealie: set backend __version__ on bare-metal install/update [@rtreichl](https://github.com/rtreichl) ([#19229](https://github.com/community-scripts/ProxmoxVE/pull/19229))
+    - Kan: build and run the API service [@michelroegl-brunner](https://github.com/michelroegl-brunner) ([#19207](https://github.com/community-scripts/ProxmoxVE/pull/19207))
+    - speedtest-tracker: install cron for the scheduler [@michelroegl-brunner](https://github.com/michelroegl-brunner) ([#19209](https://github.com/community-scripts/ProxmoxVE/pull/19209))
+    - VMs: allocate the EFI disk through vm_alloc_efi_disk [@MickLesk](https://github.com/MickLesk) ([#19206](https://github.com/community-scripts/ProxmoxVE/pull/19206))
+    - Authelia: drop the base_settings call before variables [@MickLesk](https://github.com/MickLesk) ([#19180](https://github.com/community-scripts/ProxmoxVE/pull/19180))
+    - koillection: bump PHP from 8.5 to 8.6 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#19200](https://github.com/community-scripts/ProxmoxVE/pull/19200))
+    - nocobase: bump Node.js from 22 to 24 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#19194](https://github.com/community-scripts/ProxmoxVE/pull/19194))
+    - formbricks: bump Node.js from 24 to 26 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#19193](https://github.com/community-scripts/ProxmoxVE/pull/19193))
 
   - #### 🔧 Refactor
 
-    - install: answer every prompt from the environment, survive a closed stdin [@MickLesk](https://github.com/MickLesk) ([#18121](https://github.com/community-scripts/ProxmoxVE/pull/18121))
+    - Frigate: install without the Intel media driver when Intel's repository is unreachable [@MickLesk](https://github.com/MickLesk) ([#19063](https://github.com/community-scripts/ProxmoxVE/pull/19063))
+
+### 💾 Core
+
+  - vm_alloc_efi_disk: pass a failed qm set on | Let Proxmox allocate and initialize the VM EFI disk  [@MickLesk](https://github.com/MickLesk) ([core#327](https://github.com/community-scripts/core/pull/327))
+
+## 2026-11-29
+
+### 🆕 New Scripts
+
+  - Hindsight [@andy-vdg](https://github.com/andy-vdg) ([#19179](https://github.com/community-scripts/ProxmoxVE/pull/19179))
+- CloudPanel [@TaiKamilla](https://github.com/TaiKamilla) ([#19176](https://github.com/community-scripts/ProxmoxVE/pull/19176))
+- Organizr [@MickLesk](https://github.com/MickLesk) ([#19178](https://github.com/community-scripts/ProxmoxVE/pull/19178))
+- NocoBase [@MickLesk](https://github.com/MickLesk) ([#19177](https://github.com/community-scripts/ProxmoxVE/pull/19177))
+
+### 💾 Core
+
+  - security: stop emptying root's password in containers [@MickLesk](https://github.com/MickLesk) ([core#326](https://github.com/community-scripts/core/pull/326))
+- setup_nodejs: network timeouts for every yarn, retries for npm and pnpm [@MickLesk](https://github.com/MickLesk) ([core#321](https://github.com/community-scripts/core/pull/321))
+- Base packages: mirror fallback for deb822 Ubuntu and security-less mirrors [@MickLesk](https://github.com/MickLesk) ([core#323](https://github.com/community-scripts/core/pull/323))
+- incus: find an Incus VM's address on a LAN bridge without its agent [@MickLesk](https://github.com/MickLesk) ([core#324](https://github.com/community-scripts/core/pull/324))
+- Give a tool's bare exit 1 the code the table has for it [@MickLesk](https://github.com/MickLesk) ([core#320](https://github.com/community-scripts/core/pull/320))
+- Let an early base_settings pass on Incus [@MickLesk](https://github.com/MickLesk) ([core#325](https://github.com/community-scripts/core/pull/325))
+
+## 2026-11-28
+
+### 🆕 New Scripts
+
+  - Waydroid ([#19142](https://github.com/community-scripts/ProxmoxVE/pull/19142))
+- ChirpStack [@tomfrenzel](https://github.com/tomfrenzel) ([#19143](https://github.com/community-scripts/ProxmoxVE/pull/19143))
+- Coder [@MickLesk](https://github.com/MickLesk) ([#19141](https://github.com/community-scripts/ProxmoxVE/pull/19141))
+- MusicGrabber [@MickLesk](https://github.com/MickLesk) ([#19139](https://github.com/community-scripts/ProxmoxVE/pull/19139))
+- ClamAV [@cisox](https://github.com/cisox) ([#19140](https://github.com/community-scripts/ProxmoxVE/pull/19140))
+- DokuWiki [@MickLesk](https://github.com/MickLesk) ([#19138](https://github.com/community-scripts/ProxmoxVE/pull/19138))
+
+### 🚀 Updated Scripts
+
+  - #### 🐞 Bug Fixes
+
+    - wavelog: bump PHP from 8.4 to 8.5 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#19103](https://github.com/community-scripts/ProxmoxVE/pull/19103))
+    - TREK: give the build a 3 GB heap [@MickLesk](https://github.com/MickLesk) ([#19148](https://github.com/community-scripts/ProxmoxVE/pull/19148))
+    - Baikal: let composer install the twig version Baikal pins [@MickLesk](https://github.com/MickLesk) ([#19147](https://github.com/community-scripts/ProxmoxVE/pull/19147))
+    - Warracker: fill in the nginx settings the upstream entrypoint sets [@MickLesk](https://github.com/MickLesk) ([#19146](https://github.com/community-scripts/ProxmoxVE/pull/19146))
+    - tubearchivist: bump Python from 3.13 to 3.14 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#19111](https://github.com/community-scripts/ProxmoxVE/pull/19111))
+    - warracker: bump Python from 3.12 to 3.15 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#19112](https://github.com/community-scripts/ProxmoxVE/pull/19112))
+    - Pin install Python version in ct update scripts [@michelroegl-brunner](https://github.com/michelroegl-brunner) ([#19114](https://github.com/community-scripts/ProxmoxVE/pull/19114))
+    - Garage: use published stable releases for install and update [@mormied22](https://github.com/mormied22) ([#19084](https://github.com/community-scripts/ProxmoxVE/pull/19084))
+    - Set up install PHP version in ct update scripts [@michelroegl-brunner](https://github.com/michelroegl-brunner) ([#19115](https://github.com/community-scripts/ProxmoxVE/pull/19115))
+    - Pelican Panel: leave the PHP version change to setup_php [@MickLesk](https://github.com/MickLesk) ([#19134](https://github.com/community-scripts/ProxmoxVE/pull/19134))
+    - FreshRSS: add missing PHP extensions through setup_php [@MickLesk](https://github.com/MickLesk) ([#19135](https://github.com/community-scripts/ProxmoxVE/pull/19135))
+
+  - #### 🔧 Refactor
+
+    - several scripts: exit 64 when a required setting is missing [@MickLesk](https://github.com/MickLesk) ([#19153](https://github.com/community-scripts/ProxmoxVE/pull/19153))
+
+### 💾 Core
+
+  - Leave a legacy version file to the app it belongs to [@MickLesk](https://github.com/MickLesk) ([core#317](https://github.com/community-scripts/core/pull/317))
+- incus: draw the banner when the header cache belongs to another user [@MickLesk](https://github.com/MickLesk) ([core#318](https://github.com/community-scripts/core/pull/318))
+- Incus: Report Incus VM runs to telemetry [@MickLesk](https://github.com/MickLesk) ([core#319](https://github.com/community-scripts/core/pull/319))
+- PHP: Keep Sury from pulling a second PHP in, and read the version from packages [@MickLesk](https://github.com/MickLesk) ([core#316](https://github.com/community-scripts/core/pull/316))
+- Give PVE containers from linuxcontainers.org images the Proxmox templates Base set [@MickLesk](https://github.com/MickLesk) ([core#315](https://github.com/community-scripts/core/pull/315))
+- PHP: keep modules, pools and settings when setup_php changes the PHP version [@MickLesk](https://github.com/MickLesk) ([core#314](https://github.com/community-scripts/core/pull/314))
 
 ### 🧰 Tools
 
   - #### 🐞 Bug Fixes
 
-    - fix(addons): use catch_errors so the update marker is cleared [@mazelado](https://github.com/mazelado) ([#18128](https://github.com/community-scripts/ProxmoxVE/pull/18128))
+    - Host tools: report the containers' real exit code and what failed [@MickLesk](https://github.com/MickLesk) ([#19152](https://github.com/community-scripts/ProxmoxVE/pull/19152))
+    - PVE Post Install: say so when it runs outside Proxmox VE [@MickLesk](https://github.com/MickLesk) ([#19145](https://github.com/community-scripts/ProxmoxVE/pull/19145))
 
-## 2026-10-23
+### 📚 Documentation
+
+  - docs: add 9.3 support [@cwmoriarty](https://github.com/cwmoriarty) ([#19129](https://github.com/community-scripts/ProxmoxVE/pull/19129))
+
+## 2026-11-27
+
+### 🆕 New Scripts
+
+  - Floppy [@MickLesk](https://github.com/MickLesk) ([#19099](https://github.com/community-scripts/ProxmoxVE/pull/19099))
 
 ### 🚀 Updated Scripts
 
-  - postgresql: default the version prompt and match Alpine's packages [@MickLesk](https://github.com/MickLesk) ([#18093](https://github.com/community-scripts/ProxmoxVE/pull/18093))
-- Storyteller: build the runtime like upstream's Dockerfile [@MickLesk](https://github.com/MickLesk) ([#18083](https://github.com/community-scripts/ProxmoxVE/pull/18083))
-
   - #### 🐞 Bug Fixes
 
-    - proxcenter: skip the type check and lower the build heap [@MickLesk](https://github.com/MickLesk) ([#18090](https://github.com/community-scripts/ProxmoxVE/pull/18090))
-    - hermesagent: retry the installer download, fall back to GitHub [@MickLesk](https://github.com/MickLesk) ([#18091](https://github.com/community-scripts/ProxmoxVE/pull/18091))
-    - zabbix: use the arm64 repository for 7.0 [@MickLesk](https://github.com/MickLesk) ([#18089](https://github.com/community-scripts/ProxmoxVE/pull/18089))
-    - kasm: survive a failed release lookup and answer the installer with flags [@MickLesk](https://github.com/MickLesk) ([#18092](https://github.com/community-scripts/ProxmoxVE/pull/18092))
+    - yourls: bump PHP from 8.3 to 8.4 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#19104](https://github.com/community-scripts/ProxmoxVE/pull/19104))
+    - tandoor: bump Python from 3.13 to 3.14 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#19110](https://github.com/community-scripts/ProxmoxVE/pull/19110))
+    - poznote: bump PHP from 8.4 to 8.5 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#19102](https://github.com/community-scripts/ProxmoxVE/pull/19102))
+    - suggestarr: bump Python from 3.12 to 3.13 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#19109](https://github.com/community-scripts/ProxmoxVE/pull/19109))
+    - romm: bump Python from 3.13 to 3.14 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#19108](https://github.com/community-scripts/ProxmoxVE/pull/19108))
+    - norish: bump Python from 3.14 to 3.15 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#19107](https://github.com/community-scripts/ProxmoxVE/pull/19107))
+    - mealie: bump Python from 3.12 to 3.14 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#19106](https://github.com/community-scripts/ProxmoxVE/pull/19106))
 
   - #### ✨ New Features
 
-    - InvoiceShelf: run the Laravel scheduler [@MickLesk](https://github.com/MickLesk) ([#18079](https://github.com/community-scripts/ProxmoxVE/pull/18079))
+    - Gramps Web: install AI chat dependencies [@owenvoke](https://github.com/owenvoke) ([#19092](https://github.com/community-scripts/ProxmoxVE/pull/19092))
+
+### 💾 Core
+
+  - Incus: offer the LAN network IncusOS gives instances, and rank NAT last [@MickLesk](https://github.com/MickLesk) ([core#313](https://github.com/community-scripts/core/pull/313))
+- core: wait for the package lists lock instead of taking it for a bad mirror [@MickLesk](https://github.com/MickLesk) ([core#304](https://github.com/community-scripts/core/pull/304))
+- incus: check an imported VM image on the target remote  [@MickLesk](https://github.com/MickLesk) ([core#309](https://github.com/community-scripts/core/pull/309))
+- Offer no DNS retry to a container without a connection out [@MickLesk](https://github.com/MickLesk) ([core#310](https://github.com/community-scripts/core/pull/310))
+- Refuse a static address without a gateway before pct create [@MickLesk](https://github.com/MickLesk) ([core#312](https://github.com/community-scripts/core/pull/312))
+- Protect a container once its install succeeded, not at creation [@MickLesk](https://github.com/MickLesk) ([core#311](https://github.com/community-scripts/core/pull/311))
+
+### 🧰 Tools
 
   - #### 🔧 Refactor
 
-    - podman-homeassistant: require Debian 13 [@MickLesk](https://github.com/MickLesk) ([#18095](https://github.com/community-scripts/ProxmoxVE/pull/18095))
-    - apache-guacamole: require Debian 13 [@MickLesk](https://github.com/MickLesk) ([#18094](https://github.com/community-scripts/ProxmoxVE/pull/18094))
-    - unifi-os-server: require Debian 13 [@MickLesk](https://github.com/MickLesk) ([#18096](https://github.com/community-scripts/ProxmoxVE/pull/18096))
-    - openwebui: drop the Intel oneAPI Base Toolkit [@MickLesk](https://github.com/MickLesk) ([#18098](https://github.com/community-scripts/ProxmoxVE/pull/18098))
-    - ollama: drop the Intel oneAPI Base Toolkit [@MickLesk](https://github.com/MickLesk) ([#18097](https://github.com/community-scripts/ProxmoxVE/pull/18097))
-    - tdarr: do not let a failed or slow updater block the service start [@MickLesk](https://github.com/MickLesk) ([#18100](https://github.com/community-scripts/ProxmoxVE/pull/18100))
-    - immich: install mise from its GitHub release, retry jellyfin-ffmpeg, default the ML prompt [@MickLesk](https://github.com/MickLesk) ([#18099](https://github.com/community-scripts/ProxmoxVE/pull/18099))
-    - Refactor: pimox-haos-vm [@MickLesk](https://github.com/MickLesk) ([#18077](https://github.com/community-scripts/ProxmoxVE/pull/18077))
+    - update-apps: say what tar or zstd said when a backup fails [@MickLesk](https://github.com/MickLesk) ([#19066](https://github.com/community-scripts/ProxmoxVE/pull/19066))
 
-### 💾 Core
+### 📚 Documentation
 
-  - Telemetry: explain and categorize by the command that failed [@MickLesk](https://github.com/MickLesk) ([core#166](https://github.com/community-scripts/core/pull/166))
-- error-handler: report a handled silent failure only on its own line [@MickLesk](https://github.com/MickLesk) ([core#165](https://github.com/community-scripts/core/pull/165))
-- VM silent: return the failure instead of exiting [@MickLesk](https://github.com/MickLesk) ([core#164](https://github.com/community-scripts/core/pull/164))
-- error-handler: keep the start explanation and the final IP lookup from failing the run [@MickLesk](https://github.com/MickLesk) ([core#163](https://github.com/community-scripts/core/pull/163))
-- error output: report a failure inside a subshell once [@MickLesk](https://github.com/MickLesk) ([core#162](https://github.com/community-scripts/core/pull/162))
-- general: allow Composer as root in every script [@MickLesk](https://github.com/MickLesk) ([core#161](https://github.com/community-scripts/core/pull/161))
-- lxc-updater: skip the resource check when the container cannot read its RAM [@MickLesk](https://github.com/MickLesk) ([core#160](https://github.com/community-scripts/core/pull/160))
-- vm-core: let vm_timezone_default survive a host without /etc/timezone [@MickLesk](https://github.com/MickLesk) ([core#159](https://github.com/community-scripts/core/pull/159))
+  - github: add a weekly Python version drift check [@MickLesk](https://github.com/MickLesk) ([#19095](https://github.com/community-scripts/ProxmoxVE/pull/19095))
+- github: add a weekly PHP version drift check [@MickLesk](https://github.com/MickLesk) ([#19094](https://github.com/community-scripts/ProxmoxVE/pull/19094))
 
-## 2026-10-22
-
-### 🚀 Updated Scripts
-
-  - #### 🐞 Bug Fixes
-
-    - Zabbix: keep unattended updates on the installed series [@florianpunz](https://github.com/florianpunz) ([#18051](https://github.com/community-scripts/ProxmoxVE/pull/18051))
-
-  - #### 🔧 Refactor
-
-    - Refactor: Cryptpad [@MickLesk](https://github.com/MickLesk) ([#18065](https://github.com/community-scripts/ProxmoxVE/pull/18065))
-
-### 💾 Core
-
-  - Incus: drive a remote Incus server from the client's default remote [@MickLesk](https://github.com/MickLesk) ([core#154](https://github.com/community-scripts/core/pull/154))
-- Deploy the release again when an update is redone [@MickLesk](https://github.com/MickLesk) ([core#158](https://github.com/community-scripts/core/pull/158))
-
-### ❔ Uncategorized
-
-  - chore(ct): sync sparkyfitness defaults with PocketBase [@github-actions[bot]](https://github.com/github-actions[bot]) ([#18061](https://github.com/community-scripts/ProxmoxVE/pull/18061))
-
-## 2026-10-21
-
-### 🚀 Updated Scripts
-
-  - #### 🐞 Bug Fixes
-
-    - Immich: bump release version to v3.3.5 (CVE) [@CerberusStyle](https://github.com/CerberusStyle) ([#18057](https://github.com/community-scripts/ProxmoxVE/pull/18057))
-    - DroppedNeedle: pass release version to the app via COMMIT_TAG [@MickLesk](https://github.com/MickLesk) ([#18042](https://github.com/community-scripts/ProxmoxVE/pull/18042))
-
-### 💾 Core
-
-  - Keep the version an update started from across a redo [@MickLesk](https://github.com/MickLesk) ([core#156](https://github.com/community-scripts/core/pull/156))
-- Redo an update whose run did not finish after the deploy [@MickLesk](https://github.com/MickLesk) ([core#155](https://github.com/community-scripts/core/pull/155))
-
-## 2026-10-20
-
-### 🚀 Updated Scripts
-
-  - #### 🐞 Bug Fixes
-
-    - Plane: give Silo its own HOME [@MickLesk](https://github.com/MickLesk) ([#18028](https://github.com/community-scripts/ProxmoxVE/pull/18028))
-    - Immich: Pin version to 3.3.4 [@vhsdream](https://github.com/vhsdream) ([#18036](https://github.com/community-scripts/ProxmoxVE/pull/18036))
-    - InvenTree: run apt under systemd so postinst can finish [@MickLesk](https://github.com/MickLesk) ([#18029](https://github.com/community-scripts/ProxmoxVE/pull/18029))
-    - Profilarr: pass the deno pin as the version [@MickLesk](https://github.com/MickLesk) ([#18025](https://github.com/community-scripts/ProxmoxVE/pull/18025))
-    - Silo: keep the version file out of ~/.silo [@MickLesk](https://github.com/MickLesk) ([#18030](https://github.com/community-scripts/ProxmoxVE/pull/18030))
-    - InvenTree: move to go.packager.io [@MickLesk](https://github.com/MickLesk) ([#18015](https://github.com/community-scripts/ProxmoxVE/pull/18015))
-    - Zitadel: run init and setup in the foreground [@MickLesk](https://github.com/MickLesk) ([#18016](https://github.com/community-scripts/ProxmoxVE/pull/18016))
-
-  - #### ✨ New Features
-
-    - Zitadel: Support v1 and v2 Login [@MickLesk](https://github.com/MickLesk) ([#18031](https://github.com/community-scripts/ProxmoxVE/pull/18031))
-
-  - #### 🔧 Refactor
-
-    - Refactor: OpenWebUI (remove numba pin)  [@MickLesk](https://github.com/MickLesk) ([#18026](https://github.com/community-scripts/ProxmoxVE/pull/18026))
-
-### 💾 Core
-
-  - Only treat an NVIDIA GPU as present when its device nodes are [@MickLesk](https://github.com/MickLesk) ([core#153](https://github.com/community-scripts/core/pull/153))
-
-## 2026-10-19
+## 2026-11-26
 
 ### 🆕 New Scripts
 
-  - Calagopus ([#18012](https://github.com/community-scripts/ProxmoxVE/pull/18012))
-- Netronome ([#18011](https://github.com/community-scripts/ProxmoxVE/pull/18011))
+  - Bifrost [@cheesejaguar](https://github.com/cheesejaguar) ([#19028](https://github.com/community-scripts/ProxmoxVE/pull/19028))
+- SurfSense [@MickLesk](https://github.com/MickLesk) ([#19029](https://github.com/community-scripts/ProxmoxVE/pull/19029))
 
 ### 🚀 Updated Scripts
 
   - #### 🐞 Bug Fixes
 
-    - immich: record library revisions when the line is missing [@mazelado](https://github.com/mazelado) ([#17990](https://github.com/community-scripts/ProxmoxVE/pull/17990))
-    - Update authentik 2026.8.4 [@thieneret](https://github.com/thieneret) ([#18004](https://github.com/community-scripts/ProxmoxVE/pull/18004))
-
-  - #### ✨ New Features
-
-    - feat(mealie): add reverse proxy auth settings to mealie.env [@bferd](https://github.com/bferd) ([#18006](https://github.com/community-scripts/ProxmoxVE/pull/18006))
-
-## 2026-10-18
-
-### 🚀 Updated Scripts
-
-  - #### 🐞 Bug Fixes
-
-    - Donetick: create selfhosted.yaml from the example [@MickLesk](https://github.com/MickLesk) ([#17992](https://github.com/community-scripts/ProxmoxVE/pull/17992))
-    - Wiki.js: only back up db.sqlite on SQLite installs [@MickLesk](https://github.com/MickLesk) ([#17993](https://github.com/community-scripts/ProxmoxVE/pull/17993))
-    - FlareSolverr: pass Chrome an en-US Accept-Language [@MickLesk](https://github.com/MickLesk) ([#17995](https://github.com/community-scripts/ProxmoxVE/pull/17995))
-    - 2FAuth: install the locked dependencies [@MickLesk](https://github.com/MickLesk) ([#17996](https://github.com/community-scripts/ProxmoxVE/pull/17996))
-    - Tracearr: drop the pnpm store after the update build [@gioxx](https://github.com/gioxx) ([#17869](https://github.com/community-scripts/ProxmoxVE/pull/17869))
-    - vaultwarden: build before stopping the service [@mazelado](https://github.com/mazelado) ([#17983](https://github.com/community-scripts/ProxmoxVE/pull/17983))
-
-  - #### 💥 Breaking Changes
-
-    - fix: geopulse 2.0.0 upgrade support (nginx .mjs, pg18, jwt cleanup) [@CrazyWolf13](https://github.com/CrazyWolf13) ([#17978](https://github.com/community-scripts/ProxmoxVE/pull/17978))
+    - LibreChat: rebuild the RAG API venv on update, keep uploads [@MickLesk](https://github.com/MickLesk) ([#19056](https://github.com/community-scripts/ProxmoxVE/pull/19056))
+    - Cloudflare-DDNS: give the Go build 1 GB [@MickLesk](https://github.com/MickLesk) ([#19059](https://github.com/community-scripts/ProxmoxVE/pull/19059))
+    - Vane: skip the CUDA binaries of onnxruntime-node [@MickLesk](https://github.com/MickLesk) ([#19060](https://github.com/community-scripts/ProxmoxVE/pull/19060))
+    - UniFi OS Server: retry the installer download [@MickLesk](https://github.com/MickLesk) ([#19062](https://github.com/community-scripts/ProxmoxVE/pull/19062))
+    - Umami: pin pnpm from engines.pnpm on install, set APP_SECRET [@MickLesk](https://github.com/MickLesk) ([#19057](https://github.com/community-scripts/ProxmoxVE/pull/19057))
+    - FreshRSS: fix automatic feeds update [@CrazyWolf13](https://github.com/CrazyWolf13) ([#19044](https://github.com/community-scripts/ProxmoxVE/pull/19044))
 
 ### 💾 Core
 
-  - Let get_current_ip reach its IPv6 fallback [@MickLesk](https://github.com/MickLesk) ([core#151](https://github.com/community-scripts/core/pull/151))
-- Drop apt autoclean before apt clean [@MickLesk](https://github.com/MickLesk) ([core#152](https://github.com/community-scripts/core/pull/152))
-- Silence apt's script warning in $STD [@MickLesk](https://github.com/MickLesk) ([core#150](https://github.com/community-scripts/core/pull/150))
-
-## 2026-10-17
-
-### 🆕 New Scripts
-
-  - ProxCenter ([#17961](https://github.com/community-scripts/ProxmoxVE/pull/17961))
-- Listenarr ([#17963](https://github.com/community-scripts/ProxmoxVE/pull/17963))
-- Youtarr ([#17962](https://github.com/community-scripts/ProxmoxVE/pull/17962))
-- Norish ([#17964](https://github.com/community-scripts/ProxmoxVE/pull/17964))
-
-### 🚀 Updated Scripts
-
-  - #### 🔧 Refactor
-
-    - Sonarr: stay on the newest v4 (pin) [@MickLesk](https://github.com/MickLesk) ([#17958](https://github.com/community-scripts/ProxmoxVE/pull/17958))
-
-## 2026-10-16
-
-### 🆕 New Scripts
-
-  - Downtify ([#17959](https://github.com/community-scripts/ProxmoxVE/pull/17959))
-- openGym ([#17960](https://github.com/community-scripts/ProxmoxVE/pull/17960))
-
-### 🚀 Updated Scripts
-
-  - #### 🐞 Bug Fixes
-
-    - Pelican Panel: pass the URL to p:environment:setup [@MickLesk](https://github.com/MickLesk) ([#17948](https://github.com/community-scripts/ProxmoxVE/pull/17948))
-    - OneDev: use the onedev.server unit of 16.9 [@MickLesk](https://github.com/MickLesk) ([#17949](https://github.com/community-scripts/ProxmoxVE/pull/17949))
-    - ReadMeABook: start the scheduler with the service [@MickLesk](https://github.com/MickLesk) ([#17950](https://github.com/community-scripts/ProxmoxVE/pull/17950))
-
-### 💾 Core
-
-  - Clean up after installs and updates again [@MickLesk](https://github.com/MickLesk) ([core#147](https://github.com/community-scripts/core/pull/147))
-- Fix apt_conffile_report exiting 1 when uutils comm sees locale-sorted input [@BadFlo](https://github.com/BadFlo) ([core#146](https://github.com/community-scripts/core/pull/146))
-
-## 2026-10-15
-
-### 🚀 Updated Scripts
-
-  - #### 🐞 Bug Fixes
-
-    - fix(apprise-api): copy static assets into the served directory [@brokentokin](https://github.com/brokentokin) ([#17940](https://github.com/community-scripts/ProxmoxVE/pull/17940))
-    - Bytestash: modify backup process | Update Resources [@MickLesk](https://github.com/MickLesk) ([#17935](https://github.com/community-scripts/ProxmoxVE/pull/17935))
-    - Zabbix: Add '-y' flag to apt install commands [@MickLesk](https://github.com/MickLesk) ([#17933](https://github.com/community-scripts/ProxmoxVE/pull/17933))
-    - karakeep: bump Node.js from 22 to 24 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#17087](https://github.com/community-scripts/ProxmoxVE/pull/17087))
-
-### 💾 Core
-
-  - Keep VM release lookups working without system.func [@MickLesk](https://github.com/MickLesk) ([core#144](https://github.com/community-scripts/core/pull/144))
-- Stop calling exit 1 "Operation not permitted" at several steps [@MickLesk](https://github.com/MickLesk) ([core#140](https://github.com/community-scripts/core/pull/140))
-
-## 2026-10-14
-
-### 🚀 Updated Scripts
-
-  - #### 🐞 Bug Fixes
-
-    - Paperclip: fall back to a non-frozen install when the release lockfile is stale [@MickLesk](https://github.com/MickLesk) ([#17922](https://github.com/community-scripts/ProxmoxVE/pull/17922))
-
-  - #### 🔧 Refactor
-
-    - Immich: rebuild the image libraries when the revision record is missing [@MickLesk](https://github.com/MickLesk) ([#17919](https://github.com/community-scripts/ProxmoxVE/pull/17919))
-
-### 💾 Core
-
-  - Show what the failing command printed, and keep verbose output in the log [@MickLesk](https://github.com/MickLesk) ([core#139](https://github.com/community-scripts/core/pull/139))
-- Install jq before the release lookup and show what a non-JSON answer was [@MickLesk](https://github.com/MickLesk) ([core#138](https://github.com/community-scripts/core/pull/138))
-- Refresh the NodeSource key before a same-major Node.js update [@MickLesk](https://github.com/MickLesk) ([core#137](https://github.com/community-scripts/core/pull/137))
-- github: say why a forge could not be reached instead of 'connection failed' [@MickLesk](https://github.com/MickLesk) ([core#136](https://github.com/community-scripts/core/pull/136))
-
-## 2026-10-13
-
-### 🚀 Updated Scripts
-
-  - #### 🐞 Bug Fixes
-
-    - Fix URL for downloading OneDev latest release [@ryansully](https://github.com/ryansully) ([#17915](https://github.com/community-scripts/ProxmoxVE/pull/17915))
-    - LocalAI: pin the CPU backends when the container has no GPU runtime [@MickLesk](https://github.com/MickLesk) ([#17909](https://github.com/community-scripts/ProxmoxVE/pull/17909))
-    - [Gluetun] Update GitHub repository source install and update. [@CerberusStyle](https://github.com/CerberusStyle) ([#17899](https://github.com/community-scripts/ProxmoxVE/pull/17899))
-    - Immich: Bump to 3.3.1 and restore (failed) geodata/countryInfo.txt on update  [@MickLesk](https://github.com/MickLesk) ([#17894](https://github.com/community-scripts/ProxmoxVE/pull/17894))
-    - WikiJS: use v2 Repo until v3 is stable [@MickLesk](https://github.com/MickLesk) ([#17895](https://github.com/community-scripts/ProxmoxVE/pull/17895))
-
-  - #### 💥 Breaking Changes
-
-    - zammad: Debian 13, new apt repo, Elasticsearch 8 [@durzo](https://github.com/durzo) ([#17836](https://github.com/community-scripts/ProxmoxVE/pull/17836))
-
-### 💾 Core
-
-  - Keep the version key parseable by jq 1.6 [@MickLesk](https://github.com/MickLesk) ([core#134](https://github.com/community-scripts/core/pull/134))
-
-## 2026-10-12
-
-### 🆕 New Scripts
-
-  - WatchState ([#17881](https://github.com/community-scripts/ProxmoxVE/pull/17881))
-
-### 🚀 Updated Scripts
-
-  - #### 🐞 Bug Fixes
-
-    - chore(ct): sync wazuh defaults with PocketBase [@github-actions[bot]](https://github.com/github-actions[bot]) ([#17889](https://github.com/community-scripts/ProxmoxVE/pull/17889))
-    - Wanderer: bring back the wanderer-pb wrapper [@MickLesk](https://github.com/MickLesk) ([#17874](https://github.com/community-scripts/ProxmoxVE/pull/17874))
-    - Tracearr: install only the server's production dependencies [@MickLesk](https://github.com/MickLesk) ([#17873](https://github.com/community-scripts/ProxmoxVE/pull/17873))
-    - Paperless-ngx: QoL restart crashed services | patch regex [@MickLesk](https://github.com/MickLesk) ([#17812](https://github.com/community-scripts/ProxmoxVE/pull/17812))
-    - Splunk Enterprise: start the service as the splunk user [@rcastley](https://github.com/rcastley) ([#17816](https://github.com/community-scripts/ProxmoxVE/pull/17816))
-
-### 💾 Core
-
-  - Draw a Community Scripts banner while a script has no header of its own [@MickLesk](https://github.com/MickLesk) ([core#133](https://github.com/community-scripts/core/pull/133))
-- Order pre-release labels when comparing versions [@MickLesk](https://github.com/MickLesk) ([core#132](https://github.com/community-scripts/core/pull/132))
-- gh: curl_download: wait between attempts [@MickLesk](https://github.com/MickLesk) ([core#131](https://github.com/community-scripts/core/pull/131))
+  - Incus: read architecture, GPUs and pool space from the target remote [@MickLesk](https://github.com/MickLesk) ([core#308](https://github.com/community-scripts/core/pull/308))
+- Incus: pick the VM storage pool from the host instead of assuming 'default' [@MickLesk](https://github.com/MickLesk) ([core#307](https://github.com/community-scripts/core/pull/307))
+- core: say what the container reaches when its base packages fail [@MickLesk](https://github.com/MickLesk) ([core#305](https://github.com/community-scripts/core/pull/305))
+- Incus: check VM support on the target remote instead of local /dev/kvm [@MickLesk](https://github.com/MickLesk) ([core#306](https://github.com/community-scripts/core/pull/306))
 
 ### 🧰 Tools
 
   - #### ✨ New Features
 
-    - Immich Public Proxy: optional visitor upload service (v4 Release) [@MickLesk](https://github.com/MickLesk) ([#17875](https://github.com/community-scripts/ProxmoxVE/pull/17875))
+    - PVE Post Install: support Proxmox VE 9.3 [@MickLesk](https://github.com/MickLesk) ([#19053](https://github.com/community-scripts/ProxmoxVE/pull/19053))
 
-## 2026-10-11
+## 2026-11-25
 
 ### 🆕 New Scripts
 
-  - Cinephage ([#17852](https://github.com/community-scripts/ProxmoxVE/pull/17852))
+  - NextDNS [@nberardi](https://github.com/nberardi) ([#18980](https://github.com/community-scripts/ProxmoxVE/pull/18980))
+- Rauthy [@MickLesk](https://github.com/MickLesk) ([#19021](https://github.com/community-scripts/ProxmoxVE/pull/19021))
+- Formbricks [@MickLesk](https://github.com/MickLesk) ([#19022](https://github.com/community-scripts/ProxmoxVE/pull/19022))
 
 ### 🚀 Updated Scripts
 
   - #### 🐞 Bug Fixes
 
-    - Immich: build libvips with JPEG 2000 support [@MickLesk](https://github.com/MickLesk) ([#17864](https://github.com/community-scripts/ProxmoxVE/pull/17864))
-    - hermesagent: match the relaunched root gateway regardless of interpreter [@MickLesk](https://github.com/MickLesk) ([#17847](https://github.com/community-scripts/ProxmoxVE/pull/17847))
-    - Radicale: install the bcrypt and argon2 extras [@MickLesk](https://github.com/MickLesk) ([#17813](https://github.com/community-scripts/ProxmoxVE/pull/17813))
-    - fix(zigbee2mqtt): preserve backup stream and prevent filename collisions [@petermnt](https://github.com/petermnt) ([#17751](https://github.com/community-scripts/ProxmoxVE/pull/17751))
+    - Dispatcharr: load the gevent monkey-patch in uWSGI like upstream [@mandishshah](https://github.com/mandishshah) ([#19045](https://github.com/community-scripts/ProxmoxVE/pull/19045))
+    - Odoo: update PDFKiln on each release, and replace wkhtmltox too [@Jamalofski](https://github.com/Jamalofski) ([#19035](https://github.com/community-scripts/ProxmoxVE/pull/19035))
+
+  - #### 💥 Breaking Changes
+
+    - Hister is now Nogon [@MickLesk](https://github.com/MickLesk) ([#19031](https://github.com/community-scripts/ProxmoxVE/pull/19031))
+
+  - #### 🔧 Refactor
+
+    - ERPNext: install PDFKiln instead of the archived wkhtmltox build [@Jamalofski](https://github.com/Jamalofski) ([#19025](https://github.com/community-scripts/ProxmoxVE/pull/19025))
+
+### 💾 Core
+
+  - pve: say why pct create failed in the message itself [@MickLesk](https://github.com/MickLesk) ([core#298](https://github.com/community-scripts/core/pull/298))
+- core: end the wait for an address once the bridge shows no DHCP server [@MickLesk](https://github.com/MickLesk) ([core#300](https://github.com/community-scripts/core/pull/300))
+- pve: wait for a container's state to settle before calling it unenterable [@MickLesk](https://github.com/MickLesk) ([core#299](https://github.com/community-scripts/core/pull/299))
+- incus: keep apt's output and say what the container reaches when Incus base packages fail [@MickLesk](https://github.com/MickLesk) ([core#297](https://github.com/community-scripts/core/pull/297))
+- incus: share the VM image download between the Proxmox and Incus backends [@MickLesk](https://github.com/MickLesk) ([core#296](https://github.com/community-scripts/core/pull/296))
+- core: add PVE 9.3 version support [@charles-young](https://github.com/charles-young) ([core#301](https://github.com/community-scripts/core/pull/301))
+- core: back up and restore around a mount below the path [@MickLesk](https://github.com/MickLesk) ([core#295](https://github.com/community-scripts/core/pull/295))
+
+### 🧰 Tools
+
+  - Immich Power Tools ([#19023](https://github.com/community-scripts/ProxmoxVE/pull/19023))
+- VueTorrent ([#19024](https://github.com/community-scripts/ProxmoxVE/pull/19024))
+
+  - #### 🐞 Bug Fixes
+
+    - Monitor-All: ping the container's net0 address [@MickLesk](https://github.com/MickLesk) ([#19030](https://github.com/community-scripts/ProxmoxVE/pull/19030))
+
+## 2026-11-24
+
+### 🆕 New Scripts
+
+  - 8mblocal [@MickLesk](https://github.com/MickLesk) ([#18975](https://github.com/community-scripts/ProxmoxVE/pull/18975))
+- Woodpecker-CI [@MickLesk](https://github.com/MickLesk) ([#18973](https://github.com/community-scripts/ProxmoxVE/pull/18973))
+- HedgeDoc [@MickLesk](https://github.com/MickLesk) ([#18978](https://github.com/community-scripts/ProxmoxVE/pull/18978))
+- Typecho [@MickLesk](https://github.com/MickLesk) ([#18974](https://github.com/community-scripts/ProxmoxVE/pull/18974))
+- Kyoo [@MickLesk](https://github.com/MickLesk) ([#18971](https://github.com/community-scripts/ProxmoxVE/pull/18971))
+- Activepieces [@MickLesk](https://github.com/MickLesk) ([#18970](https://github.com/community-scripts/ProxmoxVE/pull/18970))
+- Windmill [@MickLesk](https://github.com/MickLesk) ([#18977](https://github.com/community-scripts/ProxmoxVE/pull/18977))
+- Databasement [@MickLesk](https://github.com/MickLesk) ([#18976](https://github.com/community-scripts/ProxmoxVE/pull/18976))
+
+### 🚀 Updated Scripts
+
+  - #### 🐞 Bug Fixes
+
+    - Odoo: install PDFKiln instead of the archived wkhtmltox build [@Jamalofski](https://github.com/Jamalofski) ([#19014](https://github.com/community-scripts/ProxmoxVE/pull/19014))
+    - Traefik: actually upgrade and restart traefik on Alpine update [@Tonomis](https://github.com/Tonomis) ([#19005](https://github.com/community-scripts/ProxmoxVE/pull/19005))
+    - Nginx Proxy Manager: bump OpenResty to 1.31.9.1 [@rudydelorenzo](https://github.com/rudydelorenzo) ([#19008](https://github.com/community-scripts/ProxmoxVE/pull/19008))
+
+## 2026-11-23
+
+### 🆕 New Scripts
+
+  - useSend [@MickLesk](https://github.com/MickLesk) ([#18969](https://github.com/community-scripts/ProxmoxVE/pull/18969))
+- OpenViking [@mfelipe](https://github.com/mfelipe) ([#18979](https://github.com/community-scripts/ProxmoxVE/pull/18979))
+- Soulbeet [@MickLesk](https://github.com/MickLesk) ([#18944](https://github.com/community-scripts/ProxmoxVE/pull/18944))
+- Budibase [@MickLesk](https://github.com/MickLesk) ([#18968](https://github.com/community-scripts/ProxmoxVE/pull/18968))
+- JumpServer [@opastorello](https://github.com/opastorello) ([#18947](https://github.com/community-scripts/ProxmoxVE/pull/18947))
+- FreeScout [@MickLesk](https://github.com/MickLesk) ([#18930](https://github.com/community-scripts/ProxmoxVE/pull/18930))
+- Anubis [@opastorello](https://github.com/opastorello) ([#18926](https://github.com/community-scripts/ProxmoxVE/pull/18926))
+- Oracle Linux [@MickLesk](https://github.com/MickLesk) ([#18945](https://github.com/community-scripts/ProxmoxVE/pull/18945))
+- Kali Linux [@MickLesk](https://github.com/MickLesk) ([#18946](https://github.com/community-scripts/ProxmoxVE/pull/18946))
+- Linux Mint [@MickLesk](https://github.com/MickLesk) ([#18948](https://github.com/community-scripts/ProxmoxVE/pull/18948))
+
+### 🚀 Updated Scripts
+
+  - #### 🐞 Bug Fixes
+
+    - Qdrant: restart service after update [@l2chris](https://github.com/l2chris) ([#19006](https://github.com/community-scripts/ProxmoxVE/pull/19006))
+    - directus: bump Node.js from 22 to 26 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#18987](https://github.com/community-scripts/ProxmoxVE/pull/18987))
+    - DietPi: no console autologin, write the pre-login banner [@mews-se](https://github.com/mews-se) ([#18954](https://github.com/community-scripts/ProxmoxVE/pull/18954))
+    - ideon: bump Node.js from 24 to 26 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#18958](https://github.com/community-scripts/ProxmoxVE/pull/18958))
+    - portabase: bump Node.js from 22 to 24 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#18988](https://github.com/community-scripts/ProxmoxVE/pull/18988))
+    - t3code: bump Node.js from 24 to 26 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#18959](https://github.com/community-scripts/ProxmoxVE/pull/18959))
+    - airconnect: fix disabled service restart, static binary cleanup, and flag overrides [@cwmoriarty](https://github.com/cwmoriarty) ([#18955](https://github.com/community-scripts/ProxmoxVE/pull/18955))
+    - bulwark: bump Node.js from 24 to 26 [@github-actions[bot]](https://github.com/github-actions[bot]) ([#18957](https://github.com/community-scripts/ProxmoxVE/pull/18957))
 
   - #### ✨ New Features
 
-    - QoL: let var_* answer the optional add-on prompts [@MickLesk](https://github.com/MickLesk) ([#17858](https://github.com/community-scripts/ProxmoxVE/pull/17858))
-    - QoL: Confirm third-party installers through confirm_external_installer [@MickLesk](https://github.com/MickLesk) ([#17857](https://github.com/community-scripts/ProxmoxVE/pull/17857))
-    - docker: take the lxcfs toggle, TCP socket and Compose choice from app variables [@MickLesk](https://github.com/MickLesk) ([#17850](https://github.com/community-scripts/ProxmoxVE/pull/17850))
+    - Immich: bump to v3.4.2 | Node 26 [@MickLesk](https://github.com/MickLesk) ([#18939](https://github.com/community-scripts/ProxmoxVE/pull/18939))
+    - SoulSync: install Deno and the yt-dlp challenge solver [@MickLesk](https://github.com/MickLesk) ([#18899](https://github.com/community-scripts/ProxmoxVE/pull/18899))
+    - Authentik, DietPi, Orb: use the engine's host-side helpers instead of pct [@MickLesk](https://github.com/MickLesk) ([#18949](https://github.com/community-scripts/ProxmoxVE/pull/18949))
+    - UrBackup Server, Paperless-ngx: no pct calls in the ct script [@MickLesk](https://github.com/MickLesk) ([#18950](https://github.com/community-scripts/ProxmoxVE/pull/18950))
 
   - #### 🔧 Refactor
 
-    - RustDesk Server: run the official server, make the web UI optional [@MickLesk](https://github.com/MickLesk) ([#17854](https://github.com/community-scripts/ProxmoxVE/pull/17854))
-    - Caddy: install the .deb from GitHub instead of the Cloudsmith repo [@MickLesk](https://github.com/MickLesk) ([#17862](https://github.com/community-scripts/ProxmoxVE/pull/17862))
+    - several scripts: run the install's setup_nodejs in the update of 86 scripts [@MickLesk](https://github.com/MickLesk) ([#18981](https://github.com/community-scripts/ProxmoxVE/pull/18981))
 
-### 💾 Core
+### 🧰 Tools
 
-  - Add confirm_external_installer [@MickLesk](https://github.com/MickLesk) ([core#130](https://github.com/community-scripts/core/pull/130))
-- setup_docker: make LXC resource limits visible to nested containers [@andrebrait](https://github.com/andrebrait) ([core#9](https://github.com/community-scripts/core/pull/9))
-- Incus: fix ENABLE_FUSE / TUN vars [@MickLesk](https://github.com/MickLesk) ([core#127](https://github.com/community-scripts/core/pull/127))
-- Resolve a uv required-version range to the newest release inside it [@MickLesk](https://github.com/MickLesk) ([core#126](https://github.com/community-scripts/core/pull/126))
-- Upgrade MongoDB in place when an app package depends on it [@MickLesk](https://github.com/MickLesk) ([core#128](https://github.com/community-scripts/core/pull/128))
+  - wg-easy ([#18972](https://github.com/community-scripts/ProxmoxVE/pull/18972))
 
-## 2026-10-10
+### 📚 Documentation
+
+  - github node drift: find the repo from the script's calls, check ct/ and install/ [@MickLesk](https://github.com/MickLesk) ([#18984](https://github.com/community-scripts/ProxmoxVE/pull/18984))
+
+## 2026-11-22
 
 ### 🆕 New Scripts
 
-  - Weblate ([#17837](https://github.com/community-scripts/ProxmoxVE/pull/17837))
-- CertMate ([#17803](https://github.com/community-scripts/ProxmoxVE/pull/17803))
-- AnythingLLM ([#17802](https://github.com/community-scripts/ProxmoxVE/pull/17802))
+  - Subwave [@MickLesk](https://github.com/MickLesk) ([#18929](https://github.com/community-scripts/ProxmoxVE/pull/18929))
+- Gopeed [@MickLesk](https://github.com/MickLesk) ([#18921](https://github.com/community-scripts/ProxmoxVE/pull/18921))
+- NoteMark [@MickLesk](https://github.com/MickLesk) ([#18920](https://github.com/community-scripts/ProxmoxVE/pull/18920))
+- Bytechef [@MickLesk](https://github.com/MickLesk) ([#18919](https://github.com/community-scripts/ProxmoxVE/pull/18919))
+- Lidify [@angusmaul](https://github.com/angusmaul) ([#18918](https://github.com/community-scripts/ProxmoxVE/pull/18918))
+- Ideon [@MickLesk](https://github.com/MickLesk) ([#18915](https://github.com/community-scripts/ProxmoxVE/pull/18915))
+- Mathesar [@MickLesk](https://github.com/MickLesk) ([#18914](https://github.com/community-scripts/ProxmoxVE/pull/18914))
 
 ### 🚀 Updated Scripts
 
   - #### 🐞 Bug Fixes
 
-    - update endurain repo from codeberg to gh [@johanngrobe](https://github.com/johanngrobe) ([#17831](https://github.com/community-scripts/ProxmoxVE/pull/17831))
-    - Immich: download countryInfo.txt into the geodata directory on update [@claytonfaria](https://github.com/claytonfaria) ([#17823](https://github.com/community-scripts/ProxmoxVE/pull/17823))
-    - paperclip: keep root and skip /opt/paperclip-data chown when PAPERCLIP_HOME is custom [@austinpilz](https://github.com/austinpilz) ([#17825](https://github.com/community-scripts/ProxmoxVE/pull/17825))
+    - Keeper: set the build identity and tz data the services now require [@MickLesk](https://github.com/MickLesk) ([#18933](https://github.com/community-scripts/ProxmoxVE/pull/18933))
+    - Firecrawl: pin nodesig to the commit that matches the 2.11 release [@MickLesk](https://github.com/MickLesk) ([#18934](https://github.com/community-scripts/ProxmoxVE/pull/18934))
+    - Update authentik to 2026.8.6 [@thieneret](https://github.com/thieneret) ([#18912](https://github.com/community-scripts/ProxmoxVE/pull/18912))
+    - FIX: Add flag to Grimmory install script to mitigate CVE-2026-114938 [@zekaptain](https://github.com/zekaptain) ([#18923](https://github.com/community-scripts/ProxmoxVE/pull/18923))
 
-## 2026-10-09
+  - #### 🔧 Refactor
 
-### 🆕 New Scripts
+    - several scripts: update prompts - take the default or skip when nobody can answer [@MickLesk](https://github.com/MickLesk) ([#18931](https://github.com/community-scripts/ProxmoxVE/pull/18931))
+    - splunk, immich: let var_* answer the last install prompts [@MickLesk](https://github.com/MickLesk) ([#18932](https://github.com/community-scripts/ProxmoxVE/pull/18932))
 
-  - FoldingAtHome ([#17799](https://github.com/community-scripts/ProxmoxVE/pull/17799))
-- LocalAI ([#17801](https://github.com/community-scripts/ProxmoxVE/pull/17801))
-- Tvheadend ([#17800](https://github.com/community-scripts/ProxmoxVE/pull/17800))
+### 💾 Core
+
+  - incus: install what a Proxmox template ships into Incus containers too [@MickLesk](https://github.com/MickLesk) ([core#293](https://github.com/community-scripts/core/pull/293))
+- pve/incus: give ct scripts host-side helpers that work on both backends  [@MickLesk](https://github.com/MickLesk) ([core#294](https://github.com/community-scripts/core/pull/294))
+- Reload systemd units after a .deb install [@MickLesk](https://github.com/MickLesk) ([core#291](https://github.com/community-scripts/core/pull/291))
+- Read github.com when the update check hits the API rate limit [@MickLesk](https://github.com/MickLesk) ([core#292](https://github.com/community-scripts/core/pull/292))
+- Resume a VM image download that broke off [@MickLesk](https://github.com/MickLesk) ([core#290](https://github.com/community-scripts/core/pull/290))
+
+## 2026-11-21
 
 ### 🚀 Updated Scripts
 
   - #### 🐞 Bug Fixes
 
-    - OpenCloud: fix Collabora embedding with Collabora 26.04.4 [@SimKaiLong](https://github.com/SimKaiLong) ([#17810](https://github.com/community-scripts/ProxmoxVE/pull/17810))
+    - Change Detection: create the SockPuppetBrowser unit whenever it is missing [@MickLesk](https://github.com/MickLesk) ([#18895](https://github.com/community-scripts/ProxmoxVE/pull/18895))
+
+  - #### ✨ New Features
+
+    - Switch Pinchflat to the maintained Pinchflat-NGX fork [@MickLesk](https://github.com/MickLesk) ([#18897](https://github.com/community-scripts/ProxmoxVE/pull/18897))
 
   - #### 🔧 Refactor
 
-    - Immich: survive an interrupted update and a failing ML build [@MickLesk](https://github.com/MickLesk) ([#17798](https://github.com/community-scripts/ProxmoxVE/pull/17798))
+    - FileFlows: check for updates without the REST API [@MickLesk](https://github.com/MickLesk) ([#18898](https://github.com/community-scripts/ProxmoxVE/pull/18898))
+    - HAOS VM: fall back to Home Assistant's own hosts for version and image [@MickLesk](https://github.com/MickLesk) ([#18900](https://github.com/community-scripts/ProxmoxVE/pull/18900))
 
 ### 💾 Core
 
-  - check_for_release: compare against the release marked as latest [@MickLesk](https://github.com/MickLesk) ([core#125](https://github.com/community-scripts/core/pull/125))
+  - proxmox: accept a template that is on the storage when pveam list does not show it [@MickLesk](https://github.com/MickLesk) ([core#289](https://github.com/community-scripts/core/pull/289))
+- proxmox: fetch a template over HTTPS when pveam cannot download it [@MickLesk](https://github.com/MickLesk) ([core#288](https://github.com/community-scripts/core/pull/288))
+- tools.func: check the new version's repository before purging the installed one [@MickLesk](https://github.com/MickLesk) ([core#287](https://github.com/community-scripts/core/pull/287))
+- setup_uv: Fall back to PyPI and releases.astral.sh [@MickLesk](https://github.com/MickLesk) ([core#286](https://github.com/community-scripts/core/pull/286))
+- Keep the installed Go until the new one is downloaded, try dl.google.com as fallback [@MickLesk](https://github.com/MickLesk) ([core#284](https://github.com/community-scripts/core/pull/284))
+- Tell a dead connection from a non-JSON answer in forge API calls [@MickLesk](https://github.com/MickLesk) ([core#285](https://github.com/community-scripts/core/pull/285))
+
+### 🧰 Tools
+
+  - #### ✨ New Features
+
+    - fstrim: read the root volume from the container config [@MickLesk](https://github.com/MickLesk) ([#18894](https://github.com/community-scripts/ProxmoxVE/pull/18894))
+
+## 2026-11-20
+
+### 🆕 New Scripts
+
+  - Grimmory [@MickLesk](https://github.com/MickLesk) ([#18880](https://github.com/community-scripts/ProxmoxVE/pull/18880))
+
+### 🚀 Updated Scripts
+
+  - #### 🐞 Bug Fixes
+
+    - Remove thumbnails as opencloud user [@jheyens](https://github.com/jheyens) ([#18865](https://github.com/community-scripts/ProxmoxVE/pull/18865))
+    - NPMplus: hand Docker the usable DNS servers when resolv.conf has a zone ID [@MickLesk](https://github.com/MickLesk) ([#18860](https://github.com/community-scripts/ProxmoxVE/pull/18860))
+    - Nginx Proxy Manager: fetch the nginx HTTP/2 patches from the GitHub API [@MickLesk](https://github.com/MickLesk) ([#18855](https://github.com/community-scripts/ProxmoxVE/pull/18855))
+    - deCONZ: fetch libssl1.1 over HTTPS on arm64 [@MickLesk](https://github.com/MickLesk) ([#18798](https://github.com/community-scripts/ProxmoxVE/pull/18798))
+
+  - #### ✨ New Features
+
+    - Stalwart: migrate to v1 with stalwart-migrate [@MickLesk](https://github.com/MickLesk) ([#18794](https://github.com/community-scripts/ProxmoxVE/pull/18794))
+
+  - #### 🔧 Refactor
+
+    - Kasm: show the installer's last lines when it fails [@MickLesk](https://github.com/MickLesk) ([#18869](https://github.com/community-scripts/ProxmoxVE/pull/18869))
+    - Immich: skip oazapfts in mise install, the build never runs it [@MickLesk](https://github.com/MickLesk) ([#18859](https://github.com/community-scripts/ProxmoxVE/pull/18859))
+    - QoL - Postgres: keep installing when the Adminer prompt reads a closed console  [@MickLesk](https://github.com/MickLesk) ([#18857](https://github.com/community-scripts/ProxmoxVE/pull/18857))
+    - Plane: install the API from uv.lock, v1.5.0 dropped the requirements files [@MickLesk](https://github.com/MickLesk) ([#18856](https://github.com/community-scripts/ProxmoxVE/pull/18856))
+    - Pi.Alert: install the crontab after the first scans [@MickLesk](https://github.com/MickLesk) ([#18858](https://github.com/community-scripts/ProxmoxVE/pull/18858))
+
+### 💾 Core
+
+  - core: Keep the root filesystem lookup a soft failure [@MickLesk](https://github.com/MickLesk) ([core#280](https://github.com/community-scripts/core/pull/280))
+- fix: vm - name why an image step failed and open one message for the disk import [@MickLesk](https://github.com/MickLesk) ([core#279](https://github.com/community-scripts/core/pull/279))
 
 ### 🧰 Tools
 

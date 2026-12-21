@@ -3,7 +3,7 @@
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Benito Rodríguez (b3ni)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/investbrainapp/investbrain
+# Source: https://investbra.in/ | Github: https://github.com/investbrainapp/investbrain
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color
@@ -139,6 +139,7 @@ server {
         fastcgi_pass unix:${PHP_SOCK};
         fastcgi_param SCRIPT_FILENAME \$realpath_root\$fastcgi_script_name;
         include fastcgi_params;
+        fastcgi_param HTTP_HOST \$http_host;
         fastcgi_hide_header X-Powered-By;
         fastcgi_read_timeout 300;
     }

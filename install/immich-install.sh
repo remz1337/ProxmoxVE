@@ -23,19 +23,22 @@ if [[ "$(arch_resolve)" == "amd64" ]] && ! grep -qm1 sse4_2 /proc/cpuinfo; then
   exit 236
 fi
 
-RELEASE="v3.3.6"
+RELEASE="v4.0.0"
 if lscpu | grep -q 'GenuineIntel'; then
-  echo ""
-  echo ""
-  echo -e "🤖 ${BL}Immich Machine-Learning Options${CL}"
-  echo "─────────────────────────────────────────"
-  echo "Please choose your machine-learning type:"
-  echo ""
-  echo " 1) CPU only (default)"
-  echo " 2) **NEW** Intel OpenVINO CPU or iGPU"
-  echo ""
+  ML_TYPE="${var_immich_ml_type:-}"
+  if [[ -z "$ML_TYPE" ]]; then
+    echo ""
+    echo ""
+    echo -e "🤖 ${BL}Immich Machine-Learning Options${CL}"
+    echo "─────────────────────────────────────────"
+    echo "Please choose your machine-learning type:"
+    echo ""
+    echo " 1) CPU only (default)"
+    echo " 2) **NEW** Intel OpenVINO CPU or iGPU"
+    echo ""
 
-  read -r -p "${TAB3}Select machine-learning type [1]: " ML_TYPE || true
+    read -r -p "${TAB3}Select machine-learning type [1]: " ML_TYPE || true
+  fi
   ML_TYPE="${ML_TYPE:-1}"
   if [[ "$ML_TYPE" == "2" ]]; then
     touch ~/.openvino
@@ -68,13 +71,10 @@ msg_info "Installing dependencies"
 $STD apt install --no-install-recommends -y \
   git \
   redis \
-  autoconf \
+  pigz \
   build-essential \
   python3-dev \
-  automake \
-  cmake \
   jq \
-  libtool \
   libltdl-dev \
   libgdk-pixbuf-2.0-dev \
   libbrotli-dev \
@@ -95,8 +95,6 @@ $STD apt install --no-install-recommends -y \
   libltdl7 \
   libopenjp2-7 \
   libopenjp2-7-dev \
-  meson \
-  ninja-build \
   pkg-config \
   mesa-utils \
   mesa-va-drivers \
@@ -113,15 +111,15 @@ $STD apt install --no-install-recommends -y \
   libhwy-dev \
   libwebp-dev \
   libaom-dev \
-  unzip \
-  ccache
+  nasm \
+  unzip
 
 setup_deb822_repo \
   "jellyfin" \
   "https://repo.jellyfin.org/jellyfin_team.gpg.key" \
   "https://repo.jellyfin.org/debian" \
   "$(get_os_info codename)"
-install_packages_with_retry jellyfin-ffmpeg7
+install_packages_with_retry jellyfin-ffmpeg8
 ln -sf /usr/lib/jellyfin-ffmpeg/ffmpeg /usr/bin/ffmpeg
 ln -sf /usr/lib/jellyfin-ffmpeg/ffprobe /usr/bin/ffprobe
 
@@ -201,189 +199,67 @@ sed -i "s/^#shared_preload.*/shared_preload_libraries = 'vchord.so'/" /etc/postg
 systemctl restart postgresql.service
 PG_DB_NAME="immich" PG_DB_USER="immich" PG_DB_GRANT_SUPERUSER="true" PG_DB_SKIP_ALTER_ROLE="true" setup_postgresql_db
 
-msg_info "Installing GCC-13 (available as fallback compiler)"
-$STD apt install -y gcc-13 g++-13
-msg_ok "Installed GCC-13"
-
-msg_warn "Compiling Custom Photo-processing Libraries (can take anywhere from 15min to 2h)"
 LD_LIBRARY_PATH=/usr/local/lib
 export LD_RUN_PATH=/usr/local/lib
-STAGING_DIR=/opt/staging
-BASE_REPO="https://github.com/immich-app/base-images"
-BASE_DIR=${STAGING_DIR}/base-images
-SOURCE_DIR=${STAGING_DIR}/image-source
-$STD git clone -b main "$BASE_REPO" "$BASE_DIR"
-mkdir -p "$SOURCE_DIR"
 
-msg_info "(1/6) Compiling libjxl"
-cd "$STAGING_DIR"
-SOURCE=${SOURCE_DIR}/libjxl
-LIBJXL_REVISION="$(jq -cr '.revision' "$BASE_DIR"/server/sources/libjxl.json)"
-$STD git clone https://github.com/libjxl/libjxl.git "$SOURCE"
-cd "$SOURCE"
-$STD git reset --hard "$LIBJXL_REVISION"
-$STD git submodule update --init --recursive --depth 1 --recommend-shallow -- third_party
-mkdir build
-cd build
-$STD cmake \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DBUILD_TESTING=OFF \
-  -DJPEGXL_ENABLE_DOXYGEN=OFF \
-  -DJPEGXL_ENABLE_MANPAGES=OFF \
-  -DJPEGXL_ENABLE_BENCHMARK=OFF \
-  -DJPEGXL_ENABLE_EXAMPLES=OFF \
-  -DJPEGXL_FORCE_SYSTEM_BROTLI=ON \
-  -DJPEGXL_FORCE_SYSTEM_HWY=ON \
-  -DJPEGXL_ENABLE_HWY_AVX3=ON \
-  -DJPEGXL_ENABLE_HWY_AVX3_ZEN4=ON \
-  -DJPEGXL_ENABLE_HWY_SVE=OFF \
-  -DJPEGXL_ENABLE_HWY_SVE2=OFF \
-  -DJPEGXL_ENABLE_HWY_SVE2_128=ON \
-  -DJPEGXL_ENABLE_PLUGINS=ON \
-  ..
-$STD cmake --build . -- -j"$(nproc)"
-$STD cmake --install .
+# Immich ships the custom photo-processing libraries (libjxl, jpegli, libheif,
+# libraw, ImageMagick, libvips) prebuilt in its own OCI base image. Pull the one
+# the release's Dockerfile pins (skopeo + umoci, no container runtime) and use its
+# /usr/local. There is no compile fallback.
+msg_info "Deploying prebuilt image-processing libraries"
+BASE_REF="$(curl -fsSL "https://raw.githubusercontent.com/immich-app/immich/${RELEASE}/server/Dockerfile" | awk '/^FROM ghcr.io\/immich-app\/base-server-dev/ {print $2; exit}')" || true
+if [[ -z "$BASE_REF" ]]; then
+  msg_error "Could not read the base image from Immich ${RELEASE}'s Dockerfile."
+  exit 115
+fi
+# skopeo refuses a reference with both a tag and a digest; the digest is the pin.
+BASE_IMAGE="$BASE_REF"
+[[ "$BASE_REF" == *@sha256:* ]] && BASE_IMAGE="ghcr.io/immich-app/base-server-dev@${BASE_REF#*@}"
+if ! $STD apt install -y --no-install-recommends skopeo umoci; then
+  msg_error "Could not install skopeo and umoci, which Immich needs for its image-processing libraries."
+  exit 105
+fi
+OCI_DIR="$(mktemp -d)"
+OCI_BUNDLE="$(mktemp -d)"
+if ! $STD skopeo copy --retry-times 3 --override-os linux --override-arch "$(arch_resolve amd64 arm64)" "docker://${BASE_IMAGE}" "oci:${OCI_DIR}:img"; then
+  rm -rf "$OCI_DIR" "$OCI_BUNDLE"
+  msg_error "Could not download Immich's base image (${BASE_IMAGE})."
+  exit 115
+fi
+# --rootless skips restoring the image's owners: a container whose idmap leaves out
+# one of them (uid 1000 for bind mounts) fails lchown with "invalid argument".
+if ! $STD umoci unpack --rootless --image "${OCI_DIR}:img" "$OCI_BUNDLE"; then
+  rm -rf "$OCI_DIR" "$OCI_BUNDLE"
+  msg_error "Could not unpack Immich's base image."
+  exit 105
+fi
+# The libraries, headers and ImageMagick data, without the node runtime, global
+# node modules and ffmpeg of the node base image: this script provides those.
+tar -C "${OCI_BUNDLE}/rootfs/usr/local" \
+  --exclude=./bin/node --exclude=./bin/npm --exclude=./bin/npx --exclude=./bin/corepack \
+  --exclude=./bin/ffmpeg --exclude=./bin/ffprobe \
+  --exclude=./lib/node_modules --exclude=./include/node \
+  -cf - . | tar -C /usr/local -xf -
+rm -rf "$OCI_DIR" "$OCI_BUNDLE"
+export LD_LIBRARY_PATH=/usr/local/lib
 ldconfig /usr/local/lib
-$STD make clean
-cd "$STAGING_DIR"
-rm -rf "$SOURCE"/{build,third_party}
-msg_ok "(1/6) Compiled libjxl"
-
-msg_info "(2/6) Compiling jpegli"
-SOURCE=${SOURCE_DIR}/jpegli
-JPEGLI_LIBJPEG_LIBRARY_SOVERSION="62"
-JPEGLI_LIBJPEG_LIBRARY_VERSION="62.3.0"
-JPEGLI_REVISION="$(jq -cr '.revision' "$BASE_DIR"/server/sources/jpegli.json)"
-$STD git clone https://github.com/google/jpegli.git "$SOURCE"
-cd "$SOURCE"
-$STD git reset --hard "$JPEGLI_REVISION"
-$STD git submodule update --init --depth 1 --recommend-shallow third_party/libjpeg-turbo
-$STD git apply -3 "$BASE_DIR"/server/sources/jpegli-patches/jpegli-empty-dht-marker.patch
-$STD git apply -3 "$BASE_DIR"/server/sources/jpegli-patches/jpegli-icc-warning.patch
-mkdir build
-cd build
-$STD cmake \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DBUILD_TESTING=OFF \
-  -DJPEGLI_ENABLE_DOXYGEN=OFF \
-  -DJPEGLI_ENABLE_MANPAGES=OFF \
-  -DJPEGLI_ENABLE_BENCHMARK=OFF \
-  -DJPEGLI_ENABLE_TOOLS=OFF \
-  -DJPEGLI_ENABLE_DEVTOOLS=OFF \
-  -DJPEGLI_ENABLE_FUZZERS=OFF \
-  -DJPEGLI_ENABLE_JNI=OFF \
-  -DJPEGLI_ENABLE_OPENEXR=OFF \
-  -DJPEGLI_ENABLE_SJPEG=OFF \
-  -DJPEGLI_ENABLE_SKCMS=OFF \
-  -DJPEGLI_FORCE_SYSTEM_HWY=ON \
-  -DJPEGLI_FORCE_SYSTEM_LCMS2=ON \
-  -DJPEGLI_ENABLE_JPEGLI_LIBJPEG=ON \
-  -DJPEGLI_INSTALL_JPEGLI_LIBJPEG=ON \
-  -DJPEGLI_ENABLE_HWY_AVX3=ON \
-  -DJPEGLI_ENABLE_HWY_AVX3_ZEN4=ON \
-  -DJPEGLI_ENABLE_HWY_SVE=OFF \
-  -DJPEGLI_ENABLE_HWY_SVE2=OFF \
-  -DJPEGLI_ENABLE_HWY_SVE2_128=ON \
-  -DJPEGLI_LIBJPEG_LIBRARY_SOVERSION="$JPEGLI_LIBJPEG_LIBRARY_SOVERSION" \
-  -DJPEGLI_LIBJPEG_LIBRARY_VERSION="$JPEGLI_LIBJPEG_LIBRARY_VERSION" \
-  -DLIBJPEG_TURBO_VERSION_NUMBER=2001005 \
-  ..
-$STD cmake --build . -- -j"$(nproc)"
-$STD cmake --install .
-ldconfig /usr/local/lib
-$STD make clean
-cd "$STAGING_DIR"
-rm -rf "$SOURCE"/{build,third_party}
-msg_ok "(2/6) Compiled jpegli"
-
-msg_info "(3/6) Compiling libheif"
-SOURCE=${SOURCE_DIR}/libheif
-LIBHEIF_REVISION="$(jq -cr '.revision' "$BASE_DIR"/server/sources/libheif.json)"
-$STD git clone https://github.com/strukturag/libheif.git "$SOURCE"
-cd "$SOURCE"
-$STD git reset --hard "$LIBHEIF_REVISION"
-mkdir build
-cd build
-$STD cmake --preset=release-noplugins \
-  -DWITH_DAV1D=ON \
-  -DENABLE_PARALLEL_TILE_DECODING=ON \
-  -DWITH_LIBSHARPYUV=ON \
-  -DWITH_LIBDE265=ON \
-  -DWITH_AOM_DECODER=OFF \
-  -DWITH_AOM_ENCODER=ON \
-  -DWITH_X265=OFF \
-  -DWITH_EXAMPLES=OFF \
-  ..
-$STD make install -j"$(nproc)"
-ldconfig /usr/local/lib
-$STD make clean
-cd "$STAGING_DIR"
-rm -rf "$SOURCE"/build
-msg_ok "(3/6) Compiled libheif"
-
-msg_info "(4/6) Compiling libraw"
-SOURCE=${SOURCE_DIR}/libraw
-LIBRAW_REVISION="e419de08001de28ae6988ecb22df47e52b9c5eaa"
-# : "${LIBRAW_REVISION:=$(jq -cr '.revision' $BASE_DIR/server/sources/libraw.json)}"
-$STD git clone https://github.com/LibRaw/LibRaw.git "$SOURCE"
-cd "$SOURCE"
-$STD git reset --hard "$LIBRAW_REVISION"
-$STD autoreconf --install
-$STD ./configure --disable-examples
-$STD make -j"$(nproc)"
-$STD make install
-ldconfig /usr/local/lib
-$STD make clean
-cd "$STAGING_DIR"
-msg_ok "(4/6) Compiled libraw"
-
-msg_info "(5/6) Compiling imagemagick"
-SOURCE=$SOURCE_DIR/imagemagick
-: "${IMAGEMAGICK_REVISION:=$(jq -cr '.revision' $BASE_DIR/server/sources/imagemagick.json)}"
-$STD git clone https://github.com/ImageMagick/ImageMagick.git "$SOURCE"
-cd "$SOURCE"
-$STD git reset --hard "$IMAGEMAGICK_REVISION"
-$STD ./configure --with-modules CPPFLAGS="-DMAGICK_LIBRAW_VERSION_TAIL=202502"
-$STD make -j"$(nproc)"
-$STD make install
-ldconfig /usr/local/lib
-$STD make clean
-cd "$STAGING_DIR"
-msg_ok "(5/6) Compiled imagemagick"
-
-msg_info "(6/6) Compiling libvips"
-SOURCE=$SOURCE_DIR/libvips
-LIBVIPS_REVISION="$(jq -cr '.revision' "$BASE_DIR"/server/sources/libvips.json)"
-$STD git clone https://github.com/libvips/libvips.git "$SOURCE"
-cd "$SOURCE"
-$STD git reset --hard "$LIBVIPS_REVISION"
-$STD git apply "$BASE_DIR"/server/sources/libvips-patches/0001-put-other-loaders-ahead-of-dcrawload.patch
-$STD meson setup build --buildtype=release --libdir=lib -Dintrospection=disabled -Dtiff=disabled
-cd build
-$STD ninja install
-ldconfig /usr/local/lib
-cd "$STAGING_DIR"
-rm -rf "$SOURCE"/build
-msg_ok "(6/6) Compiled libvips"
-cat <<EOF >~/.immich_library_revisions
-imagemagick: $IMAGEMAGICK_REVISION
-jpegli: $JPEGLI_REVISION
-libheif: $LIBHEIF_REVISION
-libjxl: $LIBJXL_REVISION
-libraw: $LIBRAW_REVISION
-libvips: $LIBVIPS_REVISION
-EOF
-msg_ok "Custom Photo-processing Libraries Compiled Successfully"
+if ! vips --version >/dev/null 2>&1 || ! pkg-config --exists vips; then
+  msg_error "The prebuilt libvips from ${BASE_IMAGE} does not work in this container."
+  exit 1
+fi
+echo "$BASE_REF" >~/.immich_base_image
+msg_ok "Deployed prebuilt image-processing libraries"
 
 fetch_and_deploy_gh_release "Immich" "immich-app/immich" "tarball" "${RELEASE}" "$SRC_DIR"
 PNPM_VERSION="$(jq -r '.packageManager | split("@")[1] | split("+")[0]' ${SRC_DIR}/package.json)"
 export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
-NODE_VERSION="24" NODE_MODULE="corepack" setup_nodejs
+NODE_VERSION="26" NODE_MODULE="corepack" setup_nodejs
 # Provision the exact pnpm pinned in package.json's packageManager field via corepack instead
 # of `npm i -g pnpm@X`, which collides (EEXIST) with the corepack pnpm shim shipped by the
 $STD corepack prepare "pnpm@${PNPM_VERSION}" --activate
 export PATH="/root/.local/share/pnpm/bin:$PATH"
 $STD pnpm config set --global dangerouslyAllowAllBuilds true
+RUST_TOOLCHAIN="$(grep -oP '^rust = \{ version = "\K[^"]+' "$SRC_DIR"/mise.toml)" RUST_PROFILE="minimal" setup_rust
 
 msg_info "Installing Immich (patience)"
 
@@ -391,16 +267,13 @@ cd "$SRC_DIR"/server
 export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 export CI=1
 
+# Immich 4 decodes and resizes images in its own Rust addon, linked against the prebuilt libvips
+$STD pnpm --filter @immich/native-core build
+rm -rf "$SRC_DIR"/native/target ~/.cargo/registry ~/.cargo/git
+
 # server build
 $STD pnpm --filter @immich/sdk --filter @immich/plugin-sdk --filter immich build
 $STD pnpm --filter immich --prod --no-optional deploy "$APP_DIR"
-export SHARP_FORCE_GLOBAL_LIBVIPS=true
-$STD pnpm --dir "$APP_DIR/node_modules/sharp" exec npm run build
-
-# Patch helmet.json: disable upgrade-insecure-requests for HTTP access
-if [[ -f "$APP_DIR/helmet.json" ]]; then
-  jq '.contentSecurityPolicy.directives["upgrade-insecure-requests"] = null' "$APP_DIR/helmet.json" >"$APP_DIR/helmet.json.tmp" && mv "$APP_DIR/helmet.json.tmp" "$APP_DIR/helmet.json"
-fi
 
 cp "$APP_DIR"/package.json "$APP_DIR"/bin
 sed -i "s|^start|${APP_DIR}/bin/start|" "$APP_DIR"/bin/immich-admin
@@ -408,14 +281,13 @@ sed -i "s|^start|${APP_DIR}/bin/start|" "$APP_DIR"/bin/immich-admin
 # sdk, cli & web build
 cd "$SRC_DIR"
 echo "packageImportMethod: hardlink" >>./pnpm-workspace.yaml
-unset SHARP_FORCE_GLOBAL_LIBVIPS
 $STD pnpm --filter @immich/sdk --filter immich-web --filter @immich/cli build
 $STD pnpm --filter @immich/cli --prod --no-optional deploy "$APP_DIR"/cli
 cp -a web/build "$APP_DIR"/www
 cp LICENSE "$APP_DIR"
 cd "$SRC_DIR"
 export MISE_TRUSTED_CONFIG_PATHS="$SRC_DIR"/mise.toml
-export MISE_DISABLE_TOOLS=github:jellyfin/jellyfin-ffmpeg,java,terragrunt,opentofu,npm:@openapitools/openapi-generator-cli
+export MISE_DISABLE_TOOLS=github:jellyfin/jellyfin-ffmpeg,java,terragrunt,opentofu,restic,rust,npm:@openapitools/openapi-generator-cli,npm:oazapfts
 export MISE_LOCKFILE_MODE=merge MISE_LOCKFILE_PLATFORMS="linux-$(arch_resolve x64 arm64)"
 mise_ok=0
 for i in 1 2 3; do
@@ -433,7 +305,8 @@ if ! command -v extism-js >/dev/null 2>&1; then
   # fetch_and_deploy_gh_release cannot deploy (singlefile leaves it compressed,
   # prebuild only handles zip/tar). Fetch + gunzip it directly.
   EXTISM_ARCH="$(arch_resolve x86_64 aarch64)"
-  curl_download /tmp/extism-js.gz "https://github.com/extism/js-pdk/releases/download/v1.6.0/extism-js-${EXTISM_ARCH}-linux-v1.6.0.gz"
+  EXTISM_VERSION="$(grep -oP '"github:extism/js-pdk"\s*=\s*"\K[^"]+' "$SRC_DIR"/mise.toml)"
+  curl_download /tmp/extism-js.gz "https://github.com/extism/js-pdk/releases/download/${EXTISM_VERSION}/extism-js-${EXTISM_ARCH}-linux-${EXTISM_VERSION}.gz"
   gunzip -f /tmp/extism-js.gz
   install -m 0755 /tmp/extism-js /usr/local/bin/extism-js
   rm -f /tmp/extism-js
@@ -444,6 +317,32 @@ mkdir -p "$PLUGIN_DIR"
 cp -r ./packages/plugin-core/dist "$PLUGIN_DIR"/dist
 cp ./packages/plugin-core/manifest.json "$PLUGIN_DIR"
 msg_ok "Installed Immich Server, Web and Plugin Components"
+
+RESTIC_REF="$(grep -oP 'futo-org/restic:sha-\K[0-9a-f]+' "$SRC_DIR"/server/Dockerfile)" || true
+if [[ -z "$RESTIC_REF" ]]; then
+  RESTIC_DIGEST="$(grep -oP 'futo-org/restic:[^@]+@\Ksha256:[0-9a-f]+' "$SRC_DIR"/server/Dockerfile)"
+  GHCR_TOKEN="$(curl -fsSL 'https://ghcr.io/token?scope=repository:futo-org/restic:pull' | jq -r .token)"
+  RESTIC_MANIFEST="$(curl -fsSL -H "Authorization: Bearer ${GHCR_TOKEN}" -H 'Accept: application/vnd.oci.image.index.v1+json' "https://ghcr.io/v2/futo-org/restic/manifests/${RESTIC_DIGEST}" | jq -r '[.manifests[] | select(.platform.os == "linux")][0].digest')"
+  RESTIC_CONFIG="$(curl -fsSL -H "Authorization: Bearer ${GHCR_TOKEN}" -H 'Accept: application/vnd.oci.image.manifest.v1+json' "https://ghcr.io/v2/futo-org/restic/manifests/${RESTIC_MANIFEST}" | jq -r .config.digest)"
+  RESTIC_REF="$(curl -fsSL -H "Authorization: Bearer ${GHCR_TOKEN}" "https://ghcr.io/v2/futo-org/restic/blobs/${RESTIC_CONFIG}" | jq -r '.config.Labels["org.opencontainers.image.revision"] // empty')"
+fi
+RESTIC_PROXY_REF="$(grep -oP 'futo-org/backups/restic-proxy:\K[^@]+' "$SRC_DIR"/server/Dockerfile)"
+FUTO_DIR=/opt/staging/futo
+rm -rf "$FUTO_DIR"
+$STD git clone --filter=blob:none --no-checkout https://github.com/futo-org/restic "$FUTO_DIR"/restic
+$STD git -C "$FUTO_DIR"/restic checkout "$RESTIC_REF"
+$STD git clone --depth 1 --filter=blob:none --sparse -b "$RESTIC_PROXY_REF" https://github.com/futo-org/backups "$FUTO_DIR"/backups
+$STD git -C "$FUTO_DIR"/backups sparse-checkout set packages/restic-proxy
+GO_VERSION="$(awk '/^go /{print $2}' "$FUTO_DIR"/backups/packages/restic-proxy/go.mod)" setup_go
+msg_info "Building restic for FUTO Backups"
+cd "$FUTO_DIR"/restic
+$STD env CGO_ENABLED=0 go build -o /usr/local/bin/restic ./cmd/restic
+cd "$FUTO_DIR"/backups/packages/restic-proxy
+$STD env CGO_ENABLED=0 go build -o /usr/local/bin/restic-proxy .
+cd "$SRC_DIR"
+rm -rf "$FUTO_DIR"
+echo "${RESTIC_REF} ${RESTIC_PROXY_REF}" >~/.immich_restic
+msg_ok "Built restic for FUTO Backups"
 
 cd "$SRC_DIR"/machine-learning
 $STD useradd -U -s /usr/sbin/nologin -r -M -d "$INSTALL_DIR" immich
@@ -502,14 +401,6 @@ ln -s "$UPLOAD_DIR" "$APP_DIR"/upload
 ln -s "$UPLOAD_DIR" "$ML_DIR"/upload
 cd "$INSTALL_DIR"
 ln -s "$GEO_DIR" "$APP_DIR"
-
-# MickLesk temporary patch for HEIC thumbnail gen
-MEDIA_REPO_JS="/opt/immich/app/dist/repositories/media.repository.js"
-if grep -qF "(0, sharp_1.default)(input).metadata()" "$MEDIA_REPO_JS" 2>/dev/null; then
-  msg_info "Patching media.repository.js"
-  sed -i '0,/(0, sharp_1\.default)(input)\.metadata()/s//(0, sharp_1.default)(input, { unlimited: true, limitInputPixels: false }).metadata()/' "$MEDIA_REPO_JS"
-  msg_ok "Patched media.repository.js"
-fi
 
 mkdir -p /var/log/immich
 touch /var/log/immich/{web.log,ml.log}

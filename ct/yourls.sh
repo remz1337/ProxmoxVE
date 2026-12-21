@@ -4,7 +4,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://yourls.org/
+# Source: https://yourls.org/ | Github: https://github.com/YOURLS/YOURLS
 
 APP="YOURLS"
 var_tags="${var_tags:-url-shortener;php}"
@@ -38,6 +38,7 @@ function update_script() {
 
     create_backup /opt/yourls/user
 
+    PHP_VERSION="8.4" PHP_FPM="YES" PHP_MODULE="mysql,mbstring,gd,xml,curl" setup_php
     CLEAN_INSTALL=1 fetch_and_deploy_gh_release "yourls" "YOURLS/YOURLS" "tarball"
 
     restore_backup

@@ -4,7 +4,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: cfurrow | Co-Author: Slaviša Arežina (tremor021)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/gristlabs/grist-core
+# Source: https://www.getgrist.com/ | Github: https://github.com/gristlabs/grist-core
 
 APP="Grist"
 var_tags="${var_tags:-database;spreadsheet}"
@@ -34,6 +34,8 @@ function update_script() {
   ensure_dependencies git
 
   if check_for_gh_release "grist" "gristlabs/grist-core"; then
+    NODE_VERSION="22" NODE_MODULE="yarn@latest" setup_nodejs
+
     msg_info "Stopping Service"
     systemctl stop grist
     msg_ok "Stopped Service"

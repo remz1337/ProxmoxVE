@@ -21,15 +21,9 @@ $STD apk add \
 msg_ok "Installed Dependencies"
 
 msg_info "Installing Docker & Compose"
-$STD apk add docker
+$STD apk add docker docker-cli-compose
 $STD rc-service docker start
 $STD rc-update add docker default
-
-DOCKER_COMPOSE_LATEST_VERSION=$(get_latest_github_release "docker/compose" false)
-DOCKER_CONFIG=${DOCKER_CONFIG:-$HOME/.docker}
-mkdir -p $DOCKER_CONFIG/cli-plugins
-curl -fsSL https://github.com/docker/compose/releases/download/$DOCKER_COMPOSE_LATEST_VERSION/docker-compose-linux-$(arch_resolve "x86_64" "aarch64") -o ~/.docker/cli-plugins/docker-compose
-chmod +x $DOCKER_CONFIG/cli-plugins/docker-compose
 msg_ok "Installed Docker & Compose"
 
 msg_info "Fetching NPMplus"
@@ -39,7 +33,12 @@ msg_ok "Fetched NPMplus"
 
 attempts=0
 TZ_INPUT="${var_npmplus_tz:-}"
+TZ_DEFAULT="$(cat /etc/timezone 2>/dev/null || true)"
 while true; do
+  if [[ -z "$TZ_INPUT" && -n "$TZ_DEFAULT" ]]; then
+    read -r -p "${TAB3}Enter your TZ Identifier [${TZ_DEFAULT}]: " TZ_INPUT || true
+    TZ_INPUT="${TZ_INPUT:-$TZ_DEFAULT}"
+  fi
   [[ -n "$TZ_INPUT" ]] || read -r -p "${TAB3}Enter your TZ Identifier (e.g., Europe/Berlin): " TZ_INPUT || { msg_error "No TZ identifier given; set var_npmplus_tz or answer the prompt"; exit 64; }
   if validate_tz "$TZ_INPUT"; then
     break
@@ -63,6 +62,11 @@ yq -i "
     (map(select(. != \"TZ=*\" and . != \"ACME_EMAIL=*\" and . != \"INITIAL_ADMIN_EMAIL=*\" and . != \"INITIAL_ADMIN_PASSWORD=*\")) +
     [\"TZ=$TZ_INPUT\", \"ACME_EMAIL=$ACME_EMAIL_INPUT\", \"INITIAL_ADMIN_EMAIL=admin@local.com\", \"INITIAL_ADMIN_PASSWORD=${ADMIN_PASS}\"])
 " /opt/compose.yaml
+# nginx in the NPMplus image cannot parse a link-local resolver with a zone ID (fe80::1%eth0)
+DNS_SERVERS="$(awk '/^nameserver/ && $2 !~ /%/ {print $2}' /etc/resolv.conf)"
+if grep -qE '^nameserver[[:space:]]+[^[:space:]]*%' /etc/resolv.conf && [[ -n "$DNS_SERVERS" ]]; then
+  DNS_SERVERS="$DNS_SERVERS" yq -i '.services.npmplus.dns = (strenv(DNS_SERVERS) | split("\n"))' /opt/compose.yaml
+fi
 {
   echo "NPMplus Credentials"
   echo "Email: admin@local.com"

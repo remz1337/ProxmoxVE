@@ -74,6 +74,7 @@ server {
   server {
     listen 8443 ssl;
     server_name _;
+    absolute_redirect off;
     ssl_certificate /etc/ssl/certs/bentopdf-selfsigned.crt;
     ssl_certificate_key /etc/ssl/private/bentopdf-selfsigned.key;
     root /opt/bentopdf/dist;
@@ -139,6 +140,7 @@ Restart=always
 WantedBy=multi-user.target
 EOF
     systemctl daemon-reload
+    systemctl disable -q --now nginx
     systemctl start bentopdf
     msg_ok "Started Service"
     msg_ok "Updated successfully!"

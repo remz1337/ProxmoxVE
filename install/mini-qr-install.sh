@@ -2,8 +2,8 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: doge0420
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/lyqht/mini-qr
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://mini-qr-code-generator.vercel.app/ | Github: https://github.com/lyqht/mini-qr
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color

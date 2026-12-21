@@ -76,7 +76,7 @@ guest's own package manager.
 
 | Component | Details |
 | --------- | ------- |
-| **Proxmox VE** | 8.0 – 8.4, or 9.0 – 9.2 |
+| **Proxmox VE** | 8.0 – 8.4, or 9.0 – 9.3 |
 | **Access** | Root shell on the Proxmox host |
 | **Network** | Internet access during installation |
 
@@ -130,7 +130,7 @@ Only when you are changing the engine itself:
 
 ```bash
 COMMUNITY_SCRIPTS_CORE_URL=https://raw.githubusercontent.com/YOU/core/my-branch \
-  bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/debian.sh)"
+  bash -c "$(curl -fsSL https://raw.githubusercontent.com/remz1337/ProxmoxVE/remz/ct/debian.sh)"
 ```
 
 A local checkout of core wins over both — point at it with

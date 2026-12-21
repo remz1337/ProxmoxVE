@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 
-# Copyright (c) 2021-2026 tteck
-# Author: tteck
-# Co-Author: havardthom
+# Copyright (c) 2021-2026 tteck | community-scripts ORG
+# Author: tteck | Co-Author: havardthom
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
 # Source: https://nzbget.com/
 

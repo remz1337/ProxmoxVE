@@ -3,7 +3,7 @@ _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../cor
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Stephen Chin (steveonjava)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
 # Source: https://hermes-agent.nousresearch.com/
 
 APP="Hermes Agent"
@@ -76,7 +76,11 @@ EOF
     sleep 1
     chown -R hermes:hermes /home/hermes || msg_warn "Could not take ownership of everything under /home/hermes"
   fi
-  $STD runuser -l hermes -c 'systemctl --user daemon-reload && systemctl --user enable hermes-dashboard'
+  if [[ -f /home/hermes/.config/systemd/user/hermes-dashboard.service && ! -f /home/hermes/.hermes/backend_migration.json ]]; then
+    $STD runuser -l hermes -c 'systemctl --user daemon-reload && systemctl --user enable hermes-dashboard'
+  fi
+
+  NODE_VERSION="22" setup_nodejs
 
   msg_info "Updating Hermes Agent"
   $STD setsid --wait runuser -l hermes -c '
@@ -86,8 +90,26 @@ EOF
   msg_ok "Updated Hermes Agent"
 
   msg_info "Starting Services"
-  $STD runuser -l hermes -c 'systemctl --user start hermes-dashboard'
+  $STD runuser -l hermes -c '
+    systemctl --user daemon-reload
+    if systemctl --user is-enabled -q hermes-dashboard 2>/dev/null; then systemctl --user start hermes-dashboard; fi
+    if systemctl --user is-enabled -q hermes-gateway 2>/dev/null; then systemctl --user restart hermes-gateway; fi
+  '
   msg_ok "Started Services"
+
+  # hermes dashboard is deprecated; upstream moves it onto the gateway's Webapp on the same address.
+  if [[ -f /home/hermes/.config/systemd/user/hermes-dashboard.service && ! -f /home/hermes/.hermes/backend_migration.json ]]; then
+    msg_info "Moving the Dashboard to the Gateway's Webapp"
+    for _ in {1..30}; do
+      curl -so /dev/null http://127.0.0.1:9119/ && break
+      sleep 1
+    done
+    if $STD runuser -l hermes -c 'set -a; source /etc/default/hermes; set +a; hermes gateway migrate --backends --apply --yes'; then
+      msg_ok "Moved the Dashboard to the Gateway's Webapp"
+    else
+      msg_warn "Could not move the Dashboard to the Gateway's Webapp, it keeps running"
+    fi
+  fi
   msg_ok "Updated successfully!"
   exit
 }

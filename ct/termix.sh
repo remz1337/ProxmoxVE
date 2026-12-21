@@ -4,7 +4,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/Termix-SSH/Termix
+# Source: https://termix.site/ | Github: https://github.com/Termix-SSH/Termix
 
 APP="Termix"
 var_tags="${var_tags:-ssh;terminal;management}"
@@ -224,8 +224,8 @@ EOF
     msg_custom "💾" "Your current config will be backed up to nginx.conf.bak"
     msg_custom "⚠️ " "Note: Custom modifications (reverse proxy, SSL) will be overwritten!"
     echo ""
-    read -rp "${TAB3}Update Nginx configuration? [Y/n]: " REPLY
-    if [[ "${REPLY,,}" =~ ^(y|yes|)$ ]]; then
+    # Unattended keeps the current file: the new one drops reverse-proxy and SSL edits.
+    if ! is_unattended && prompt_confirm "${TAB3}Update Nginx configuration?" "y"; then
       msg_info "Updating Nginx Configuration"
       cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.bak
       curl -fsSL "https://raw.githubusercontent.com/Termix-SSH/Termix/main/docker/nginx.conf" -o /etc/nginx/nginx.conf

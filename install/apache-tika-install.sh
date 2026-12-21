@@ -3,7 +3,7 @@
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Andy Grunwald (andygrunwald)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/apache/tika/
+# Source: https://tika.apache.org/ | Github: https://github.com/apache/tika
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color

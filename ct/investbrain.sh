@@ -4,7 +4,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Benito Rodríguez (b3ni)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/investbrainapp/investbrain
+# Source: https://investbra.in/ | Github: https://github.com/investbrainapp/investbrain
 
 APP="Investbrain"
 var_tags="${var_tags:-finance;portfolio;investing}"
@@ -38,6 +38,7 @@ function update_script() {
     $STD supervisorctl stop all
     msg_ok "Services Stopped"
 
+    PHP_VERSION="8.4" PHP_FPM="YES" PHP_MODULE="pdo-pgsql" setup_php
     setup_composer
     NODE_VERSION="22" setup_nodejs
     PG_VERSION="17" setup_postgresql

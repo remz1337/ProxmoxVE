@@ -3,7 +3,7 @@
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: emoscardini
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/openziti/ziti
+# Source: https://openziti.io/ | Github: https://github.com/openziti/ziti
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color

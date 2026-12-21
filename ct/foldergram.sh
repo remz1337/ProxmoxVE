@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../core}/core/build.func"
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
-
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Slaviša Arežina (tremor021)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/foldergram/foldergram
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://foldergram.app/ | Github: https://github.com/foldergram/foldergram
 
 APP="Foldergram"
 var_tags="${var_tags:-photos}"
@@ -32,6 +31,8 @@ function update_script() {
   fi
 
   if check_for_gh_release "foldergram" "foldergram/foldergram"; then
+    NODE_VERSION=25 NODE_MODULE="corepack" setup_nodejs
+
     msg_info "Stopping Service"
     systemctl stop foldergram
     msg_ok "Stopped Service"

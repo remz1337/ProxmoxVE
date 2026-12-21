@@ -2,8 +2,8 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/jhaals/yopass
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://yopass.se/ | Github: https://github.com/jhaals/yopass
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color
@@ -17,6 +17,11 @@ msg_info "Installing Dependencies"
 $STD apt install -y redis-server
 systemctl enable -q --now redis-server
 msg_ok "Installed Dependencies"
+
+msg_info "Disabling Redis Persistence"
+$STD redis-cli -e CONFIG SET save "" appendonly no
+$STD redis-cli -e CONFIG REWRITE
+msg_ok "Disabled Redis Persistence"
 
 NODE_VERSION="22" NODE_MODULE="yarn" setup_nodejs
 

@@ -3,8 +3,8 @@ _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../cor
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://docs.ankiweb.net/sync-server.html
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://docs.ankiweb.net/sync-server.html | Github: https://github.com/ankitects/anki
 
 APP="Anki-Sync-Server"
 var_tags="${var_tags:-anki;flashcards;sync}"
@@ -38,6 +38,7 @@ function update_script() {
 
     create_backup /opt/anki-sync-server/.env /opt/anki-sync-server/data
 
+    PYTHON_VERSION="3.12" setup_uv
     msg_info "Updating Anki Sync Server"
     $STD uv pip install --python /opt/anki-sync-server/venv/bin/python "anki==$(get_latest_github_release "ankitects/anki")"
     cat <<EOF >~/.anki-sync-server
@@ -61,5 +62,7 @@ description
 
 msg_ok "Completed Successfully!\n"
 echo -e "${CREATING}${GN}${APP} setup has been successfully initialized!${CL}"
-echo -e "${INFO}${YW}Access it using the following URL:${CL}"
-echo -e "${GATEWAY}${BGN}http://${IP}:8080${CL}"
+echo -e "${INFO}${YW}Health check:${CL}"
+echo -e "${GATEWAY}${BGN}http://${IP}:8080/health${CL}"
+echo -e "${INFO}${YW}Sync server URL for the Anki clients:${CL}"
+echo -e "${GATEWAY}${BGN}http://${IP}:8080/${CL}"

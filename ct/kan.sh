@@ -3,8 +3,8 @@ _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../cor
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/kanbn/kan
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://kan.bn/ | Github: https://github.com/kanbn/kan
 
 APP="Kan"
 var_tags="${var_tags:-project-management;kanban}"
@@ -31,12 +31,41 @@ function update_script() {
     exit
   fi
 
+  if [[ ! -f /etc/systemd/system/kan-api.service ]]; then
+    msg_info "Creating API Service"
+    cat <<EOF >/etc/systemd/system/kan-api.service
+[Unit]
+Description=Kan API
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/kan/apps/api/dist
+EnvironmentFile=/opt/kan/.env
+ExecStart=/usr/bin/node main.mjs
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+EOF
+    systemctl daemon-reload
+    if [[ -f /opt/kan/apps/api/build.mjs ]]; then
+      cd /opt/kan/apps/api
+      $STD node build.mjs
+      systemctl enable -q --now kan-api
+    fi
+    msg_ok "Created API Service"
+  fi
+
   if check_for_gh_tag "kan" "kanbn/kan"; then
     NODE_VERSION="24" NODE_MODULE="pnpm" setup_nodejs
-    
-    msg_info "Stopping Service"
-    systemctl stop kan
-    msg_ok "Stopped Service"
+
+    msg_info "Stopping Services"
+    systemctl stop kan kan-api
+    msg_ok "Stopped Services"
 
     create_backup /opt/kan/.env
     CLEAN_INSTALL=1 fetch_and_deploy_gh_tag "kan" "kanbn/kan" "latest"
@@ -50,6 +79,8 @@ function update_script() {
     export CI=true
     find /opt/kan/packages /opt/kan/apps -name 'tsconfig.json' -exec sed -i 's|"@kan/tsconfig/|"../../tooling/typescript/|g' {} +
     $STD pnpm build --filter=@kan/web
+    cd /opt/kan/apps/api
+    $STD node build.mjs
     unset NEXT_PUBLIC_USE_STANDALONE_OUTPUT CI
     msg_ok "Built Application"
 
@@ -64,9 +95,10 @@ function update_script() {
     $STD pnpm exec drizzle-kit migrate
     msg_ok "Ran Database Migrations"
 
-    msg_info "Starting Service"
+    msg_info "Starting Services"
+    systemctl enable -q --now kan-api
     systemctl start kan
-    msg_ok "Started Service"
+    msg_ok "Started Services"
     msg_ok "Updated successfully!"
   fi
   exit

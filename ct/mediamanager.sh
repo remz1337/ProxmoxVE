@@ -4,7 +4,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: vhsdream
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/maxdorninger/MediaManager
+# Source: https://maxdorninger.github.io/MediaManager/ | Github: https://github.com/maxdorninger/MediaManager
 
 APP="MediaManager"
 var_tags="${var_tags:-arr}"
@@ -31,6 +31,8 @@ function update_script() {
   fi
 
   if check_for_gh_release "mediamanager" "maxdorninger/MediaManager"; then
+    NODE_VERSION="24" setup_nodejs
+
     msg_info "Stopping Service"
     systemctl stop mediamanager
     msg_ok "Stopped Service"

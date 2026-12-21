@@ -1,13 +1,10 @@
 #!/usr/bin/env bash
-# Engine comes from community-scripts/core; this repo only ships the scripts.
-# A local core checkout wins (COMMUNITY_SCRIPTS_CORE_DIR, else a sibling ../core),
-# so a fork or branch of core can be tested without editing this file.
 _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../core}/core/build.func"
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/Mintplex-Labs/anything-llm
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://anythingllm.com/ | Github: https://github.com/Mintplex-Labs/anything-llm
 
 APP="AnythingLLM"
 var_tags="${var_tags:-ai;rag}"
@@ -36,6 +33,8 @@ function update_script() {
   fi
 
   if check_for_gh_release "anythingllm" "Mintplex-Labs/anything-llm"; then
+    NODE_VERSION="22" NODE_MODULE="yarn" setup_nodejs
+
     msg_info "Stopping Services"
     systemctl stop anythingllm anythingllm-collector
     msg_ok "Stopped Services"

@@ -4,7 +4,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/odoo/odoo
+# Source: https://www.odoo.com/ | Github: https://github.com/odoo/odoo
 
 APP="Odoo"
 var_tags="${var_tags:-erp}"
@@ -38,9 +38,15 @@ function update_script() {
   fi
 
   if dpkg -s wkhtmltopdf &>/dev/null; then
-    systemctl stop odoo
     $STD apt remove --purge -y wkhtmltopdf
-    fetch_and_deploy_gh_release "wkhtmltopdf" "wkhtmltopdf/packaging" "binary" "latest" "" "wkhtmltox_*.bookworm_$(arch_resolve).deb"
+  fi
+  if dpkg -s wkhtmltox &>/dev/null; then
+    $STD apt remove --purge -y wkhtmltox
+  fi
+
+  if [[ ! -f ~/.pdfkiln ]] || check_for_gh_release "pdfkiln" "pdfkiln/pdfkiln"; then
+    systemctl stop odoo
+    fetch_and_deploy_gh_release "pdfkiln" "pdfkiln/pdfkiln" "binary" "latest" "" "pdfkiln_*_$(arch_resolve).deb"
     systemctl start odoo
   fi
 

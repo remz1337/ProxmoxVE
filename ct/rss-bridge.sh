@@ -3,8 +3,8 @@ _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../cor
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://rss-bridge.org/
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://rss-bridge.org/ | Github: https://github.com/RSS-Bridge/rss-bridge
 
 APP="RSS-Bridge"
 var_tags="${var_tags:-rss;feed;bridge}"
@@ -34,6 +34,7 @@ function update_script() {
   if check_for_gh_release "rss-bridge" "RSS-Bridge/rss-bridge"; then
     create_backup /opt/rss-bridge/config.ini.php
 
+    PHP_VERSION="8.4" PHP_FPM="YES" setup_php
     CLEAN_INSTALL=1 fetch_and_deploy_gh_release "rss-bridge" "RSS-Bridge/rss-bridge" "tarball"
 
     restore_backup

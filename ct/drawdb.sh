@@ -4,7 +4,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/drawdb-io/drawdb
+# Source: https://drawdb.app/ | Github: https://github.com/drawdb-io/drawdb
 
 APP="DrawDB"
 var_tags="${var_tags:-database;dev-tools}"
@@ -32,6 +32,8 @@ function update_script() {
   fi
 
   if check_for_gh_tag "drawdb" "drawdb-io/drawdb"; then
+    NODE_VERSION="20" setup_nodejs
+
     CLEAN_INSTALL=1 fetch_and_deploy_gh_tag "drawdb" "drawdb-io/drawdb" "latest" "/opt/drawdb"
 
     msg_info "Rebuilding Frontend"

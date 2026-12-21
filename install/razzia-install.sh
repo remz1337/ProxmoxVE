@@ -2,8 +2,8 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Owen Voke (owenvoke)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/Ralex91/Razzia
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://razzia.app/ | Github: https://github.com/Ralex91/Razzia
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color
@@ -17,7 +17,7 @@ msg_info "Installing Dependencies"
 $STD apt install -y nginx
 msg_ok "Installed Dependencies"
 
-NODE_VERSION="24" NODE_MODULE="pnpm@11" setup_nodejs
+NODE_VERSION="26" NODE_MODULE="pnpm@11" setup_nodejs
 fetch_and_deploy_gh_release "razzia" "Ralex91/Razzia" "tarball"
 
 msg_info "Building Razzia"

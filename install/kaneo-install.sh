@@ -2,8 +2,8 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: onionrings29
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/usekaneo/kaneo
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://kaneo.app/ | Github: https://github.com/usekaneo/kaneo
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color

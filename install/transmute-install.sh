@@ -2,8 +2,8 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/transmute-app/transmute
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://transmute.sh/ | Github: https://github.com/transmute-app/transmute
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color
@@ -14,7 +14,7 @@ network_check
 update_os
 
 PYTHON_VERSION="3.13" setup_uv
-NODE_VERSION="25" setup_nodejs
+NODE_VERSION="26" setup_nodejs
 setup_ffmpeg
 setup_gs
 

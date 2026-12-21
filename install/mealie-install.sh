@@ -30,7 +30,7 @@ msg_ok "Installed Dependencies"
 
 PG_VERSION="16" setup_postgresql
 fetch_and_deploy_gh_release "mealie" "mealie-recipes/mealie" "tarball"
-PYTHON_VERSION="3.12" UV_PROJECT_DIR="/opt/mealie" setup_uv
+PYTHON_VERSION="3.14" UV_PROJECT_DIR="/opt/mealie" setup_uv
 PG_DB_NAME="mealie_db" PG_DB_USER="mealie_user" PG_DB_GRANT_SUPERUSER="true" setup_postgresql_db
 
 if [[ -f /opt/mealie/frontend/pnpm-lock.yaml ]]; then
@@ -54,6 +54,7 @@ SITE_SETTINGS=$(find /opt/mealie/frontend -name "site-settings.vue" -path "*/adm
 $STD sed -i "s|https://github.com/mealie-recipes/mealie/commit/|https://github.com/mealie-recipes/mealie/releases/tag/|g" "$SITE_SETTINGS"
 $STD sed -i "s|value: data.buildId,|value: \"v${MEALIE_VERSION}\",|g" "$SITE_SETTINGS"
 $STD sed -i "s|value: data.production ? i18n.t(\"about.production\") : i18n.t(\"about.development\"),|value: \"bare-metal\",|g" "$SITE_SETTINGS"
+$STD sed -i "s|^__version__ = .*|__version__ = \"${MEALIE_VERSION}\"|" /opt/mealie/mealie/__init__.py
 if [[ "${FRONTEND_PKG}" == "pnpm" ]]; then
   $STD pnpm install --prefer-offline --frozen-lockfile
   $STD pnpm generate

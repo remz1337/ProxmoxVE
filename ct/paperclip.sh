@@ -3,13 +3,13 @@ _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../cor
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Fabian Pulch (fpulch)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/paperclipai/paperclip
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://paperclip.ing/ | Github: https://github.com/paperclipai/paperclip
 
 APP="Paperclip"
 var_tags="${var_tags:-ai;automation;dev-tools}"
 var_cpu="${var_cpu:-4}"
-var_ram="${var_ram:-8192}"
+var_ram="${var_ram:-10240}"
 var_disk="${var_disk:-20}"
 var_os="${var_os:-debian}"
 var_version="${var_version:-13}"
@@ -34,6 +34,8 @@ function update_script() {
   fi
 
   if check_for_gh_release "paperclip-ai" "paperclipai/paperclip"; then
+    NODE_VERSION="24" NODE_MODULE="pnpm" setup_nodejs
+
     msg_info "Stopping Service"
     systemctl stop paperclip
     msg_ok "Stopped Service"
@@ -54,8 +56,11 @@ function update_script() {
       msg_warn "The lockfile of this release is out of date, resolving dependencies without it"
       $STD pnpm install --no-frozen-lockfile
     }
+    # tsc 7 (Go) ignores NODE_OPTIONS; four checkers no longer fit in 10 GB, one with GOMEMLIMIT peaks at ~8 GB
+    sed -i 's/"compilerOptions": {/&\n    "checkers": 1,/' server/tsconfig.json
+    export GOMEMLIMIT=6GiB
     $STD pnpm build
-    unset NODE_OPTIONS
+    unset NODE_OPTIONS GOMEMLIMIT
     msg_ok "Rebuilt Paperclip"
 
     msg_info "Updating Agent CLIs"

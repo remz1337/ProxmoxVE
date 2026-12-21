@@ -3,8 +3,8 @@ _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../cor
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Slaviša Arežina (tremor021)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/teelur/budget-board
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://budgetboard.net/ | Github: https://github.com/teelur/budget-board
 
 APP="Budget-Board"
 var_tags="${var_tags:-finance;budget;money}"
@@ -32,6 +32,8 @@ function update_script() {
   fi
 
   if check_for_gh_release "budget-board" "teelur/budget-board"; then
+    NODE_VERSION=25 setup_nodejs
+
     msg_info "Stopping Service"
     systemctl stop budget-board
     msg_ok "Stopped Service"

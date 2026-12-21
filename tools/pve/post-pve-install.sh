@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 
-# Copyright (c) 2021-2026 tteck
+# Copyright (c) 2021-2026 tteck | community-scripts ORG
 # Author: tteckster | MickLesk (CanbiZ)
-# License: MIT
-# https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
 
 header_info() {
   clear 2>/dev/null || printf '\033[H\033[2J\033[3J'
@@ -88,6 +87,11 @@ main() {
     esac
   done
 
+  if ! command -v pveversion >/dev/null 2>&1; then
+    msg_error "This script runs on a Proxmox VE host, and pveversion is missing here"
+    exit 105
+  fi
+
   local PVE_VERSION PVE_MAJOR PVE_MINOR
   PVE_VERSION="$(get_pve_version)"
   read -r PVE_MAJOR PVE_MINOR <<<"$(get_pve_major_minor "$PVE_VERSION")"
@@ -99,14 +103,14 @@ main() {
     fi
     start_routines_8
   elif [[ "$PVE_MAJOR" == "9" ]]; then
-    if ((PVE_MINOR < 0 || PVE_MINOR > 2)); then
-      msg_error "Only Proxmox 9.0-9.2.x is currently supported"
+    if ((PVE_MINOR < 0 || PVE_MINOR > 3)); then
+      msg_error "Only Proxmox 9.0-9.3.x is currently supported"
       exit 105
     fi
     start_routines_9 "$PVE_MINOR"
   else
     msg_error "Unsupported Proxmox VE major version: $PVE_MAJOR"
-    echo -e "Supported: 8.0–8.9.x and 9.0–9.2.x"
+    echo -e "Supported: 8.0–8.9.x and 9.0–9.3.x"
     exit 105
   fi
 }

@@ -2,8 +2,8 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://portabase.io
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://portabase.io | Github: https://github.com/Portabase/portabase
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color
@@ -20,12 +20,14 @@ $STD apt install -y \
   nginx
 msg_ok "Installed Dependencies"
 
-NODE_VERSION="22" NODE_MODULE="pnpm@11.8.0" setup_nodejs
+NODE_VERSION="24" NODE_MODULE="pnpm@11.8.0" setup_nodejs
 PG_VERSION="17" setup_postgresql
 PG_DB_NAME="portabase" PG_DB_USER="portabase" setup_postgresql_db
 
 fetch_and_deploy_gh_release "portabase" "Portabase/portabase" "tarball"
 fetch_and_deploy_gh_release "tusd" "tus/tusd" "prebuild" "latest" "/opt/tusd" "tusd_linux_$(arch_resolve).tar.gz"
+fetch_and_deploy_gh_release "rclone" "rclone/rclone" "binary" "latest" "" "rclone-v*-linux-$(arch_resolve).deb"
+fetch_and_deploy_gh_release "restic" "restic/restic" "singlefile" "latest" "/usr/local/bin" "restic_*_linux_$(arch_resolve).bz2"
 
 msg_info "Configuring Portabase"
 mkdir -p /opt/portabase-data/uploads/tmp
@@ -141,6 +143,24 @@ server {
         proxy_set_header Connection "upgrade";
     }
 
+    location /storage/restic/ {
+        proxy_pass http://127.0.0.1:1081;
+        proxy_request_buffering off;
+        proxy_buffering off;
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    location /storage/sync/ {
+        proxy_pass http://127.0.0.1:1082;
+        proxy_request_buffering off;
+        proxy_buffering off;
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
     location = /api/tus/hooks {
         deny all;
         return 404;
@@ -158,6 +178,31 @@ server {
     }
 }
 EOF
+if [[ -f /opt/portabase/app/api/agent/storage-auth/route.ts ]]; then
+  cat <<'EOF' >/tmp/portabase-storage-auth-lines.conf
+        auth_request /_storage_auth;
+        auth_request_set $storage_auth $upstream_http_x_storage_authorization;
+        proxy_set_header Authorization $storage_auth;
+EOF
+  sed -i '/location \/storage\/\(restic\|sync\)\/ {/r /tmp/portabase-storage-auth-lines.conf' /etc/nginx/sites-available/portabase
+  cat <<'EOF' >/tmp/portabase-storage-auth.conf
+    location = /_storage_auth {
+        internal;
+        proxy_pass http://127.0.0.1:8887/api/agent/storage-auth;
+        proxy_pass_request_body off;
+        proxy_set_header Content-Length "";
+        proxy_set_header X-Original-URI $request_uri;
+        proxy_set_header Authorization $http_authorization;
+    }
+
+    location = /api/agent/storage-auth {
+        deny all;
+        return 404;
+    }
+EOF
+  sed -i '/ignore_invalid_headers off;/r /tmp/portabase-storage-auth.conf' /etc/nginx/sites-available/portabase
+  rm -f /tmp/portabase-storage-auth.conf /tmp/portabase-storage-auth-lines.conf
+fi
 nginx_enable_site portabase
 msg_ok "Configured Nginx"
 

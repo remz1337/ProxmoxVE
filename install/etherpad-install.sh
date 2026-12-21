@@ -2,8 +2,8 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: John McLear (JohnMcLear)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://etherpad.org
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://etherpad.org | Github: https://github.com/ether/etherpad
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color

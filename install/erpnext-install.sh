@@ -2,8 +2,8 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/frappe/erpnext
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://frappe.io/erpnext | Github: https://github.com/frappe/erpnext
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color
@@ -51,7 +51,7 @@ EOF
 $STD systemctl restart mariadb
 msg_ok "Configured MariaDB for ERPNext"
 
-fetch_and_deploy_gh_release "wkhtmltopdf" "wkhtmltopdf/packaging" "binary" "latest" "" "wkhtmltox_*.bookworm_$(arch_resolve).deb"
+fetch_and_deploy_gh_release "pdfkiln" "pdfkiln/pdfkiln" "binary" "latest" "" "pdfkiln_*_$(arch_resolve).deb"
 
 msg_info "Installing Frappe Bench"
 useradd -m -s /bin/bash frappe

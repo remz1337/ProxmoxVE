@@ -4,7 +4,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: AlphaLawless
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/alexjustesen/speedtest-tracker
+# Source: https://speedtest-tracker.dev/ | Github: https://github.com/alexjustesen/speedtest-tracker
 
 APP="Speedtest-Tracker"
 var_tags="${var_tags:-monitoring}"
@@ -30,6 +30,8 @@ function update_script() {
     msg_error "No ${APP} Installation Found!"
     exit
   fi
+
+  ensure_dependencies cron
 
   if check_for_gh_release "speedtest-tracker" "alexjustesen/speedtest-tracker"; then
     PHP_VERSION="8.4" PHP_FPM="YES" setup_php

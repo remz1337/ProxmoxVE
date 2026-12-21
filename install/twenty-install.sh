@@ -2,8 +2,8 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/twentyhq/twenty
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://twenty.com/ | Github: https://github.com/twentyhq/twenty
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color

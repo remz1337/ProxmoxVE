@@ -4,7 +4,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: CrazyWolf13
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/itskovacs/TRIP
+# Source: https://itskovacs-trip.netlify.app/ | Github: https://github.com/itskovacs/TRIP
 
 APP="TRIP"
 var_tags="${var_tags:-maps;travel}"
@@ -31,11 +31,13 @@ function update_script() {
   fi
 
   if check_for_gh_release "trip" "itskovacs/TRIP"; then
+    NODE_VERSION="22" setup_nodejs
+
     msg_info "Stopping Service"
     systemctl stop trip
     msg_ok "Stopped Service"
 
-    CLEAN_INSTALL=1 fetch_and_deploy_gh_release "trip" "itskovacs/TRIP" "tarball"
+    CLEAN_INSTALL=1 CLEAN_INSTALL_KEEP="backend/storage" fetch_and_deploy_gh_release "trip" "itskovacs/TRIP" "tarball"
 
     msg_info "Updating Frontend"
     cd /opt/trip/src
@@ -45,8 +47,10 @@ function update_script() {
     cp -r /opt/trip/src/dist/trip/browser/* /opt/trip/frontend/
     msg_ok "Updated Frontend"
 
+    PYTHON_VERSION="3.12" setup_uv
     msg_info "Updating Backend"
     cd /opt/trip/backend
+    $STD uv venv --python 3.12 /opt/trip/.venv
     $STD uv pip install --python /opt/trip/.venv/bin/python -r trip/requirements.txt
     msg_ok "Updated Backend"
 

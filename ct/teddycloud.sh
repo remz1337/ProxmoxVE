@@ -4,7 +4,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Dominik Siebel (dsiebel)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/toniebox-reverse-engineering/teddycloud
+# Source: https://toniebox-reverse-engineering.github.io/docs/tools/teddycloud/ | Github: https://github.com/toniebox-reverse-engineering/teddycloud
 
 APP="TeddyCloud"
 var_tags="${var_tags:-media}"
@@ -41,7 +41,8 @@ function update_script() {
     /opt/teddycloud/data/content \
     /opt/teddycloud/data/library \
     /opt/teddycloud/data/firmware \
-    /opt/teddycloud/data/cache
+    /opt/teddycloud/data/cache \
+    /opt/teddycloud/data/www/custom_img
 
     CLEAN_INSTALL=1 fetch_and_deploy_gh_release "teddycloud" "toniebox-reverse-engineering/teddycloud" "prebuild" "latest" "/opt/teddycloud" "teddycloud.amd64.release*.zip"
 

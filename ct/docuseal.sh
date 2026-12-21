@@ -3,8 +3,8 @@ _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../cor
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://www.docuseal.com/
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://www.docuseal.com/ | Github: https://github.com/docusealco/docuseal
 
 APP="DocuSeal"
 var_tags="${var_tags:-document;esignature;pdf}"
@@ -44,6 +44,8 @@ function update_script() {
   fi
 
   if check_for_gh_release "docuseal" "docusealco/docuseal"; then
+    NODE_VERSION="22" NODE_MODULE="yarn" setup_nodejs
+
     msg_info "Stopping Services"
     systemctl stop docuseal docuseal-sidekiq
     msg_ok "Stopped Services"

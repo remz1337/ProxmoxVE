@@ -2,8 +2,8 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Karolis Stanelis (kstanelis)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/Maintainerr/Maintainerr
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://maintainerr.info/ | Github: https://github.com/Maintainerr/Maintainerr
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color

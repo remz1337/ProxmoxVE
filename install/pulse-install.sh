@@ -3,7 +3,7 @@
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: rcourtman & vhsdream
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/rcourtman/Pulse
+# Source: https://pulserelay.pro/ | Github: https://github.com/rcourtman/Pulse
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 

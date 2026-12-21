@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../core}/core/build.func"
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
-# Copyright (c) 2021-2026 tteck
+# Copyright (c) 2021-2026 tteck | community-scripts ORG
 # Author: tteck (tteckster)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
 # Source: https://traefik.io/ | Github: https://github.com/traefik/traefik
@@ -58,8 +58,12 @@ update_alpine() {
   msg_ok "Updated Alpine Packages"
 
   msg_info "Updating traefik from edge"
-  $STD apk add traefik --repository=https://dl-cdn.alpinelinux.org/alpine/edge/community
+  $STD apk upgrade traefik --repository=https://dl-cdn.alpinelinux.org/alpine/edge/community
   msg_ok "Updated traefik"
+
+  msg_info "Restarting traefik"
+  $STD rc-service traefik restart
+  msg_ok "Restarted traefik"
   msg_ok "Updated successfully!"
 }
 

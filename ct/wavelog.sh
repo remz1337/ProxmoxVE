@@ -3,8 +3,8 @@ _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../cor
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Don Locke (DonLocke)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/wavelog/wavelog
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://www.wavelog.org/ | Github: https://github.com/wavelog/wavelog
 
 APP="Wavelog"
 var_tags="${var_tags:-radio-logging}"
@@ -45,6 +45,7 @@ function update_script() {
     msg_ok "Backup created"
 
     rm -rf /opt/wavelog
+    PHP_VERSION="8.5" PHP_APACHE="YES" PHP_MAX_EXECUTION_TIME="600" setup_php
     fetch_and_deploy_gh_release "wavelog" "wavelog/wavelog" "tarball"
 
     msg_info "Updating Wavelog"

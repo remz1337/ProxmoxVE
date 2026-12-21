@@ -3,7 +3,7 @@
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: AlphaLawless
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/alexjustesen/speedtest-tracker
+# Source: https://speedtest-tracker.dev/ | Github: https://github.com/alexjustesen/speedtest-tracker
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color
@@ -15,6 +15,7 @@ update_os
 
 msg_info "Installing Dependencies"
 $STD apt install -y \
+  cron \
   nginx \
   sqlite3
 setcap cap_net_raw+ep /bin/ping

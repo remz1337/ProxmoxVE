@@ -3,8 +3,8 @@ _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../cor
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/mastodon/mastodon
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://joinmastodon.org/ | Github: https://github.com/mastodon/mastodon
 
 APP="Mastodon"
 var_tags="${var_tags:-social;fediverse;activitypub}"
@@ -32,6 +32,8 @@ function update_script() {
   fi
 
   if check_for_gh_release "mastodon" "mastodon/mastodon"; then
+    NODE_VERSION="24" NODE_MODULE="corepack" setup_nodejs
+
     msg_info "Stopping Services"
     systemctl stop mastodon-web mastodon-sidekiq mastodon-streaming
     msg_ok "Stopped Services"

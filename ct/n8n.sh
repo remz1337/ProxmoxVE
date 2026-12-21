@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../core}/core/build.func"
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
-# Copyright (c) 2021-2026 tteck
+# Copyright (c) 2021-2026 tteck | community-scripts ORG
 # Author: tteck (tteckster)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
 # Source: https://n8n.io/ | Github: https://github.com/n8n-io/n8n
@@ -49,8 +49,11 @@ EOF
   # n8n-nodes-base 2.46.0 pins both @napi-rs/canvas musl binaries as hard
   # dependencies, which no os/cpu/libc combination can satisfy. Drop --force
   # once upstream makes them optional again.
+  # prevent excessive ram use by clearing cache
+  systemctl stop n8n
+  $STD npm cache clean --force
   $STD npm install -g n8n@latest --force
-  systemctl restart n8n
+  systemctl start n8n
   msg_ok "Updated n8n"
   msg_ok "Updated successfully!"
   exit

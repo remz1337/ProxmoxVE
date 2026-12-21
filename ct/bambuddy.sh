@@ -34,6 +34,8 @@ function update_script() {
   ensure_dependencies ffmpeg
 
   if check_for_gh_release "bambuddy" "maziggy/bambuddy"; then
+    NODE_VERSION="22" setup_nodejs
+
     msg_info "Stopping Service"
     systemctl stop bambuddy
     msg_ok "Stopped Service"
@@ -49,9 +51,10 @@ function update_script() {
 
     CLEAN_INSTALL=1 fetch_and_deploy_gh_release "bambuddy" "maziggy/bambuddy" "tarball" "latest" "/opt/bambuddy"
 
+    PYTHON_VERSION="3.13" setup_uv
     msg_info "Updating Python Dependencies"
     cd /opt/bambuddy
-    $STD uv venv --clear
+    $STD uv venv --python 3.13 --clear
     $STD uv pip install -r requirements.txt
     msg_ok "Updated Python Dependencies"
 

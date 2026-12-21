@@ -4,7 +4,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: bvdberg01
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/pterodactyl/panel
+# Source: https://pterodactyl.io/ | Github: https://github.com/pterodactyl/panel
 
 APP="Pterodactyl-Panel"
 var_tags="${var_tags:-gaming}"
@@ -15,6 +15,10 @@ var_os="${var_os:-debian}"
 var_version="${var_version:-13}"
 var_arm64="${var_arm64:-yes}"
 var_unprivileged="${var_unprivileged:-1}"
+
+export var_pterodactyl_panel_admin_email="${var_pterodactyl_panel_admin_email:-}"
+export var_pterodactyl_panel_first_name="${var_pterodactyl_panel_first_name:-}"
+export var_pterodactyl_panel_last_name="${var_pterodactyl_panel_last_name:-}"
 
 header_info "$APP"
 variables
@@ -30,29 +34,8 @@ function update_script() {
     exit
   fi
   setup_mariadb
-  CURRENT_PHP=$(php -v 2>/dev/null | awk '/^PHP/{print $2}' | cut -d. -f1,2)
-
-  if [[ "$CURRENT_PHP" != "8.4" ]]; then
-    msg_info "Migrating PHP $CURRENT_PHP to 8.4"
-    $STD curl -fsSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/debsuryorg-archive-keyring.deb
-    $STD dpkg -i /tmp/debsuryorg-archive-keyring.deb
-    $STD sh -c 'echo "deb [signed-by=/usr/share/keyrings/deb.sury.org-php.gpg] https://packages.sury.org/php/ $(lsb_release -sc) main" > /etc/apt/sources.list.d/php.list'
-    cat <<EOF >/etc/apt/sources.list.d/php.sources
-Types: deb
-URIs: https://packages.sury.org/php/
-Suites: $(lsb_release -sc)
-Components: main
-Signed-By: /usr/share/keyrings/deb.sury.org-php.gpg
-EOF
-    apt_update_safe
-    $STD apt remove -y php"${CURRENT_PHP//./}"*
-    $STD apt install -y \
-      php8.4 \
-      php8.4-{gd,mysql,mbstring,bcmath,xml,curl,zip,intl,fpm} \
-      libapache2-mod-php8.4
-
-    msg_ok "Migrated PHP $CURRENT_PHP to 8.4"
-  fi
+  PHP_VERSION="8.4" PHP_APACHE="YES" PHP_FPM="YES" PHP_MODULE="mysql" setup_php
+  setup_composer
 
   if [[ -f /opt/${APP}_version.txt ]]; then
     mv /opt/"${APP}_version.txt" ~/.pterodactyl-panel

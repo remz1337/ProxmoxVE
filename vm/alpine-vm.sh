@@ -2,7 +2,7 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
 # Source: https://alpinelinux.org/cloud/
 
 COMMUNITY_SCRIPTS_URL="${COMMUNITY_SCRIPTS_URL:-https://raw.githubusercontent.com/remz1337/ProxmoxVE/remz}"
@@ -97,18 +97,19 @@ fi
 
 msg_info "Retrieving the URL for the Alpine cloud image"
 
-# Alpine publishes a bios and a uefi variant side by side. This script boots
-# through OVMF, so picking the bios image would produce a VM that never starts.
+# Up to 3.24 Alpine published a bios and a uefi variant side by side; this
+# script boots through OVMF, so the bios image would never start. From 3.25
+# there is one image (no generic_ prefix) that boots both ways.
 # The release number and the -r revision both live in the filename, so the
 # directory has to be listed rather than guessed.
 CLOUD_DIR="https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/cloud"
-FILE=$(curl -fsSL "${CLOUD_DIR}/" 2>/dev/null | grep -oP 'href="\Kgeneric_alpine-[0-9.]+-x86_64-uefi-cloudinit-r[0-9]+\.qcow2(?=")' | sort -V | tail -1)
+FILE=$(curl -fsSL "${CLOUD_DIR}/" 2>/dev/null | grep -oP 'href="\K(generic_)?alpine-[0-9.]+-x86_64-(uefi-)?cloudinit-r[0-9]+\.qcow2(?=")' | sort -V | tail -1)
 if [[ -z "$FILE" ]]; then
   msg_error "Could not determine the current Alpine cloud image"
   exit 1
 fi
 
-ALPINE_VERSION=$(echo "$FILE" | grep -oP 'generic_alpine-\K[0-9.]+')
+ALPINE_VERSION=$(echo "$FILE" | grep -oP 'alpine-\K[0-9.]+')
 msg_ok "Alpine ${CL}${BL}${ALPINE_VERSION}${CL} ${GN}(${FILE})"
 
 URL="${CLOUD_DIR}/${FILE}"
@@ -142,7 +143,7 @@ fi
 msg_info "Creating an Alpine VM"
 qm create "$VMID" -agent 1${MACHINE} -tablet 0 -localtime 1 -bios ovmf${CPU_TYPE} -cores "$CORE_COUNT" -memory "$RAM_SIZE" \
   -name "$HN" -tags community-script -net0 virtio,bridge="$BRG",macaddr="$MAC""$VLAN""$MTU" -onboot 1 -ostype l26 -scsihw virtio-scsi-pci
-pvesm alloc "$STORAGE" "$VMID" "$DISK0" 4M 1>&/dev/null
+vm_alloc_efi_disk "$DISK0"
 pvesm alloc "$STORAGE" "$VMID" "$DISK2" 4M 1>&/dev/null
 qm importdisk "$VMID" "$WORK_FILE" "$STORAGE" -format "$DISK_IMPORT_FORMAT" 1>&/dev/null
 qm set "$VMID" \

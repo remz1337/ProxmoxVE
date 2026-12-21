@@ -2,8 +2,8 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/Nezreka/SoulSync
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://ssync.net/ | Github: https://github.com/Nezreka/SoulSync
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color
@@ -24,13 +24,13 @@ msg_ok "Installed Dependencies"
 
 PYTHON_VERSION="3.11" setup_uv
 NODE_VERSION="24" setup_nodejs
-
+fetch_and_deploy_gh_release "deno" "denoland/deno" "prebuild" "latest" "/usr/local/bin" "deno-$(arch_resolve "x86_64" "aarch64")-unknown-linux-gnu.zip"
 fetch_and_deploy_gh_release "soulsync" "Nezreka/SoulSync" "tarball"
 
 msg_info "Setting up Application"
 cd /opt/soulsync
 $STD uv venv /opt/soulsync/.venv --python 3.11
-$STD uv pip install -r requirements.txt --python /opt/soulsync/.venv/bin/python
+$STD uv pip install -r requirements.txt "yt-dlp[default]" --python /opt/soulsync/.venv/bin/python
 mkdir -p /opt/soulsync/{config,data,logs}
 msg_ok "Set up Application"
 
@@ -52,6 +52,7 @@ User=root
 WorkingDirectory=/opt/soulsync
 ExecStart=/opt/soulsync/.venv/bin/python web_server.py
 Environment=PYTHONPATH=/opt/soulsync PYTHONUNBUFFERED=1 DATABASE_PATH=/opt/soulsync/data/music_library.db
+Environment=VIDEO_DATABASE_PATH=/opt/soulsync/data/video_library.db AUDIOBOOK_DATABASE_PATH=/opt/soulsync/data/audiobooks.db
 Restart=on-failure
 RestartSec=5
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../core}/core/build.func"
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
-# Copyright (c) 2021-2026 tteck
+# Copyright (c) 2021-2026 tteck | community-scripts ORG
 # Author: tteck (tteckster)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
 # Source: https://mafl.hywax.space/ | Github: https://github.com/hywax/mafl
@@ -30,6 +30,8 @@ function update_script() {
     exit
   fi
   if check_for_gh_release "mafl" "hywax/mafl"; then
+    NODE_VERSION="22" NODE_MODULE="yarn@latest" setup_nodejs
+
     msg_info "Stopping Mafl service"
     systemctl stop mafl
     msg_ok "Service stopped"

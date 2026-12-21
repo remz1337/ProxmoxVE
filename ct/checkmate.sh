@@ -4,7 +4,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
-# Source: https://github.com/bluewave-labs/Checkmate
+# Source: https://checkmate.so/ | Github: https://github.com/bluewave-labs/Checkmate
 
 APP="Checkmate"
 var_tags="${var_tags:-monitoring;uptime}"
@@ -32,6 +32,8 @@ function update_script() {
   fi
 
   if check_for_gh_release "checkmate" "bluewave-labs/Checkmate"; then
+    NODE_VERSION="24" setup_nodejs
+
     msg_info "Stopping Services"
     systemctl stop checkmate-server checkmate-client nginx
     msg_ok "Stopped Services"

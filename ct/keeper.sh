@@ -3,8 +3,8 @@ _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../cor
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: MickLesk (CanbiZ)
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/ridafkih/keeper.sh
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://www.keeper.sh/ | Github: https://github.com/ridafkih/keeper.sh
 
 APP="Keeper"
 var_tags="${var_tags:-calendar;sync}"
@@ -50,6 +50,13 @@ function update_script() {
     $STD bun run --cwd services/worker build
     $STD bun run --cwd applications/web build
     msg_ok "Built Keeper"
+
+    sed -i -e '/^COMMIT_SHA=/d' -e '/^VERSION=/d' -e '/^ICU_TIMEZONE_FILES_DIR=/d' /opt/keeper_data/.env
+    cat <<EOF >>/opt/keeper_data/.env
+COMMIT_SHA=v$(cat ~/.keeper)
+VERSION=$(cat ~/.keeper)
+ICU_TIMEZONE_FILES_DIR=/opt/keeper/docker/icu-timezone
+EOF
 
     msg_info "Migrating Keeper Database"
     $STD bun --env-file=/opt/keeper_data/.env packages/database/scripts/migrate.ts

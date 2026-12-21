@@ -2,8 +2,8 @@
 
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: vhsdream
-# License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
-# Source: https://github.com/DioCrafts/OxiCloud
+# License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
+# Source: https://atalayalabs.github.io/OxiCloud/ | Github: https://github.com/DioCrafts/OxiCloud
 
 source /dev/stdin <<<"$FUNCTIONS_FILE_PATH"
 color

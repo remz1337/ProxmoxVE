@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 _cs_boot="${COMMUNITY_SCRIPTS_CORE_DIR:-$(dirname "${BASH_SOURCE[0]}")/../../core}/core/build.func"
 source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/remz1337/core/remz}/core/build.func")
-
 # Copyright (c) 2021-2026 community-scripts ORG
 # Author: Sander Koenders (sanderkoenders)
 # License: MIT | https://github.com/remz1337/ProxmoxVE/raw/remz/LICENSE
@@ -54,12 +53,12 @@ function update_script() {
 
     if [[ -z "$SSH_PUBLIC_KEY" ]]; then
       msg_error "No SSH public key provided!"
-      exit 1
+      exit 64
     fi
 
     if [[ ! "$SSH_PUBLIC_KEY" =~ ^(ssh-rsa|ssh-dss|ssh-ed25519|ecdsa-sha2-) ]]; then
       msg_error "Invalid SSH public key format!"
-      exit 1
+      exit 64
     fi
 
     msg_info "Setting up SSH access"
