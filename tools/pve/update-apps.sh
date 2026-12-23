@@ -4,11 +4,6 @@
 # Author: BvdBerg01 | Co-Author: remz1337
 # License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
 
-_CS_CORE_URL="${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/community-scripts/core/main}"
-source <(curl -fsSL "${_CS_CORE_URL}/core/core.func")
-source <(curl -fsSL "${_CS_CORE_URL}/api/api.func") 2>/dev/null || true
-declare -f init_tool_telemetry &>/dev/null && init_tool_telemetry "update-apps" "pve"
-
 # =============================================================================
 # CONFIGURATION VARIABLES
 # Set these variables to skip interactive prompts (Whiptail dialogs)
@@ -30,6 +25,10 @@ var_backup_storage="${var_backup_storage:-}"
 #     - "101,102,109" : Comma-separated list of specific container IDs
 #     - ""            : Interactive selection via Whiptail
 var_container="${var_container:-}"
+# Optional boundary, enforced before any lookup; bounded discovery never uses pct list.
+var_max_ctid="${var_max_ctid:-}"
+var_app_source="${var_app_source:-https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main}"
+var_host_reserve_mb="${var_host_reserve_mb:-1024}"
 
 # var_unattended: Run updates without user interaction inside containers
 #   Options: "yes" | "no" | "" (empty = interactive prompt)
@@ -73,7 +72,10 @@ function export_config_json() {
   "var_auto_reboot": "${var_auto_reboot}",
   "var_continue_on_error": "${var_continue_on_error}",
   "var_dry_run": "${var_dry_run}",
-  "var_tags": "${var_tags}"
+  "var_tags": "${var_tags}",
+  "var_max_ctid": "${var_max_ctid}",
+  "var_app_source": "${var_app_source}",
+  "var_host_reserve_mb": "${var_host_reserve_mb}"
 }
 EOF
 }
@@ -97,6 +99,9 @@ Environment Variables:
   var_auto_reboot        Auto-reboot containers if required (yes/no)
   var_continue_on_error  Continue to next container on update failure (yes/no)
   var_dry_run            Check for updates without applying them (yes/no)
+  var_max_ctid           Maximum allowed CTID; enforced before lookup
+  var_app_source         Base URL for app inspection (may end in a reviewed commit)
+  var_host_reserve_mb    Host available memory reserve when resizing (default: 1024 MiB)
   var_tags               Optionally override auto-detection tags ("prod|smb|community-script")
 
 Examples:
@@ -159,7 +164,7 @@ function script_exists() {
   local name="$1"
   sanitize_service_name "$name" || return 1
   curl -fsSL --max-time 10 -o /dev/null \
-    "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/${name}.sh" 2>/dev/null
+    "${var_app_source}/ct/${name}.sh" 2>/dev/null
 }
 
 # A container keeps the slug it was built with, so a renamed ct/ script leaves it
@@ -199,7 +204,7 @@ function repair_update_url() {
 # Shut down a container this run started (uses the loop's $template and $status).
 function shutdown_if_started() {
   local container="$1"
-  if [ "$template" == "false" ] && [ "$status" == "status: stopped" ]; then
+  if [[ "$var_dry_run" != "yes" ]] && [ "$template" == "false" ] && [ "$status" == "status: stopped" ]; then
     echo -e "${BL}[Info]${GN} Shutting down${BL} $container ${CL} \n"
     pct shutdown "$container" &>/dev/null &
   fi
@@ -207,21 +212,19 @@ function shutdown_if_started() {
 
 function detect_service() {
   local container="$1"
-  local tmpdir update_file
+  local update_text pattern
   service=""
-  tmpdir=$(mktemp -d)
-  update_file="$tmpdir/update"
-  pct pull "$container" /usr/bin/update "$update_file" 2>/dev/null || true
-  if [[ ! -s "$update_file" ]]; then
-    rm -rf "$tmpdir"
-    return 1
+  update_text=$(pct exec "$container" -- cat /usr/bin/update 2>/dev/null) || return 1
+  pattern='s/^[[:space:]]*export[[:space:]]+%s=["'"'"']?([a-zA-Z0-9._-]+).*/\1/p'
+  service=$(sed -n -E "${pattern//%s/UPDATE_SCRIPT_NAME}" <<<"$update_text" | head -n1)
+  if [[ -z "$service" ]]; then
+    service=$(sed -n -E "${pattern//%s/SCRIPT_SLUG}" <<<"$update_text" | head -n1)
   fi
-
-  service=$(sed -n -E 's/^[[:space:]]*export[[:space:]]+UPDATE_SCRIPT_NAME=["'"'"']?([a-zA-Z0-9._-]+).*/\1/p' "$update_file" | head -n1)
-  [[ -z "$service" ]] && service=$(sed -n -E 's/^[[:space:]]*export[[:space:]]+SCRIPT_SLUG=["'"'"']?([a-zA-Z0-9._-]+).*/\1/p' "$update_file" | head -n1)
-  [[ -z "$service" ]] && service=$(grep -oE '/ct/[a-zA-Z0-9._-]+\.sh' "$update_file" 2>/dev/null | head -n1 | sed 's|.*/ct/||; s|\.sh$||')
-
-  rm -rf "$tmpdir"
+  if [[ -z "$service" ]]; then
+    service=$(grep -oE '/ct/[a-zA-Z0-9._-]+[.]sh' <<<"$update_text" |
+      head -n1 | sed 's|.*/ct/||; s|[.]sh$||')
+  fi
+  sanitize_service_name "$service"
 }
 
 function dry_run_container() {
@@ -243,7 +246,8 @@ function dry_run_container() {
   source_repo=$(echo "$check_line" | cut -d'"' -f4)
   app_lc=$(echo "${app_name,,}" | tr -d ' ')
 
-  if [[ -z "$source_repo" || "$source_repo" != *"/"* ]]; then
+  if [[ ! "$source_repo" =~ ^[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+$ ||
+    ! "$app_lc" =~ ^[a-z0-9._-]+$ ]]; then
     echo -e "${YW}[DRY-RUN]${CL} Container $container ($service): cannot parse source repo — skipping"
     DRY_RUN_RESULT="cannot parse source repo — skipping"
     return
@@ -347,8 +351,374 @@ END {
 declare -a UPDATE_RESULTS=()
 function log_result() {
   # log_result <ctid> <service> <STATUS> <details>
-  UPDATE_RESULTS+=("${1}|${2}|${3}|${4}")
+  local i details
+  details=$(safe_log_text "${4//|//}")
+  for i in "${!UPDATE_RESULTS[@]}"; do
+    if [[ "${UPDATE_RESULTS[$i]}" == "$1|"* ]]; then
+      UPDATE_RESULTS[$i]="${1}|${2}|${3}|${details}"
+      log_write "Container $1 ($2): $3 — $details"
+      return
+    fi
+  done
+  UPDATE_RESULTS+=("${1}|${2}|${3}|${details}")
+  log_write "Container $1 ($2): $3 — $details"
 }
+
+# Persist structured diagnostics, with common credential assignments redacted.
+safe_log_text() {
+  printf '%s' "$*" | tr '\r\n' '  ' | sed -E \
+    -e 's/((password|passwd|token|secret|api[_-]?key)[[:space:]]*[:=][[:space:]]*)[^[:space:],;]+/\1[REDACTED]/Ig' \
+    -e 's/(Bearer[[:space:]]+)[A-Za-z0-9._~+\/-]+/\1[REDACTED]/Ig'
+}
+
+# Numeric limits prevent overflow and option injection in host commands.
+positive_integer() {
+  [[ "$1" =~ ^[1-9][0-9]{0,8}$ ]]
+}
+
+allowed_ctid() {
+  positive_integer "$1" && (( $1 >= 100 )) || return 1
+  [[ -z "$var_max_ctid" ]] || (( $1 <= var_max_ctid ))
+}
+
+validate_scope() {
+  if [[ -n "$var_max_ctid" ]] && ! allowed_boundary "$var_max_ctid"; then
+    echo "Invalid var_max_ctid (expected 100..999999999)" >&2
+    return 1
+  fi
+  positive_integer "$var_host_reserve_mb" || return 1
+  if [[ ! "$var_app_source" =~ ^https://[a-zA-Z0-9./_-]+$ ]]; then
+    echo "var_app_source must be an HTTPS source URL without credentials or query parameters" >&2
+    return 1
+  fi
+  case "$var_container" in
+  "" | all | all_running | all_stopped) ;;
+  *)
+    [[ "$var_container" =~ ^[1-9][0-9]*(,[1-9][0-9]*)*$ ]] || return 1
+    local cid
+    for cid in ${var_container//,/ }; do
+      allowed_ctid "$cid" || { echo "Disallowed CTID: $cid" >&2; return 1; }
+    done
+    ;;
+  esac
+}
+
+allowed_boundary() {
+  positive_integer "$1" && (( $1 >= 100 ))
+}
+
+discover_containers() {
+  local cid cfg state
+  if [[ "$var_container" =~ ^[0-9] ]]; then
+    # Validate the entire selection before the first lookup, including in dry-run.
+    validate_scope || return 1
+    for cid in ${var_container//,/ }; do
+      cfg=$(pct config "$cid") || return 1
+      state=$(pct status "$cid") || return 1
+      printf '%s %s - %s\n' "$cid" "${state#status: }" "$(config_value "$cfg" hostname)"
+    done
+  elif [[ -n "$var_max_ctid" ]]; then
+    # Probe only permitted paths, never enumerate configurations outside the boundary.
+    for ((cid = 100; cid <= var_max_ctid; cid++)); do
+      [[ -e "/etc/pve/lxc/$cid.conf" ]] || continue
+      cfg=$(pct config "$cid") || return 1
+      state=$(pct status "$cid") || return 1
+      printf '%s %s - %s\n' "$cid" "${state#status: }" "$(config_value "$cfg" hostname)"
+    done
+  else
+    pct list | awk 'NR > 1 {print $1, $2, "-", $NF}'
+  fi
+}
+
+config_value() {
+  awk -F ': ' -v key="$2" '$1 == key {print $2}' <<<"$1"
+}
+
+read_requirements() {
+  local text="$1" guest_os="$2" kind value alias_os
+  preflight_error=""
+  requirement_source="literal OS metadata ($guest_os)"
+  if [[ ! "$guest_os" =~ ^[a-z0-9_-]+$ ]]; then
+    preflight_error="Invalid or missing guest OS"; return 1
+  fi
+  alias_os=$(sed -n "s/^var_update_os_${guest_os}=\([a-z][a-z0-9_]*\)$/\1/p" <<<"$text")
+  if grep -q "^var_update_os_${guest_os}=" <<<"$text"; then
+    if [[ ! "$alias_os" =~ ^[a-z][a-z0-9_]*$ ]] ||
+      [[ $(grep -c "^var_update_os_${guest_os}=" <<<"$text") != 1 ]]; then
+      preflight_error="Ambiguous OS requirement alias for $guest_os"; return 1
+    fi
+    guest_os=$alias_os
+  fi
+  for kind in cpu ram; do
+    if grep -q '^var_update_' <<<"$text"; then
+      value=$(sed -n "s/^var_update_${kind}_${guest_os}=\([0-9][0-9]*\)$/\1/p" <<<"$text")
+      [[ $(grep -c "^var_update_${kind}_${guest_os}=" <<<"$text") == 1 ]] || value=""
+    else
+      # Compatibility for a single, literal default. Never choose among branches
+      # or accept expressions, command substitutions, or a partial numeric match.
+      requirement_source="unambiguous legacy defaults"
+      value=$(sed -n "s/^[[:space:]]*var_${kind}=\"\${var_${kind}:-\([0-9][0-9]*\)}\"$/\1/p" <<<"$text")
+      [[ $(grep -c -E "^[[:space:]]*var_${kind}=" <<<"$text") == 1 ]] || value=""
+    fi
+    if ! positive_integer "$value"; then
+      preflight_error="Missing, ambiguous, or malformed $kind requirements for OS $guest_os"
+      return 1
+    fi
+    printf -v "build_$kind" '%s' "$value"
+  done
+}
+
+disk_preflight() {
+  local reading used available
+  preflight_error=""
+  reading=$(timeout 10 pct exec "$1" -- sh -c 'LC_ALL=C df -Pk / | awk "NR==2 {print \$5, \$4}"' 2>&1) || {
+    preflight_error="Could not inspect root filesystem /: $reading"; return 1;
+  }
+  read -r used available <<<"$reading"
+  used=${used%\%}
+  if [[ ! "$used" =~ ^[0-9]{1,3}$ || ! "$available" =~ ^[0-9]+$ ]] || (( used > 100 )); then
+    preflight_error="Invalid root filesystem readings: $reading"; return 1
+  fi
+  log_write "Container $1: filesystem=/ used=$used% available_kib=$available"
+  if (( used > 80 )); then
+    preflight_error="Filesystem / used=$used% available_kib=$available exceeds 80% guard"
+    return 1
+  fi
+}
+
+visible_resources() {
+  local reading
+  reading=$(timeout 3 pct exec "$1" -- sh -c \
+    'nproc; awk "/^MemTotal:/ {printf \"%d\\n\", \$2 / 1024}" /proc/meminfo' 2>&1) || {
+    log_write "Container $1: guest visibility probe failed: $reading"
+    return 1
+  }
+  read -r visible_cpu visible_ram <<<"${reading//$'\n'/ }"
+  positive_integer "$visible_cpu" && positive_integer "$visible_ram"
+}
+
+resource_error() {
+  preflight_error="$*"
+  log_write "Container ${active_container:-$container}: $preflight_error"
+  echo "$preflight_error" >&2
+  return 1
+}
+
+plan_resources() {
+  local cfg="$1" current_cpu current_ram
+  original_cpu=$(config_value "$cfg" cores)
+  original_ram=$(config_value "$cfg" memory)
+  current_cpu=${original_cpu:-0} # absent/0 cores means unlimited: never replace with a finite cap
+  current_ram=${original_ram:-512} # Proxmox default when memory is absent
+  [[ "$current_cpu" == 0 ]] || positive_integer "$current_cpu" || {
+    preflight_error="Invalid original cores"; return 1;
+  }
+  positive_integer "$current_ram" || { preflight_error="Invalid original memory"; return 1; }
+  target_cpu=$current_cpu
+  target_ram=$current_ram
+  if (( current_cpu != 0 && build_cpu > current_cpu )); then target_cpu=$build_cpu; fi
+  if (( build_ram > current_ram )); then target_ram=$build_ram; fi
+}
+
+prepare_resources() {
+  local cfg current_cpu current_ram host_available host_cpu kind output actual i
+  local -a args=()
+  active_container="$1"
+  resource_touched=()
+  restore_failed=no
+  cfg=$(pct config "$active_container") || { resource_error "Cannot read original config"; return 1; }
+  if ! plan_resources "$cfg"; then resource_error "$preflight_error"; return 1; fi
+  current_cpu=${original_cpu:-0}
+  current_ram=${original_ram:-512}
+  log_write "Container $active_container: hostname=$(config_value "$cfg" hostname) OS=$guest_os arch=$guest_arch"
+  log_write "Requirements=$requirement_source CPU=$build_cpu RAM_MiB=$build_ram"
+  log_write "Original cores=${original_cpu:-absent} memory=${original_ram:-absent}; target=$target_cpu/$target_ram"
+
+  # A prior interrupted transaction must be reviewed, even if this update needs no increase.
+  recovery_file="$LOG_DIR/resource-$active_container.recovery"
+  if [[ -e "$recovery_file" ]]; then
+    resource_error "Unresolved recovery record: $recovery_file"; return 1
+  fi
+  if (( target_cpu != current_cpu || target_ram != current_ram )); then
+    host_cpu=$(nproc) || return 1
+    host_available=$(awk '/^MemAvailable:/ {printf "%d", $2 / 1024}' /proc/meminfo)
+    log_write "Host CPU=$host_cpu available_MiB=$host_available reserve_MiB=$var_host_reserve_mb"
+    if ! positive_integer "$host_cpu" || ! positive_integer "$host_available" ||
+      (( build_cpu > host_cpu || target_ram - current_ram + var_host_reserve_mb > host_available )); then
+      resource_error "Insufficient host CPU or available RAM plus reserve"; return 1
+    fi
+    # Serialize all updater resizes on this host; retain the lock through restoration.
+    exec {resource_lock_fd}>"$LOG_DIR/resources.lock" || {
+      resource_error "Cannot open resource lock"; return 1;
+    }
+    if ! flock -n "$resource_lock_fd"; then
+      exec {resource_lock_fd}>&-
+      unset resource_lock_fd
+      resource_error "Another updater holds the resource lock"; return 1
+    fi
+    cfg=$(pct config "$active_container") || {
+      resource_error "Cannot reread configuration before resize"; return 1;
+    }
+    if [[ "$(config_value "$cfg" cores)" != "$original_cpu" ||
+      "$(config_value "$cfg" memory)" != "$original_ram" ]]; then
+      resource_error "Configuration changed before resize; refusing to overwrite it"; return 1
+    fi
+    # Recheck after locking: another updater may have left a recovery record.
+    if [[ -e "$recovery_file" ]]; then
+      resource_error "Unresolved recovery record: $recovery_file"; return 1
+    fi
+    if (( target_cpu != current_cpu )); then args+=(--cores "$target_cpu"); resource_touched+=(cpu); fi
+    if (( target_ram != current_ram )); then args+=(--memory "$target_ram"); resource_touched+=(ram); fi
+    if ! (umask 077; set -o noclobber; printf '%s\n' \
+      "ctid=$active_container pid=$$" "original_cores=${original_cpu:-absent}" \
+      "original_memory=${original_ram:-absent}" "target_cores=$target_cpu" "target_memory=$target_ram" \
+      >"$recovery_file"); then
+      resource_touched=()
+      resource_error "Cannot create recovery record"; return 1
+    fi
+    if ! output=$(timeout 30 pct set "$active_container" "${args[@]}" 2>&1); then
+      resource_error "Resize failed: $output"; return 1
+    fi
+    log_write "Container $active_container: resize accepted"
+    cfg=$(pct config "$active_container") || { resource_error "Resize readback failed"; return 1; }
+    for kind in "${resource_touched[@]}"; do
+      case "$kind" in cpu) actual=$(config_value "$cfg" cores);; ram) actual=$(config_value "$cfg" memory);; esac
+      local target_name="target_$kind"
+      [[ "$actual" == "${!target_name}" ]] || { resource_error "Resize $kind readback mismatch"; return 1; }
+    done
+  fi
+  # Match the core helper's measurements, including affinity and lxcfs visibility.
+  for ((i = 0; i < 10; i++)); do
+    if visible_resources "$active_container"; then
+      log_write "Container $active_container: guest sees CPU=$visible_cpu RAM_MiB=$visible_ram"
+      if (( visible_cpu >= build_cpu && visible_ram >= build_ram )); then return 0; fi
+    fi
+    (( i == 9 )) || sleep 1
+  done
+  resource_error "Guest resource visibility did not reach $build_cpu CPUs/$build_ram MiB after 10 probes"
+}
+
+restore_resources() {
+  local cfg kind key original_name target_name actual output failed=no
+  local -a args=()
+  [[ "${restore_failed:-no}" != yes ]] || return 1
+  if (( ${#resource_touched[@]} )); then
+    cfg=$(pct config "$active_container") || { restore_failed=yes; return 1; }
+    for kind in "${resource_touched[@]}"; do
+      case "$kind" in cpu) key=cores;; ram) key=memory;; esac
+      original_name="original_$kind"
+      target_name="target_$kind"
+      cfg=$(pct config "$active_container") || { failed=yes; continue; }
+      actual=$(config_value "$cfg" "$key")
+      [[ "$actual" == "${!original_name}" ]] && continue
+      if [[ "$actual" != "${!target_name}" ]]; then
+        log_write "Container $active_container: RESTORE-FAILED concurrent change to $key; preserving it"
+        failed=yes
+        continue
+      fi
+      if [[ -z "${!original_name}" ]]; then args=(--delete "$key"); else args=("--$key" "${!original_name}"); fi
+      if ! output=$(timeout 30 pct set "$active_container" "${args[@]}" 2>&1); then
+        log_write "Container $active_container: RESTORE-FAILED $key: $output"
+        failed=yes
+        continue
+      fi
+      cfg=$(pct config "$active_container") || { failed=yes; continue; }
+      [[ "$(config_value "$cfg" "$key")" == "${!original_name}" ]] || failed=yes
+    done
+    if [[ "$failed" == yes ]]; then
+      restore_failed=yes
+      echo "RESTORE-FAILED CT $active_container; review $recovery_file" >&2
+      return 1
+    fi
+    log_write "Container $active_container: original resource settings restored and verified"
+    if ! rm -f "$recovery_file"; then
+      restore_failed=yes
+      log_write "Container $active_container: cannot remove recovery record; operator review required"
+      return 1
+    fi
+  fi
+  resource_touched=()
+  active_container=""
+  if [[ -n "${resource_lock_fd:-}" ]]; then exec {resource_lock_fd}>&-; unset resource_lock_fd; fi
+}
+
+cleanup_resources() {
+  local result=$?
+  trap - EXIT
+  if [[ -n "${active_container:-}" && "$result" != 0 ]]; then
+    log_result "$active_container" "${service:-(unknown)}" "FAILED" "Interrupted or aborted (exit $result)"
+  fi
+  if ! restore_resources; then
+    log_result "$active_container" "${service:-(unknown)}" "RESTORE-FAILED" "Review $recovery_file"
+    result=1
+  fi
+  print_summary
+  declare -f stop_spinner &>/dev/null && stop_spinner
+  exit "$result"
+}
+
+print_summary() {
+  [[ "${summary_printed:-no}" != yes ]] || return 0
+  summary_printed=yes
+  if [ "${#UPDATE_RESULTS[@]}" -gt 0 ]; then
+    SEPARATOR="━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    HEADER=$(printf "  %-8s  %-22s  %-10s  %s" "CTID" "Service" "Status" "Details")
+
+    # terminal output (with colours)
+    echo ""
+    echo "$SEPARATOR"
+    echo "$HEADER"
+    echo "$SEPARATOR"
+    for entry in "${UPDATE_RESULTS[@]}"; do
+      IFS='|' read -r _ctid _svc _status _details <<<"$entry"
+      case "$_status" in
+      OK) _color="${GN}" ;;
+      FAILED | RESTORE-FAILED | ERROR) _color="${RD}" ;;
+      RESTORED) _color="${YW}" ;;
+      *) _color="${YW}" ;;
+      esac
+      printf "  %-8s  %-22s  ${_color}%-10s${CL}  %s\n" "$_ctid" "$_svc" "$_status" "$_details"
+    done
+    echo "$SEPARATOR"
+    echo ""
+    [[ "$var_dry_run" == yes ]] || echo "Full log: $LOG_FILE"
+    echo ""
+
+    counts=$(printf '%s\n' "${UPDATE_RESULTS[@]}" | awk -F '|' '
+      {n[$3]++} END {printf "OK=%d SKIPPED=%d FAILED=%d RESTORE-FAILED=%d RESTORED=%d DRY-RUN=%d\n",
+      n["OK"], n["SKIPPED"], n["FAILED"]+n["ERROR"], n["RESTORE-FAILED"], n["RESTORED"], n["DRY-RUN"]}')
+    echo "$counts"
+    log_write "$counts"
+
+    # append plain-text summary to log file
+    {
+      echo ""
+      echo "Update finished: $(date '+%Y-%m-%d %H:%M:%S')"
+      echo "$SEPARATOR"
+      echo "$HEADER"
+      echo "$SEPARATOR"
+      for entry in "${UPDATE_RESULTS[@]}"; do
+        IFS='|' read -r _ctid _svc _status _details <<<"$entry"
+        printf "  %-8s  %-22s  %-10s  %s\n" "$_ctid" "$_svc" "$_status" "$_details"
+      done
+      echo "$SEPARATOR"
+    } >>"$LOG_FILE"
+  fi
+}
+
+# Sourcing exposes pure helpers for tests, without downloads or host operations.
+[[ "${BASH_SOURCE[0]}" != "$0" ]] && return 0
+validate_scope || exit 2
+_CS_CORE_URL="${COMMUNITY_SCRIPTS_CORE_URL:-https://raw.githubusercontent.com/community-scripts/core/main}"
+if [[ "$var_dry_run" == "yes" ]]; then
+  msg_info() { printf '%s\n' "$*"; }
+  msg_ok() { printf '%s\n' "$*"; }
+  msg_error() { printf '%s\n' "$*" >&2; }
+else
+  source <(curl -fsSL "${_CS_CORE_URL}/core/core.func")
+  source <(curl -fsSL "${_CS_CORE_URL}/api/api.func") 2>/dev/null || true
+  declare -f init_tool_telemetry &>/dev/null && init_tool_telemetry "update-apps" "pve"
+fi
 
 header_info
 
@@ -360,13 +730,25 @@ header_info
 # The full summary table is appended at the end of the run.
 # =============================================================================
 LOG_DIR="/usr/local/community-scripts/update_apps"
-mkdir -p "$LOG_DIR"
-LOG_FILE="${LOG_DIR}/$(date '+%Y%m%d_%H%M%S').log"
-echo "Update started: $(date '+%Y-%m-%d %H:%M:%S')" >"$LOG_FILE"
+LOG_FILE=/dev/null
+if [[ "$var_dry_run" != "yes" ]]; then
+  mkdir -p "$LOG_DIR" && chmod 700 "$LOG_DIR" || exit 1
+  LOG_FILE="${LOG_DIR}/$(date '+%Y%m%d_%H%M%S')_$$.log"
+  (umask 077; touch "$LOG_FILE") || exit 1
+fi
+echo "Update started: $(date '+%Y-%m-%d %H:%M:%S')" >"$LOG_FILE" || exit 1
 
 function log_write() {
-  echo "[$(date '+%H:%M:%S')] $*" >>"$LOG_FILE"
+  printf '[%s] %s\n' "$(date '+%H:%M:%S')" "$(safe_log_text "$*")" >>"$LOG_FILE"
 }
+
+log_write "Sources: apps=$var_app_source core=$_CS_CORE_URL (guest entrypoints may use other revisions)"
+active_container=""
+resource_touched=()
+trap 'cleanup_resources' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'exit 129' HUP
 
 # Skip confirmation if var_skip_confirm is set to yes
 if [[ "$var_skip_confirm" != "yes" ]]; then
@@ -376,7 +758,7 @@ fi
 tags_formatted="${var_tags//|/, }"
 msg_info "Loading all possible LXC containers from Proxmox VE with tags: ${tags_formatted}. This may take a few seconds..."
 NODE=$(hostname)
-containers=$(pct list | tail -n +2 | awk '{print $0 " " $4}')
+containers=$(discover_containers) || exit 2
 
 if [ -z "$containers" ]; then
   whiptail --title "LXC Container Update" --msgbox "No LXC containers available!" 10 60
@@ -389,10 +771,11 @@ TAGS="${var_tags:-community-script|proxmox-helper-scripts}"
 
 while read -r container; do
   container_id=$(echo $container | awk '{print $1}')
-  container_name=$(echo $container | awk '{print $2}')
-  container_status=$(echo $container | awk '{print $3}')
+  container_name=$(echo $container | awk '{print $4}')
+  container_status=$(echo $container | awk '{print $2}')
   formatted_line=$(printf "$FORMAT" "$container_name" "$container_status")
-  if pct config "$container_id" | awk '/^tags:/ {print $2}' | tr ';' '\n' | grep -qxE "${TAGS}"; then
+  if [[ "$var_container" =~ ^[0-9] ]] ||
+    pct config "$container_id" | awk '/^tags:/ {print $2}' | tr ';' '\n' | grep -qxE "${TAGS}"; then
     menu_items+=("$container_id" "$formatted_line" "OFF")
   fi
 done <<<"$containers"
@@ -453,6 +836,10 @@ else
     exit 0
   fi
 fi
+
+for container in $CHOICE; do
+  allowed_ctid "$container" || { msg_error "Disallowed selected CTID"; exit 2; }
+done
 
 header_info
 
@@ -532,9 +919,16 @@ for container in $CHOICE; do
   os=$(pct config "$container" | awk '/^ostype/ {print $2}')
   status=$(pct status $container)
   template=$(pct config $container | grep -q "template:" && echo "true" || echo "false")
-  if [ "$template" == "false" ] && [ "$status" == "status: stopped" ]; then
+  if [[ "$template" == "true" || ( "$var_dry_run" == "yes" && "$status" != "status: running" ) ]]; then
+    log_result "$container" "(unknown)" "SKIPPED" "Template or stopped container; guest inspection unavailable"
+    continue
+  fi
+  if [[ "$var_dry_run" != "yes" ]] && [ "$template" == "false" ] && [ "$status" == "status: stopped" ]; then
     echo -e "${BL}[Info]${GN} Starting${BL} $container ${CL} \n"
-    pct start $container
+    if ! pct start "$container"; then
+      log_result "$container" "(unknown)" "FAILED" "Could not start container"
+      continue
+    fi
     echo -e "${BL}[Info]${GN} Waiting For${BL} $container${CL}${GN} To Start ${CL} \n"
     sleep 5
   fi
@@ -558,7 +952,7 @@ for container in $CHOICE; do
   fi
 
   resolved_service="$(resolve_service_script "${service}")"
-  if [ -z "${resolved_service}" ]; then
+  if ! sanitize_service_name "$resolved_service"; then
     echo -e "${RD}[ERROR]${CL} Service '${service}' does not resolve to ct/${service}.sh"
     log_result "$container" "${service}" "ERROR" "No matching ct/${service}.sh script found"
     log_write "Container $container: ERROR — ct/${service}.sh not found"
@@ -575,7 +969,7 @@ for container in $CHOICE; do
   log_write "Container $container: detected service '${service}'"
 
   #2) Extract service build/update resource requirements from config/installation file
-  script=$(curl -fsSL "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/${service}.sh")
+  script=$(curl -fsSL "${var_app_source}/ct/${service}.sh")
 
   #2.1) Check if the script downloaded successfully
   if [ $? -ne 0 ] || [ -z "${script}" ]; then
@@ -586,39 +980,8 @@ for container in $CHOICE; do
     continue
   fi
 
-  config=$(pct config "$container")
-  build_cpu=$(echo "$script" | { grep -m 1 "var_cpu" || test $? = 1; } | sed 's|.*=||g' | sed 's|"||g' | sed 's|.*var_cpu:-||g' | sed 's|}||g')
-  build_ram=$(echo "$script" | { grep -m 1 "var_ram" || test $? = 1; } | sed 's|.*=||g' | sed 's|"||g' | sed 's|.*var_ram:-||g' | sed 's|}||g')
-  run_cpu=$(echo "$script" | { grep -m 1 "pct set \$CTID -cores" || test $? = 1; } | sed 's|.*cores ||g')
-  run_ram=$(echo "$script" | { grep -m 1 "pct set \$CTID -memory" || test $? = 1; } | sed 's|.*memory ||g')
-  current_cpu=$(echo "$config" | grep -m 1 "cores:" | sed 's|cores: ||g')
-  current_ram=$(echo "$config" | grep -m 1 "memory:" | sed 's|memory: ||g')
-
-  #Test if all values are valid (>0)
-  if [ -z "${run_cpu}" ] || [ "$run_cpu" -le 0 ]; then
-    #echo "No valid value found for run_cpu. Assuming same as current configuration."
-    run_cpu=$current_cpu
-  fi
-
-  if [ -z "${run_ram}" ] || [ "$run_ram" -le 0 ]; then
-    #echo "No valid value found for run_ram. Assuming same as current configuration."
-    run_ram=$current_ram
-  fi
-
-  if [ -z "${build_cpu}" ] || [ "$build_cpu" -le 0 ]; then
-    #echo "No valid value found for build_cpu. Assuming same as current configuration."
-    build_cpu=$current_cpu
-  fi
-
-  if [ -z "${build_ram}" ] || [ "$build_ram" -le 0 ]; then
-    #echo "No valid value found for build_ram. Assuming same as current configuration."
-    build_ram=$current_ram
-  fi
-
-  UPDATE_BUILD_RESOURCES=0
-  if [ "$build_cpu" -gt "$run_cpu" ] || [ "$build_ram" -gt "$run_ram" ]; then
-    UPDATE_BUILD_RESOURCES=1
-  fi
+  script_digest=$(printf '%s' "$script" | sha256sum | awk '{print $1}')
+  log_write "Container $container: inspected=$var_app_source/ct/$service.sh sha256=$script_digest"
 
   case "$os" in
   alpine) update_shell=ash ;;
@@ -633,17 +996,44 @@ for container in $CHOICE; do
     continue
   fi
 
-  #3) if build resources are different than run resources, then:
-  if [ "$UPDATE_BUILD_RESOURCES" -eq "1" ] && [[ "$var_dry_run" != "yes" ]]; then
-    pct set "$container" --cores "$build_cpu" --memory "$build_ram"
-  fi
-
   #3.5) Dry-run: report update availability without applying
   if [[ "$var_dry_run" == "yes" ]]; then
     DRY_RUN_RESULT=""
+    guest_os=$(pct exec "$container" -- sh -c 'sed -n "s/^ID=//p" /etc/os-release | tr -d "\""')
+    if disk_preflight "$container" && read_requirements "$script" "$guest_os" &&
+      config=$(pct config "$container") && plan_resources "$config"; then
+      echo "CT $container: required CPU=$build_cpu RAM=$build_ram MiB ($requirement_source)"
+      echo "Original cores=${original_cpu:-absent} memory=${original_ram:-absent}"
+      echo "Proposed cores=$target_cpu (0=unlimited) memory=$target_ram MiB; not applied"
+    else
+      echo "CT $container preflight: $preflight_error"
+    fi
     dry_run_container "$container" "$service"
     log_result "$container" "$service" "DRY-RUN" "${DRY_RUN_RESULT:-version check only}"
     log_write "Container $container ($service): DRY-RUN — ${DRY_RUN_RESULT:-version check only}"
+    shutdown_if_started "$container"
+    continue
+  fi
+
+  guest_os=$(pct exec "$container" -- sh -c 'sed -n "s/^ID=//p" /etc/os-release | tr -d "\""')
+  guest_arch=$(pct exec "$container" -- uname -m)
+  if [[ -z "$guest_os" || -z "$guest_arch" ]]; then
+    log_result "$container" "$service" "SKIPPED" "Cannot detect guest OS/architecture"
+    shutdown_if_started "$container"
+    continue
+  fi
+  if ! disk_preflight "$container" || ! read_requirements "$script" "$guest_os"; then
+    log_write "Container $container ($service): SKIPPED — $preflight_error"
+    log_result "$container" "$service" "SKIPPED" "$preflight_error"
+    shutdown_if_started "$container"
+    continue
+  fi
+  if ! prepare_resources "$container"; then
+    log_result "$container" "$service" "SKIPPED" "Resource preflight: $preflight_error"
+    if ! restore_resources; then
+      log_result "$container" "$service" "RESTORE-FAILED" "Resource restoration requires operator review"
+      exit 1
+    fi
     shutdown_if_started "$container"
     continue
   fi
@@ -670,9 +1060,10 @@ for container in $CHOICE; do
   fi
   rm -f "$update_out"
 
-  #5) if build resources are different than run resources, then:
-  if [ "$UPDATE_BUILD_RESOURCES" -eq "1" ]; then
-    pct set "$container" --cores "$run_cpu" --memory "$run_ram"
+  log_write "Container $container ($service): update exit=$exit_code"
+  if ! restore_resources; then
+    log_result "$container" "$service" "RESTORE-FAILED" "Update exit $exit_code; resource recovery requires review"
+    exit 1
   fi
 
   if pct exec "$container" -- [ -e "/var/run/reboot-required" ]; then
@@ -696,9 +1087,9 @@ for container in $CHOICE; do
     log_result "$container" "$service" "SKIPPED" "Under-provisioned — increase CPU/RAM to match template"
     log_write "Container $container ($service): SKIPPED — under-provisioned"
   elif [ $exit_code -eq 114 ]; then
-    echo -e "${YW}[WARN]${CL} Container $container skipped (storage critically low on /boot)"
-    log_result "$container" "$service" "SKIPPED" "Storage critically low on /boot (>80%)"
-    log_write "Container $container ($service): SKIPPED — storage critically low on /boot"
+    echo -e "${YW}[WARN]${CL} Container $container skipped (root filesystem usage above 80%)"
+    log_result "$container" "$service" "SKIPPED" "Root filesystem usage above 80%"
+    log_write "Container $container ($service): SKIPPED — root filesystem usage above 80%"
   elif [ "$BACKUP_CHOICE" == "yes" ]; then
     # vzdump skips volume mount points without backup=1, and pct restore --force deletes them.
     unbacked_mps=$(pct config "$container" | awk -F': ' '/^mp[0-9]+: / && $2 !~ /^\// && $2 !~ /(^|,)backup=1(,|$)/ {printf "%s ", $1}')
@@ -734,7 +1125,7 @@ for container in $CHOICE; do
     restore_output=$(pct restore $container "$BACKUP_ENTRY" --storage $LXC_STORAGE --force 2>&1)
     restorestatus=$?
     if [ $restorestatus -eq 0 ]; then
-      pct start $container
+      pct start "$container"
       msg_ok "Container $container restored from ${BACKUP_ENTRY}"
       log_result "$container" "$service" "RESTORED" "Update failed (exit $exit_code) — restored from backup"
       log_write "Container $container ($service): RESTORED from $BACKUP_ENTRY"
@@ -763,50 +1154,13 @@ header_info
 if [[ "$var_dry_run" == "yes" ]]; then
   echo -e "${GN}Dry-run complete. No containers were modified.${CL}\n"
 else
-  echo -e "${GN}The process is complete, and the containers have been successfully updated.${CL}\n"
+  echo -e "${GN}Update processing complete; see individual outcomes below.${CL}\n"
 fi
 
 # =============================================================================
 # SUMMARY REPORT
 # =============================================================================
-if [ "${#UPDATE_RESULTS[@]}" -gt 0 ]; then
-  SEPARATOR="━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-  HEADER=$(printf "  %-8s  %-22s  %-10s  %s" "CTID" "Service" "Status" "Details")
-
-  # terminal output (with colours)
-  echo ""
-  echo "$SEPARATOR"
-  echo "$HEADER"
-  echo "$SEPARATOR"
-  for entry in "${UPDATE_RESULTS[@]}"; do
-    IFS='|' read -r _ctid _svc _status _details <<<"$entry"
-    case "$_status" in
-    OK) _color="${GN}" ;;
-    FAILED) _color="${RD}" ;;
-    RESTORED) _color="${YW}" ;;
-    *) _color="${YW}" ;;
-    esac
-    printf "  %-8s  %-22s  ${_color}%-10s${CL}  %s\n" "$_ctid" "$_svc" "$_status" "$_details"
-  done
-  echo "$SEPARATOR"
-  echo ""
-  echo "Full log: $LOG_FILE"
-  echo ""
-
-  # append plain-text summary to log file
-  {
-    echo ""
-    echo "Update finished: $(date '+%Y-%m-%d %H:%M:%S')"
-    echo "$SEPARATOR"
-    echo "$HEADER"
-    echo "$SEPARATOR"
-    for entry in "${UPDATE_RESULTS[@]}"; do
-      IFS='|' read -r _ctid _svc _status _details <<<"$entry"
-      printf "  %-8s  %-22s  %-10s  %s\n" "$_ctid" "$_svc" "$_status" "$_details"
-    done
-    echo "$SEPARATOR"
-  } >>"$LOG_FILE"
-fi
+print_summary
 if [ "${#containers_needing_reboot[@]}" -gt 0 ]; then
   echo -e "${RD}The following containers require a reboot:${CL}"
   for container_name in "${containers_needing_reboot[@]}"; do

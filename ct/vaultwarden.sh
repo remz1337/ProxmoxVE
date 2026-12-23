@@ -6,6 +6,13 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
 # Source: https://github.com/dani-garcia/vaultwarden
 
+# Literal requirements shared with update-apps.sh (read as data, never executed for inspection).
+var_update_cpu_alpine=1
+var_update_ram_alpine=256
+var_update_cpu_debian=4
+var_update_ram_debian=6144
+var_update_os_ubuntu=debian
+
 APP="Vaultwarden"
 var_tags="${var_tags:-password-manager}"
 var_arm64="${var_arm64:-yes}"
@@ -17,13 +24,13 @@ if [[ -z "${var_os:-}" ]] && command -v pveversion >/dev/null 2>&1; then
 fi
 
 if [[ "${var_os:-}" == "alpine" ]]; then
-  var_cpu="${var_cpu:-1}"
-  var_ram="${var_ram:-256}"
+  var_cpu="${var_cpu:-$var_update_cpu_alpine}"
+  var_ram="${var_ram:-$var_update_ram_alpine}"
   var_disk="${var_disk:-1}"
   var_version="${var_version:-3.24}"
 else
-  var_cpu="${var_cpu:-4}"
-  var_ram="${var_ram:-6144}"
+  var_cpu="${var_cpu:-$var_update_cpu_debian}"
+  var_ram="${var_ram:-$var_update_ram_debian}"
   var_disk="${var_disk:-20}"
   var_version="${var_version:-13}"
 fi

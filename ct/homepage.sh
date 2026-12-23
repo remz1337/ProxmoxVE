@@ -6,10 +6,14 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # License: MIT | https://github.com/community-scripts/ProxmoxVE/raw/main/LICENSE
 # Source: https://gethomepage.dev/ | Github: https://github.com/gethomepage/homepage
 
+# Literal requirements shared with update-apps.sh (read as data, never executed for inspection).
+var_update_cpu_debian=2
+var_update_ram_debian=4096
+
 APP="Homepage"
 var_tags="${var_tags:-dashboard}"
-var_cpu="${var_cpu:-2}"
-var_ram="${var_ram:-4096}"
+var_cpu="${var_cpu:-$var_update_cpu_debian}"
+var_ram="${var_ram:-$var_update_ram_debian}"
 var_disk="${var_disk:-6}"
 var_os="${var_os:-debian}"
 var_version="${var_version:-13}"
