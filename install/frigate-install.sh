@@ -25,24 +25,25 @@ if [ -f /etc/apt/sources.list ]; then
 Types: deb
 URIs: http://deb.debian.org/debian
 Suites: bookworm
-Components: main contrib
+Components: main contrib non-free non-free-firmware
 Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 
 Types: deb
 URIs: http://deb.debian.org/debian
 Suites: bookworm-updates
-Components: main contrib
+Components: main contrib non-free non-free-firmware
 Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 
 Types: deb
 URIs: http://security.debian.org
 Suites: bookworm-security
-Components: main contrib
+Components: main contrib non-free non-free-firmware
 Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 EOF
   mv /etc/apt/sources.list /etc/apt/sources.list.bak
-  apt_update_safe
 fi
+sed -i -E 's/^Components:.*/Components: main contrib non-free non-free-firmware/' /etc/apt/sources.list.d/debian.sources
+apt_update_safe
 msg_ok "Converted APT sources"
 
 msg_info "Installing Dependencies"
@@ -176,8 +177,14 @@ msg_info "Building Python Wheels (Patience)"
 mkdir -p /wheels
 $STD bash /opt/frigate/docker/main/build_pysqlite3.sh
 for i in {1..3}; do
-  $STD pip3 wheel --wheel-dir=/wheels -r /opt/frigate/docker/main/requirements-wheels.txt --default-timeout=300 --retries=3 && break
-  [[ $i -lt 3 ]] && sleep 10
+  if $STD pip3 wheel --wheel-dir=/wheels -r /opt/frigate/docker/main/requirements-wheels.txt --default-timeout=300 --retries=3; then
+    break
+  fi
+  if [[ $i -eq 3 ]]; then
+    msg_error "Failed to build Python wheels after 3 attempts"
+    exit 1
+  fi
+  sleep 10
 done
 msg_ok "Built Python Wheels"
 
@@ -224,8 +231,14 @@ sed -i '/^.*unset DEBIAN_FRONTEND.*$/d' /opt/frigate/docker/main/install_deps.sh
 echo "libedgetpu1-max libedgetpu/accepted-eula boolean true" | debconf-set-selections
 echo "libedgetpu1-max libedgetpu/install-confirm-max boolean true" | debconf-set-selections
 echo 'force-overwrite' >/etc/dpkg/dpkg.cfg.d/force-overwrite
-if [[ "$(arch_resolve)" == "amd64" ]] && download_gpg_key "https://repositories.intel.com/gpu/intel-graphics.key" "/usr/share/keyrings/intel-graphics.gpg" "dearmor"; then
-  sed -i '/intel-graphics.key/d' /opt/frigate/docker/main/install_deps.sh
+if [[ "$(arch_resolve)" == "amd64" ]]; then
+  if download_gpg_key "https://repositories.intel.com/gpu/intel-graphics.key" "/usr/share/keyrings/intel-graphics.gpg" "dearmor"; then
+    sed -i '/intel-graphics.key/d' /opt/frigate/docker/main/install_deps.sh
+  else
+    # Debian also provides libmfx1; skip upstream's Intel repository setup when its key is unavailable.
+    sed -i '/wget.*repositories\.intel\.com/,/apt-get -qq update/d' /opt/frigate/docker/main/install_deps.sh
+    msg_warn "Intel's package repository cannot be reached; installing libmfx1 from Debian instead"
+  fi
 fi
 $STD bash /opt/frigate/docker/main/install_deps.sh
 rm -f /etc/dpkg/dpkg.cfg.d/force-overwrite
@@ -394,30 +407,29 @@ EOF
   export YOLO_MODELS="yolov7-tiny-416"
   export TRT_VER="$TRT_VER"
   $STD bash /opt/frigate/docker/tensorrt/detector/rootfs/etc/s6-overlay/s6-rc.d/trt-model-prepare/run
-  cat <<EOF >>/config/config.yml
-ffmpeg:
-  hwaccel_args: preset-nvidia
-#  output_args:
-#    record: preset-record-generic-audio-aac
-detectors:
+  DETECTOR_CONFIG="detectors:
   detector01:
     type: tensorrt
-#    device: 0
 model:
   path: /config/model_cache/tensorrt/yolov7-tiny-416.trt
   input_tensor: nchw
   input_pixel_format: rgb
   width: 416
-  height: 416
-EOF
+  height: 416"
+  FFMPEG_CONFIG="ffmpeg:
+  hwaccel_args: preset-nvidia"
   msg_ok "Installed TensorRT Object Detection Model"
 elif grep -q -o -m1 -E 'avx[^ ]*|sse4_2' /proc/cpuinfo && [[ -f /openvino-model/ssdlite_mobilenet_v2.xml ]] && [[ -f /openvino-model/coco_91cl_bkgr.txt ]]; then
-  cat <<EOF >>/config/config.yml
-ffmpeg:
-  hwaccel_args: auto
-${DETECTOR_CONFIG}
-EOF
+  FFMPEG_CONFIG="ffmpeg:
+  hwaccel_args: auto"
+else
+  FFMPEG_CONFIG=""
 fi
+
+{
+  [[ -z "$FFMPEG_CONFIG" ]] || printf '%s\n' "$FFMPEG_CONFIG"
+  printf '%s\n' "$DETECTOR_CONFIG"
+} >>/config/config.yml
 msg_ok "Configured Frigate"
 
 msg_info "Creating Services"
